@@ -1,5 +1,7 @@
 # Frenos delanteros del GT86 · investigación de fuentes y tabla de verdad candidata
 
+> **Ampliación de alcance (2026-12-19, ~16:10 CET):** por orden del propietario («Deberían ir también las traseras, tanto ruedas, neumáticos como frenos así como conductos, latiguillos, etc»), la segunda vertical cubrirá también el eje trasero (frenos Brembo traseros según S-013), las ruedas y neumáticos de ambos ejes y los conductos/latiguillos de freno. Este documento recoge por ahora la investigación del eje delantero; la investigación ampliada está en curso y se integrará aquí antes de redactar el borrador en el pack.
+
 > **Estado (2026-12-19, ~16:25 CET):** investigación de fuentes completada por el Archivista (`gt86-archivist`) sobre la biblioteca privada local `biblioteca-privada/GT86/` (RM2098-ES, NCF-ES, SDS-ES, BL-TSB) y contrastada por Mavis en los temas HTML. Los valores son **candidatos `unverified`** hasta dictamen de verificación; no se ha modificado el pack (GT86 sigue `validated`/`executable: true` con `maint.oil_and_filter`, `pack_hash db9c7a3a…4a28`). Segunda vertical del pack `toyota-gt86-zn6` (ticket GT-173, `docs/08-backlog-mvp.md`). Uso interno de simulación; no es guía de taller real. La biblioteca Toyota no se publica ni se redistribuye: aquí solo hay resúmenes propios con localización, sin texto literal extenso ni ilustraciones.
 
 ## 1. Variante aplicable y criterio
