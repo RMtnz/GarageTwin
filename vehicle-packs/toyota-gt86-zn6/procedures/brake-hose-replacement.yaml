@@ -1,0 +1,1227 @@
+# GarageTwin · procedimiento estructurado (draft, executable: false) brake.hose_replacement
+# Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
+# frenos Brembo delanteros y traseros (S-013).
+# Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
+# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas están unverified
+# (fuente acotada RM2098-ES S-021; elevación S-020 y OM18092S S-012; wheels.nut_torque verified S-012).
+# Fuente principal: RM2098-ES (S-021), temas de manguera flexible delantera (RM1000000011CJA, RM1000000011CJB,
+# RM1000000011CJ9) y trasera (RM1000000011CJJ, RM1000000011CJK, RM1000000011CJI), tubo rígido (RM1000000011CIN,
+# RM1000000011CIO), precauciones del sistema de frenos (RM1000000011CIL), fórmula de par (RM1000000011BNG),
+# pares (RM1000000014D0K, RM1000000014D94, RM1000000011CJI, RM1000000011CJ9), SST (RM1000000014D21, RM1000000011BPO),
+# líquido y purga (RM1000000013YQY, RM1000000011CIP, RM1000000011CIR), fugas y nivel (13XHP/13YOL/11CJI).
+# Modelo v0.2: prepare_vehicle (verify, checks: [], safety_gate: false; seis auxiliares) ->
+# place_jack_stands (place_tool; estado protegido true; support_points verificados) -> drain -> cuatro esquinas
+# desplegadas (delantera izquierda, delantera derecha, trasera izquierda, trasera derecha; sin bucles) ->
+# lower_vehicle (mismo support_points; estado protegido false) -> final_verification con safety_gate
+# «vehicle.supported_on_jack_stands == false». Purga con safety_gate de parking_brake_set y shift_in_park (AT).
+# Sin check measurement ni fill con volumen inventado (H-4/H-23/H-32). La sustitución del tubo rígido no se
+# modela (H-29); sin piezas OEM (H-8). Asset 2D propio del borrador: assets/gt86-brakes-2d.svg.
+
+id: "brake.hose_replacement"
+title: "Sustitución de mangueras flexibles de freno (delanteras y traseras), con clip, juntas y perno de unión nuevos, y purga"
+system: "brakes"
+risk: "high"
+status: "draft"
+prerequisites: []
+tools: ["tool.jack","tool.jack_stands","tool.wheel_chocks","tool.torque_wrench","tool.wrench","tool.sst_union_nut_wrench_10mm","tool.vinyl_tube","tool.oil_resistant_gloves","tool.protective_clothing"]
+parts: ["lift.support_points","wheels.wheel","brakes.front_hose_no1","brakes.front_hose_union_bolt","brakes.front_hose_gaskets","brakes.front_hose_clip","brakes.rear_hose","brakes.rear_hose_union_bolt","brakes.rear_hose_gaskets","brakes.rear_hose_clip","brakes.rigid_pipe","brakes.fluid_reservoir","brakes.brake_circuit"]
+consumables: ["consumable.brake_fluid"]
+final_checks:
+  - type: "state"
+    state: "brakes.front_hose_tube_nut_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_mount_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_wheel_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_tube_nut_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_mount_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_wheel_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_tube_nut_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_mount_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_wheel_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_tube_nut_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_mount_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_wheel_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.bleed_screw_torqued"
+    equals: true
+  - type: "state"
+    state: "brakes.leaks_checked"
+    equals: true
+  - type: "state"
+    state: "brakes.fluid_level_checked"
+    equals: true
+  - type: "safety_gate"
+    rule: "vehicle.parking_brake_set == true"
+  - type: "safety_gate"
+    rule: "vehicle.shift_in_park == true"
+  - type: "safety_gate"
+    rule: "vehicle.supported_on_jack_stands == false"
+steps:
+  - id: "brake.hose_replacement.prepare_vehicle"
+    title: "Preparar el vehículo antes de elevar: vehículo sin carga, superficie, freno, palanca en P, motor apagado y calzos"
+    instruction: "Antes de elevar el vehículo, verifica y deja constancia de: vehículo sin carga (nunca elevar un vehículo cargado); vehículo sobre terreno nivelado y estable, superficie sólida, plana y nivelada; freno de estacionamiento firmemente accionado; palanca de cambios en P (6AT; en 6MT sería R, estado separado no habilitado para la unidad); motor apagado; calzos colocados en las ruedas que permanezcan en el suelo. Además, antes de abrir el circuito o purgar: palanca en P y freno de estacionamiento aplicado (AT). No eleves ni trabajes bajo el vehículo si alguna de las seis condiciones no se cumple."
+    action_type: "verify"
+    target: "lift.support_points"
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects: ["vehicle.parking_brake_set","vehicle.shift_in_park","vehicle.engine_off","vehicle.level_hard_surface","vehicle.wheel_chocks_placed","vehicle.unloaded"]
+    checks: []
+    hints: ["Borrador GT-173 (2026-12-19): procedimiento draft / executable: false; uso interno de simulación; NO es una guía de taller real. Specs nuevas (S-021) unverified y pendientes de dictamen.","OM18092S p. 394 (S-012) y decisión QA de 2026-12-17: freno de estacionamiento firmemente accionado y palanca en P (6AT) / R (6MT) durante toda la elevación, con motor apagado y sobre terreno nivelado y estable.","Calzos obligatorios en las ruedas que permanezcan en el suelo (RM2098-ES RM1000000011BNH, bnh:64; S-020). Vehículo sin carga (bnh:39).","Precondición de servicio del líquido (RM2098-ES 13YQY y 11CIP; spec brakes.service_fluid_precondition): palanca en P y freno de estacionamiento aplicado (AT) antes de sustituir o purgar; nivel MIN–MAX durante la purga; no accionar el actuador del freno con aire en el sistema."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.hose_replacement.place_jack_stands"
+    title: "Colocar el gato y los soportes de gato en las posiciones especificadas (spec verificada)"
+    instruction: "Con el vehículo ya preparado, eleva con el gato hidráulico de taller (no el gato suministrado con el vehículo) y apoya el vehículo en los soportes de gato con protección de goma. Posiciones según RM2098-ES RM1000000011BNH e ilustración D105260E01 (spec verificada; sin escala, no se derivan distancias): gato delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras, y detrás en la zona del diferencial; soportes en cuatro posiciones de los faldones laterales, delanteras y traseras, una a cada lado. Aplica gato y soportes exactamente en las posiciones especificadas; nunca dejes ni trabajes con el vehículo sostenido solo por el gato."
+    action_type: "place_tool"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.parking_brake_set","vehicle.shift_in_park","vehicle.engine_off","vehicle.level_hard_surface","vehicle.wheel_chocks_placed","vehicle.unloaded"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: true
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+      - type: "safety_gate"
+        rule: "vehicle.unloaded == true"
+    hints: ["RM2098-ES RM1000000011BNH (S-020): superficie llana y calzos siempre (bnh:64); soportes con protecciones de goma (bnh:70); aplicar gato y soportes exactamente en las posiciones especificadas (bnh:92); nunca trabajar con el vehículo sostenido solo por el gato (bnh:95).","OM18092S p. 394 (S-012): no usar el gato suministrado con el vehículo; no colocar ninguna parte del cuerpo bajo el vehículo sostenido solo por el gato; no arrancar el motor con el vehículo sujeto por el gato; no levantar con nadie dentro.","Contrato v0.2 (ADR-0012): este paso activa el estado protegido vehicle.supported_on_jack_stands con parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) y tool_required de tool.jack_stands (safety_equipment: true). Borrador draft: no ejecutable en la app."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.hose_replacement.drain_brake_fluid"
+    title: "Drenar el líquido de frenos (sin cantidad publicada)"
+    instruction: "Abre la vía hidráulica drenando líquido de frenos de forma controlada en un recipiente. El RM no publica capacidad de líquido de frenos: no se inventa volumen (H-3/H-23)."
+    action_type: "drain"
+    target: "brakes.brake_circuit"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.fluid_drained"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJB/11CJK/11CJI: el orden del tema siguiente es rueda, drenar líquido, soltar/comprobar manguera. Sin cantidad publicada (H-3).","Lavar la pintura inmediatamente si cae líquido de frenos; evitar el contacto con la piel; no accionar el actuador del freno con aire en el sistema.","No se usa action_type fill con volumen inventado (H-23)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: "brake.hose_replacement.remove_front_left_wheel"
+    title: "Extraer la rueda delantera izquierda"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda delantera izquierda. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.front_wheel_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).","No consta la medida del vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.disconnect_front_left_hose"
+    title: "Desconectar y retirar la manguera flexible delantera izquierda (clip, juntas y perno de unión nuevos al reinstalar)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible delantera izquierda: suelta el perno de fijación al amortiguador delantero (par de 33 N·m al reinstalar), el perno de unión y las 2 juntas de la conexión a la pinza, y suelta la tuerca de unión al tubo con la llave de tuercas de unión SST 09017-1C100 (10 mm) retirando el clip. No dobles ni dañes el tubo rígido; evita suciedad; no reutilices el clip ni abrazaderas de plástico; no permitas torsiones ni retorceduras."
+    action_type: "remove"
+    target: "brakes.front_hose_no1"
+    tool: "tool.sst_union_nut_wrench_10mm"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_drained","brakes.front_wheel_removed_left"]
+    effects: ["brakes.front_hose_disconnected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: soltar la manguera flexible; clip nuevo, 2 juntas nuevas y perno de unión nuevo por conexión a pinza; no reutilizar clips ni abrazaderas de plástico.","Precauciones (11CIL/11CIN): evitar suciedad; no doblar ni dañar el tubo; sujetar con llave y usar la llave de tuercas de unión; mangueras exentas de aceite y grasa; sin torsiones.","SST 09017-1C100 (llave de tuercas de unión de 10 mm): temas RM1000000014D21 y RM1000000011BPO; spec brakes.hose_sst_10mm (candidata unverified).","Spec brakes.hose_new_consumables candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.install_front_left_hose"
+    title: "Instalar la manguera flexible nueva delantera izquierda con clip nuevo"
+    instruction: "Instala la manguera flexible nueva delantera izquierda con un clip nuevo: pásala sin torsiones ni retorceduras, exenta de aceite y grasa, sin interferencias, y con el tubo por el centro de los ojales. Si la ranura del amortiguador delantero no coincide, gira ligeramente la manguera. No reutilices clips ni abrazaderas de plástico. Los aprietes (15 N·m en la tuerca de unión al tubo, 33 N·m en el amortiguador delantero y 26 N·m en el perno de unión a la pinza con 2 juntas y perno nuevos) son los pasos siguientes y no pueden omitirse."
+    action_type: "install"
+    target: "brakes.front_hose_no1"
+    tool: null
+    parameters:
+      new_clip: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_disconnected_left"]
+    effects: ["brakes.front_hose_connected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000011CJB/11CJK: instalar la manguera nueva con clip nuevo; conectar el tubo con llave de tuercas de unión; fijar al amortiguador delantero; conectar al cilindro con 2 juntas nuevas y perno de unión nuevo.","Precauciones (11CIL/11CIN): sin torsiones; mangueras exentas de aceite/grasa; sin interferencias; tubo por el centro de los ojales; girar ligeramente la manguera si no coincide con la ranura del soporte; no doblar ni dañar el tubo.","Specs candidatas unverified: brakes.hose_new_consumables y brakes.hose_installation_cautions."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: "brake.hose_replacement.torque_front_left_hose_tube_nut"
+    title: "Apretar la tuerca de unión manguera–tubo delantera izquierda a 15 N·m (con llave de tuercas de unión SST 10 mm)"
+    instruction: "Sujeta con llave y, con la llave dinamométrica y la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta la tuerca de unión de la manguera flexible delantera izquierda al tubo rígido al par de la especificación: 15 N·m (155 kgf·cm, 11 ft·lbf). Si se usa herramienta adicional (extensión), aplica la fórmula de par T' = (L2/(L1+L2)) × T (RM1000000011BNG). No dobles ni dañes el tubo."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_to_brake_tube_torque)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_connected_left"]
+    effects: ["brakes.front_hose_tube_nut_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000014D94: tuerca de unión al tubo del freno 15 N·m (155 kgf·cm, 11 ft·lbf), con llave de tuercas de unión.","Fórmula de par con herramienta adicional (RM1000000011BNG): T' = (L2/(L1+L2)) × T; spec brakes.hose_union_nut_wrench_formula candidata unverified.","Sujetar con llave y no deformar ni dañar el tubo; evitar suciedad."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.torque_front_left_hose_mount"
+    title: "Apretar la fijación de la manguera delantera izquierda al amortiguador delantero a 33 N·m"
+    instruction: "Con la llave dinamométrica, aprieta la fijación de la manguera flexible delantera izquierda al amortiguador delantero al par de la especificación: 33 N·m (337 kgf·cm, 24 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_to_damper_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_tube_nut_torqued_left"]
+    effects: ["brakes.front_hose_mount_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: fijación al amortiguador delantero 33 N·m (337 kgf·cm, 24 ft·lbf).","Spec candidata unverified; el RM no describe por texto la posición exacta del perno."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: "brake.hose_replacement.torque_front_left_hose_union_bolt"
+    title: "Conectar la manguera delantera izquierda a la pinza con 2 juntas nuevas y perno de unión nuevo, y apretar a 26 N·m"
+    instruction: "Coloca 2 juntas nuevas y el perno de unión nuevo entre la manguera delantera izquierda y la pinza, y apriétalo con la llave dinamométrica al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf). No reutilices juntas ni perno usados."
+    action_type: "torque"
+    target: "brakes.front_hose_union_bolt"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_union_bolt_torque)"
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_mount_torqued_left"]
+    effects: ["brakes.front_hose_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000013YOL/13XHP: conexión a la pinza con 2 juntas nuevas y perno de unión nuevo, 26 N·m (265 kgf·cm, 19 ft·lbf).","Precauciones (11CIL): no reutilizar clips; mangueras sin aceite/grasa; lavar la pintura inmediatamente si cae líquido.","Specs candidatas unverified: brakes.hose_new_consumables y la especificación de par correspondiente."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.check_fluid_level_front_left"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (delantera izquierda)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_torqued_left"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.","OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.","H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.bleed_brake_lines_front_left"
+    title: "Purgar el circuito de frenos (delantera izquierda): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_filled","brakes.front_hose_torqued_left"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.","RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).","H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.","No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.torque_bleed_screws_front_left"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (delantera izquierda)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).","H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.","Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.check_leaks_and_level_front_left"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX en las conexiones de la manguera delantera izquierda"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked","brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI/11CJ9, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.","Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.","H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.install_front_left_wheel"
+    title: "Colocar la rueda delantera izquierda"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda delantera izquierda en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.leaks_checked","brakes.fluid_level_checked","brakes.front_wheel_removed_left"]
+    effects: ["brakes.front_wheel_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: colocar la rueda (par 120 N·m; spec verified wheels.nut_torque, S-012).","No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.torque_front_left_wheel"
+    title: "Apretar las tuercas de la rueda delantera izquierda a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda delantera izquierda a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_wheel_installed_left"]
+    effects: ["brakes.front_wheel_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en los temas de manguera y en 13YOL/13XHP (H-30).","H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.","No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.remove_front_right_wheel"
+    title: "Extraer la rueda delantera derecha"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda delantera derecha. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.front_wheel_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).","No consta la medida del vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.disconnect_front_right_hose"
+    title: "Desconectar y retirar la manguera flexible delantera derecha (clip, juntas y perno de unión nuevos al reinstalar)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible delantera derecha: suelta el perno de fijación al amortiguador delantero (par de 33 N·m al reinstalar), el perno de unión y las 2 juntas de la conexión a la pinza, y suelta la tuerca de unión al tubo con la llave de tuercas de unión SST 09017-1C100 (10 mm) retirando el clip. No dobles ni dañes el tubo rígido; evita suciedad; no reutilices el clip ni abrazaderas de plástico; no permitas torsiones ni retorceduras."
+    action_type: "remove"
+    target: "brakes.front_hose_no1"
+    tool: "tool.sst_union_nut_wrench_10mm"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_drained","brakes.front_wheel_removed_right"]
+    effects: ["brakes.front_hose_disconnected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: soltar la manguera flexible; clip nuevo, 2 juntas nuevas y perno de unión nuevo por conexión a pinza; no reutilizar clips ni abrazaderas de plástico.","Precauciones (11CIL/11CIN): evitar suciedad; no doblar ni dañar el tubo; sujetar con llave y usar la llave de tuercas de unión; mangueras exentas de aceite y grasa; sin torsiones.","SST 09017-1C100 (llave de tuercas de unión de 10 mm): temas RM1000000014D21 y RM1000000011BPO; spec brakes.hose_sst_10mm (candidata unverified).","Spec brakes.hose_new_consumables candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.install_front_right_hose"
+    title: "Instalar la manguera flexible nueva delantera derecha con clip nuevo"
+    instruction: "Instala la manguera flexible nueva delantera derecha con un clip nuevo: pásala sin torsiones ni retorceduras, exenta de aceite y grasa, sin interferencias, y con el tubo por el centro de los ojales. Si la ranura del amortiguador delantero no coincide, gira ligeramente la manguera. No reutilices clips ni abrazaderas de plástico. Los aprietes (15 N·m en la tuerca de unión al tubo, 33 N·m en el amortiguador delantero y 26 N·m en el perno de unión a la pinza con 2 juntas y perno nuevos) son los pasos siguientes y no pueden omitirse."
+    action_type: "install"
+    target: "brakes.front_hose_no1"
+    tool: null
+    parameters:
+      new_clip: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_disconnected_right"]
+    effects: ["brakes.front_hose_connected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000011CJB/11CJK: instalar la manguera nueva con clip nuevo; conectar el tubo con llave de tuercas de unión; fijar al amortiguador delantero; conectar al cilindro con 2 juntas nuevas y perno de unión nuevo.","Precauciones (11CIL/11CIN): sin torsiones; mangueras exentas de aceite/grasa; sin interferencias; tubo por el centro de los ojales; girar ligeramente la manguera si no coincide con la ranura del soporte; no doblar ni dañar el tubo.","Specs candidatas unverified: brakes.hose_new_consumables y brakes.hose_installation_cautions."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: "brake.hose_replacement.torque_front_right_hose_tube_nut"
+    title: "Apretar la tuerca de unión manguera–tubo delantera derecha a 15 N·m (con llave de tuercas de unión SST 10 mm)"
+    instruction: "Sujeta con llave y, con la llave dinamométrica y la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta la tuerca de unión de la manguera flexible delantera derecha al tubo rígido al par de la especificación: 15 N·m (155 kgf·cm, 11 ft·lbf). Si se usa herramienta adicional (extensión), aplica la fórmula de par T' = (L2/(L1+L2)) × T (RM1000000011BNG). No dobles ni dañes el tubo."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_to_brake_tube_torque)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_connected_right"]
+    effects: ["brakes.front_hose_tube_nut_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000014D94: tuerca de unión al tubo del freno 15 N·m (155 kgf·cm, 11 ft·lbf), con llave de tuercas de unión.","Fórmula de par con herramienta adicional (RM1000000011BNG): T' = (L2/(L1+L2)) × T; spec brakes.hose_union_nut_wrench_formula candidata unverified.","Sujetar con llave y no deformar ni dañar el tubo; evitar suciedad."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.torque_front_right_hose_mount"
+    title: "Apretar la fijación de la manguera delantera derecha al amortiguador delantero a 33 N·m"
+    instruction: "Con la llave dinamométrica, aprieta la fijación de la manguera flexible delantera derecha al amortiguador delantero al par de la especificación: 33 N·m (337 kgf·cm, 24 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_to_damper_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_tube_nut_torqued_right"]
+    effects: ["brakes.front_hose_mount_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: fijación al amortiguador delantero 33 N·m (337 kgf·cm, 24 ft·lbf).","Spec candidata unverified; el RM no describe por texto la posición exacta del perno."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: "brake.hose_replacement.torque_front_right_hose_union_bolt"
+    title: "Conectar la manguera delantera derecha a la pinza con 2 juntas nuevas y perno de unión nuevo, y apretar a 26 N·m"
+    instruction: "Coloca 2 juntas nuevas y el perno de unión nuevo entre la manguera delantera derecha y la pinza, y apriétalo con la llave dinamométrica al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf). No reutilices juntas ni perno usados."
+    action_type: "torque"
+    target: "brakes.front_hose_union_bolt"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_union_bolt_torque)"
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_mount_torqued_right"]
+    effects: ["brakes.front_hose_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA y RM1000000013YOL/13XHP: conexión a la pinza con 2 juntas nuevas y perno de unión nuevo, 26 N·m (265 kgf·cm, 19 ft·lbf).","Precauciones (11CIL): no reutilizar clips; mangueras sin aceite/grasa; lavar la pintura inmediatamente si cae líquido.","Specs candidatas unverified: brakes.hose_new_consumables y la especificación de par correspondiente."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.check_fluid_level_front_right"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (delantera derecha)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_torqued_right"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.","OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.","H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.bleed_brake_lines_front_right"
+    title: "Purgar el circuito de frenos (delantera derecha): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_filled","brakes.front_hose_torqued_right"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.","RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).","H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.","No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.torque_bleed_screws_front_right"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (delantera derecha)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).","H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.","Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.check_leaks_and_level_front_right"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX en las conexiones de la manguera delantera derecha"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked","brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI/11CJ9, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.","Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.","H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.install_front_right_wheel"
+    title: "Colocar la rueda delantera derecha"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda delantera derecha en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.leaks_checked","brakes.fluid_level_checked","brakes.front_wheel_removed_right"]
+    effects: ["brakes.front_wheel_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJB y RM1000000011CJA: colocar la rueda (par 120 N·m; spec verified wheels.nut_torque, S-012).","No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.torque_front_right_wheel"
+    title: "Apretar las tuercas de la rueda delantera derecha a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda delantera derecha a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_wheel_installed_right"]
+    effects: ["brakes.front_wheel_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en los temas de manguera y en 13YOL/13XHP (H-30).","H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.","No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.remove_rear_left_wheel"
+    title: "Extraer la rueda trasera izquierda"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda trasera izquierda. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.rear_wheel_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).","No consta la medida del vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.disconnect_rear_left_hose"
+    title: "Desconectar y retirar la manguera flexible trasera izquierda (clip, juntas y perno de unión nuevos al reinstalar)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible trasera izquierda: suelta el perno de fijación al soporte trasero (par de 33 N·m al reinstalar), el perno de unión y las 2 juntas de la conexión a la pinza, y suelta la tuerca de unión al tubo con la llave de tuercas de unión SST 09017-1C100 (10 mm) retirando el clip. No dobles ni dañes el tubo rígido; evita suciedad; no reutilices el clip ni abrazaderas de plástico; no permitas torsiones ni retorceduras."
+    action_type: "remove"
+    target: "brakes.rear_hose"
+    tool: "tool.sst_union_nut_wrench_10mm"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_drained","brakes.rear_wheel_removed_left"]
+    effects: ["brakes.rear_hose_disconnected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: soltar la manguera flexible; clip nuevo, 2 juntas nuevas y perno de unión nuevo por conexión a pinza; no reutilizar clips ni abrazaderas de plástico.","Precauciones (11CIL/11CIN): evitar suciedad; no doblar ni dañar el tubo; sujetar con llave y usar la llave de tuercas de unión; mangueras exentas de aceite y grasa; sin torsiones.","SST 09017-1C100 (llave de tuercas de unión de 10 mm): temas RM1000000014D21 y RM1000000011BPO; spec brakes.hose_sst_10mm (candidata unverified).","Spec brakes.hose_new_consumables candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.install_rear_left_hose"
+    title: "Instalar la manguera flexible nueva trasera izquierda con clip nuevo"
+    instruction: "Instala la manguera flexible nueva trasera izquierda con un clip nuevo: pásala sin torsiones ni retorceduras, exenta de aceite y grasa, sin interferencias, y con el tubo por el centro de los ojales. Si la ranura del soporte trasero no coincide, gira ligeramente la manguera. No reutilices clips ni abrazaderas de plástico. Los aprietes (15 N·m en la tuerca de unión al tubo, 33 N·m en el soporte trasero y 26 N·m en el perno de unión a la pinza con 2 juntas y perno nuevos) son los pasos siguientes y no pueden omitirse."
+    action_type: "install"
+    target: "brakes.rear_hose"
+    tool: null
+    parameters:
+      new_clip: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_disconnected_left"]
+    effects: ["brakes.rear_hose_connected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000011CJB/11CJK: instalar la manguera nueva con clip nuevo; conectar el tubo con llave de tuercas de unión; fijar al soporte trasero; conectar al cilindro con 2 juntas nuevas y perno de unión nuevo.","Precauciones (11CIL/11CIN): sin torsiones; mangueras exentas de aceite/grasa; sin interferencias; tubo por el centro de los ojales; girar ligeramente la manguera si no coincide con la ranura del soporte; no doblar ni dañar el tubo.","Specs candidatas unverified: brakes.hose_new_consumables y brakes.hose_installation_cautions."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: "brake.hose_replacement.torque_rear_left_hose_tube_nut"
+    title: "Apretar la tuerca de unión manguera–tubo trasera izquierda a 15 N·m (con llave de tuercas de unión SST 10 mm)"
+    instruction: "Sujeta con llave y, con la llave dinamométrica y la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta la tuerca de unión de la manguera flexible trasera izquierda al tubo rígido al par de la especificación: 15 N·m (155 kgf·cm, 11 ft·lbf). Si se usa herramienta adicional (extensión), aplica la fórmula de par T' = (L2/(L1+L2)) × T (RM1000000011BNG). No dobles ni dañes el tubo."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_to_brake_tube_torque)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_connected_left"]
+    effects: ["brakes.rear_hose_tube_nut_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000014D94: tuerca de unión al tubo del freno 15 N·m (155 kgf·cm, 11 ft·lbf), con llave de tuercas de unión.","Fórmula de par con herramienta adicional (RM1000000011BNG): T' = (L2/(L1+L2)) × T; spec brakes.hose_union_nut_wrench_formula candidata unverified.","Sujetar con llave y no deformar ni dañar el tubo; evitar suciedad."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.torque_rear_left_hose_mount"
+    title: "Apretar la fijación de la manguera trasera izquierda al soporte trasero a 33 N·m"
+    instruction: "Con la llave dinamométrica, aprieta la fijación de la manguera flexible trasera izquierda al soporte trasero al par de la especificación: 33 N·m (337 kgf·cm, 24 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_to_bracket_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_tube_nut_torqued_left"]
+    effects: ["brakes.rear_hose_mount_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: fijación al soporte trasero 33 N·m (337 kgf·cm, 24 ft·lbf).","Spec candidata unverified; el RM no describe por texto la posición exacta del perno."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: "brake.hose_replacement.torque_rear_left_hose_union_bolt"
+    title: "Conectar la manguera trasera izquierda a la pinza con 2 juntas nuevas y perno de unión nuevo, y apretar a 26 N·m"
+    instruction: "Coloca 2 juntas nuevas y el perno de unión nuevo entre la manguera trasera izquierda y la pinza, y apriétalo con la llave dinamométrica al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf). No reutilices juntas ni perno usados."
+    action_type: "torque"
+    target: "brakes.rear_hose_union_bolt"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_union_bolt_torque)"
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_mount_torqued_left"]
+    effects: ["brakes.rear_hose_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000013YOL/13XHP: conexión a la pinza con 2 juntas nuevas y perno de unión nuevo, 26 N·m (265 kgf·cm, 19 ft·lbf).","Precauciones (11CIL): no reutilizar clips; mangueras sin aceite/grasa; lavar la pintura inmediatamente si cae líquido.","Specs candidatas unverified: brakes.hose_new_consumables y la especificación de par correspondiente."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.check_fluid_level_rear_left"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (trasera izquierda)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_torqued_left"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.","OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.","H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.bleed_brake_lines_rear_left"
+    title: "Purgar el circuito de frenos (trasera izquierda): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_filled","brakes.rear_hose_torqued_left"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.","RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).","H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.","No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.torque_bleed_screws_rear_left"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (trasera izquierda)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).","H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.","Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.check_leaks_and_level_rear_left"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX en las conexiones de la manguera trasera izquierda"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked","brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI/11CJ9, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.","Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.","H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.install_rear_left_wheel"
+    title: "Colocar la rueda trasera izquierda"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda trasera izquierda en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.leaks_checked","brakes.fluid_level_checked","brakes.rear_wheel_removed_left"]
+    effects: ["brakes.rear_wheel_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: colocar la rueda (par 120 N·m; spec verified wheels.nut_torque, S-012).","No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.torque_rear_left_wheel"
+    title: "Apretar las tuercas de la rueda trasera izquierda a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda trasera izquierda a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_wheel_installed_left"]
+    effects: ["brakes.rear_wheel_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en los temas de manguera y en 13YOL/13XHP (H-30).","H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.","No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.remove_rear_right_wheel"
+    title: "Extraer la rueda trasera derecha"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda trasera derecha. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.rear_wheel_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).","No consta la medida del vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.disconnect_rear_right_hose"
+    title: "Desconectar y retirar la manguera flexible trasera derecha (clip, juntas y perno de unión nuevos al reinstalar)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible trasera derecha: suelta el perno de fijación al soporte trasero (par de 33 N·m al reinstalar), el perno de unión y las 2 juntas de la conexión a la pinza, y suelta la tuerca de unión al tubo con la llave de tuercas de unión SST 09017-1C100 (10 mm) retirando el clip. No dobles ni dañes el tubo rígido; evita suciedad; no reutilices el clip ni abrazaderas de plástico; no permitas torsiones ni retorceduras."
+    action_type: "remove"
+    target: "brakes.rear_hose"
+    tool: "tool.sst_union_nut_wrench_10mm"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_drained","brakes.rear_wheel_removed_right"]
+    effects: ["brakes.rear_hose_disconnected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: soltar la manguera flexible; clip nuevo, 2 juntas nuevas y perno de unión nuevo por conexión a pinza; no reutilizar clips ni abrazaderas de plástico.","Precauciones (11CIL/11CIN): evitar suciedad; no doblar ni dañar el tubo; sujetar con llave y usar la llave de tuercas de unión; mangueras exentas de aceite y grasa; sin torsiones.","SST 09017-1C100 (llave de tuercas de unión de 10 mm): temas RM1000000014D21 y RM1000000011BPO; spec brakes.hose_sst_10mm (candidata unverified).","Spec brakes.hose_new_consumables candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.install_rear_right_hose"
+    title: "Instalar la manguera flexible nueva trasera derecha con clip nuevo"
+    instruction: "Instala la manguera flexible nueva trasera derecha con un clip nuevo: pásala sin torsiones ni retorceduras, exenta de aceite y grasa, sin interferencias, y con el tubo por el centro de los ojales. Si la ranura del soporte trasero no coincide, gira ligeramente la manguera. No reutilices clips ni abrazaderas de plástico. Los aprietes (15 N·m en la tuerca de unión al tubo, 33 N·m en el soporte trasero y 26 N·m en el perno de unión a la pinza con 2 juntas y perno nuevos) son los pasos siguientes y no pueden omitirse."
+    action_type: "install"
+    target: "brakes.rear_hose"
+    tool: null
+    parameters:
+      new_clip: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_disconnected_right"]
+    effects: ["brakes.rear_hose_connected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000011CJB/11CJK: instalar la manguera nueva con clip nuevo; conectar el tubo con llave de tuercas de unión; fijar al soporte trasero; conectar al cilindro con 2 juntas nuevas y perno de unión nuevo.","Precauciones (11CIL/11CIN): sin torsiones; mangueras exentas de aceite/grasa; sin interferencias; tubo por el centro de los ojales; girar ligeramente la manguera si no coincide con la ranura del soporte; no doblar ni dañar el tubo.","Specs candidatas unverified: brakes.hose_new_consumables y brakes.hose_installation_cautions."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: "brake.hose_replacement.torque_rear_right_hose_tube_nut"
+    title: "Apretar la tuerca de unión manguera–tubo trasera derecha a 15 N·m (con llave de tuercas de unión SST 10 mm)"
+    instruction: "Sujeta con llave y, con la llave dinamométrica y la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta la tuerca de unión de la manguera flexible trasera derecha al tubo rígido al par de la especificación: 15 N·m (155 kgf·cm, 11 ft·lbf). Si se usa herramienta adicional (extensión), aplica la fórmula de par T' = (L2/(L1+L2)) × T (RM1000000011BNG). No dobles ni dañes el tubo."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_to_brake_tube_torque)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_connected_right"]
+    effects: ["brakes.rear_hose_tube_nut_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000014D94: tuerca de unión al tubo del freno 15 N·m (155 kgf·cm, 11 ft·lbf), con llave de tuercas de unión.","Fórmula de par con herramienta adicional (RM1000000011BNG): T' = (L2/(L1+L2)) × T; spec brakes.hose_union_nut_wrench_formula candidata unverified.","Sujetar con llave y no deformar ni dañar el tubo; evitar suciedad."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.torque_rear_right_hose_mount"
+    title: "Apretar la fijación de la manguera trasera derecha al soporte trasero a 33 N·m"
+    instruction: "Con la llave dinamométrica, aprieta la fijación de la manguera flexible trasera derecha al soporte trasero al par de la especificación: 33 N·m (337 kgf·cm, 24 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_to_bracket_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_tube_nut_torqued_right"]
+    effects: ["brakes.rear_hose_mount_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: fijación al soporte trasero 33 N·m (337 kgf·cm, 24 ft·lbf).","Spec candidata unverified; el RM no describe por texto la posición exacta del perno."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: "brake.hose_replacement.torque_rear_right_hose_union_bolt"
+    title: "Conectar la manguera trasera derecha a la pinza con 2 juntas nuevas y perno de unión nuevo, y apretar a 26 N·m"
+    instruction: "Coloca 2 juntas nuevas y el perno de unión nuevo entre la manguera trasera derecha y la pinza, y apriétalo con la llave dinamométrica al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf). No reutilices juntas ni perno usados."
+    action_type: "torque"
+    target: "brakes.rear_hose_union_bolt"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_union_bolt_torque)"
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_mount_torqued_right"]
+    effects: ["brakes.rear_hose_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ y RM1000000013YOL/13XHP: conexión a la pinza con 2 juntas nuevas y perno de unión nuevo, 26 N·m (265 kgf·cm, 19 ft·lbf).","Precauciones (11CIL): no reutilizar clips; mangueras sin aceite/grasa; lavar la pintura inmediatamente si cae líquido.","Specs candidatas unverified: brakes.hose_new_consumables y la especificación de par correspondiente."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.hose_replacement.check_fluid_level_rear_right"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (trasera derecha)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_hose_torqued_right"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.","OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.","H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.bleed_brake_lines_rear_right"
+    title: "Purgar el circuito de frenos (trasera derecha): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.fluid_filled","brakes.rear_hose_torqued_right"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.","RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).","H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.","No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.torque_bleed_screws_rear_right"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (trasera derecha)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).","H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.","Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.hose_replacement.check_leaks_and_level_rear_right"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX en las conexiones de la manguera trasera derecha"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked","brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI/11CJ9, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.","Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.","H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.hose_replacement.install_rear_right_wheel"
+    title: "Colocar la rueda trasera derecha"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda trasera derecha en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.leaks_checked","brakes.fluid_level_checked","brakes.rear_wheel_removed_right"]
+    effects: ["brakes.rear_wheel_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJI, RM1000000011CJK y RM1000000011CJJ: colocar la rueda (par 120 N·m; spec verified wheels.nut_torque, S-012).","No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.torque_rear_right_wheel"
+    title: "Apretar las tuercas de la rueda trasera derecha a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda trasera derecha a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.rear_wheel_installed_right"]
+    effects: ["brakes.rear_wheel_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en los temas de manguera y en 13YOL/13XHP (H-30).","H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.","No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.hose_replacement.lower_vehicle_and_remove_jack_stands"
+    title: "Bajar el vehículo al suelo y retirar los soportes de gato (mismos puntos)"
+    instruction: "Con las cuatro ruedas instaladas y apretadas a 120 N·m y las mangueras apretadas y comprobadas, retira los soportes de gato de las mismas posiciones especificadas en que se colocaron y baja el vehículo al suelo con el gato hidráulico. Antes de bajar, coloca los calzos según las reglas del RM (bnh:123-134). No arranques el motor hasta que el vehículo esté en el suelo y sin soportes."
+    action_type: "lower_vehicle"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.supported_on_jack_stands","brakes.front_hose_tube_nut_torqued_left","brakes.front_hose_mount_torqued_left","brakes.front_hose_torqued_left","brakes.front_wheel_torqued_left","brakes.front_hose_tube_nut_torqued_right","brakes.front_hose_mount_torqued_right","brakes.front_hose_torqued_right","brakes.front_wheel_torqued_right","brakes.rear_hose_tube_nut_torqued_left","brakes.rear_hose_mount_torqued_left","brakes.rear_hose_torqued_left","brakes.rear_wheel_torqued_left","brakes.rear_hose_tube_nut_torqued_right","brakes.rear_hose_mount_torqued_right","brakes.rear_hose_torqued_right","brakes.rear_wheel_torqued_right","brakes.bleed_screw_torqued","brakes.leaks_checked","brakes.fluid_level_checked"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: false
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+    hints: ["Transición modelada del contrato v0.2 (ADR-0012): action_type lower_vehicle con efecto { state: vehicle.supported_on_jack_stands, value: false } y parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) (el mismo que la activación).","RM2098-ES RM1000000011BNH (S-020), reglas de calzado al bajar (bnh:123-134): si bajas primero las ruedas delanteras, calzos delante de las traseras; si bajas primero las traseras, calzos detrás de las delanteras.","OM18092S p. 394 (S-012): no arrancar el motor con el vehículo sujeto por el gato.","Las cuatro ruedas deben estar colocadas y apretadas a 120 N·m antes de bajar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.hose_replacement.final_verification"
+    title: "Verificación final: mangueras con clip, juntas y perno nuevos, aprietes, purga, fugas, nivel y ruedas"
+    instruction: "Con el vehículo en el suelo y sin soportes de gato, repasa: cuatro mangueras nuevas con clip nuevo, 2 juntas nuevas y perno de unión nuevo en cada pinza; tuercas de unión a 15 N·m; fijaciones a 33 N·m; pernos de unión a 26 N·m; purga realizada en las cuatro ruedas y tapones a 20 N·m; fugas comprobadas y nivel entre MIN y MAX; tuercas de las cuatro ruedas a 120 N·m; mangueras sin torsiones, sin fugas y sin contacto con aristas, piezas móviles o el escape. Recoge herramientas y limpia derrames."
+    action_type: "verify"
+    target: "brakes.front_hose_no1"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      inspection_criteria: "@spec(brakes.hose_inspection_criteria)"
+    preconditions: ["brakes.front_hose_tube_nut_torqued_left","brakes.front_hose_mount_torqued_left","brakes.front_hose_torqued_left","brakes.front_wheel_torqued_left","brakes.front_hose_tube_nut_torqued_right","brakes.front_hose_mount_torqued_right","brakes.front_hose_torqued_right","brakes.front_wheel_torqued_right","brakes.rear_hose_tube_nut_torqued_left","brakes.rear_hose_mount_torqued_left","brakes.rear_hose_torqued_left","brakes.rear_wheel_torqued_left","brakes.rear_hose_tube_nut_torqued_right","brakes.rear_hose_mount_torqued_right","brakes.rear_hose_torqued_right","brakes.rear_wheel_torqued_right","brakes.bleed_screw_torqued","brakes.leaks_checked","brakes.fluid_level_checked"]
+    effects: []
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == false"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+    hints: ["Borrador GT-173 (2026-12-19): uso interno de simulación; no es una guía de taller real.","Aviso: la comprobación VSC con GTS y el «no pisar el pedal» asociado (11CIP) quedan fuera de la vertical (H-14/H-15).","Lavar la pintura inmediatamente si cae líquido; no accionar el actuador del freno con aire en el sistema; mangueras exentas de aceite y grasa.","Huecos declarados: H-29 (sustitución de tubería rígida no modelable; solo inspección), H-23 (sin volumen de líquido), H-4/H-32 (sin tolerancias), H-2 (DOT 3/DOT 4), H-20 (erratas de conversión). Piezas sin OEM (H-8)."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"

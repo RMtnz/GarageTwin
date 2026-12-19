@@ -901,20 +901,37 @@ const TOOL_SHAPES_BY_TYPE = {
   ppe: "guantes",
 };
 
-// Herramientas del pack (del plan de la sesión o del catálogo en modo consulta). Solo id, nombre
-// y forma: no se envía ningún valor técnico al visor.
+// Herramientas del procedimiento activo (plan de la sesión o procedimiento estructurado del
+// catálogo en modo consulta). Si el procedimiento declara su lista `tools`, el cinturón y el vano
+// muestran solo esas herramientas (p. ej. las 11 del cambio de aceite), no todas las del pack
+// (que con varios procedimientos incluiría las de otros trabajos). Sin lista declarada se cae a
+// todas las del plan/catálogo. Solo id, nombre y forma: no se envía ningún valor técnico al visor.
 function workshopTools() {
   const fromPlan = app.state !== null && app.state.plan !== null && app.state.plan !== undefined && Array.isArray(app.state.plan.tools);
   const source = fromPlan ? app.state.plan.tools : app.catalog !== null && Array.isArray(app.catalog.tools) ? app.catalog.tools : [];
+  const procedure = fromPlan && app.state.plan.procedure !== null && app.state.plan.procedure !== undefined
+    ? app.state.plan.procedure
+    : app.draft !== null && app.draft.procedure !== null && app.draft.procedure !== undefined
+      ? app.draft.procedure
+      : null;
+  const declared = procedure !== null && Array.isArray(procedure.tools) ? procedure.tools : null;
   const out = [];
-  for (const tool of source) {
-    if (tool === null || typeof tool !== "object" || typeof tool.id !== "string") continue;
+  const pushTool = (tool) => {
+    if (tool === null || typeof tool !== "object" || typeof tool.id !== "string") return;
     out.push({
       id: tool.id,
       label: typeof tool.name === "string" ? tool.name : tool.id,
       kind: TOOL_SHAPES_BY_TYPE[tool.type] ?? null,
     });
+  };
+  if (declared !== null) {
+    for (const id of declared) {
+      const tool = source.find((t) => t !== null && typeof t === "object" && t.id === id);
+      if (tool !== undefined) pushTool(tool);
+    }
+    return out;
   }
+  for (const tool of source) pushTool(tool);
   return out;
 }
 

@@ -22,3 +22,31 @@ consumables:
       schematic_2d:
         asset: "assets/gt86-lubrication-2d.svg"
         node_id: "oil_drain_plug_gasket"
+
+# --- Consumibles nuevos del borrador de la segunda vertical (GT-173, 2026-12-19; draft).
+# Sin capacidad de líquido publicada (H-3/H-23): no se inventa volumen. La grasa de glicol de jabón de
+# litio (solo reparación de pinza, 13XHO/13YOI) queda fuera del borrador y no se registra como consumible.
+  - id: consumable.brake_fluid
+    name: "Líquido de frenos nuevo (DOT 3 o DOT 4 según OM18092S p. 561; el RM2098-ES solo cita DOT 3; capacidad no publicada: se comprueba el nivel MIN–MAX, no se rellena por volumen)"
+    system: brakes
+    spec_refs: [brakes.fluid_spec]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: consumable.brake_pad_grease
+    name: "Grasa para frenos de disco (pastilla y calce antichirrido n.º 1; sin marca ni cantidad en el RM)"
+    system: brakes
+    spec_refs: [brakes.front_pad_grease, brakes.rear_pad_grease]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: consumable.brake_chalk
+    name: "Tiza para la prueba de contacto de la zapata en la superficie interna del tambor del disco trasero (limpiar la tiza tras la prueba)"
+    system: brakes
+    spec_refs: [brakes.pb_shoe_contact_test]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_shoes"

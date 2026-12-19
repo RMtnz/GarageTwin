@@ -257,6 +257,7 @@ interface BundleManifestEntry {
   readonly id: string;
   readonly status: string;
   readonly executable: boolean;
+  readonly document?: string;
   readonly blocked_by?: ReadonlyArray<string>;
 }
 
@@ -518,6 +519,38 @@ function issuesForSpec(issues: ReadonlyArray<{ code: string; message: string }>,
   return issues.filter((issue) => issue.code === code && issue.message.includes(SUPPORT_SPEC_ID));
 }
 
+// Archivos de procedimientos NO ejecutables declarados en el manifiesto (status distinto de validated o
+// executable distinto de true, p. ej. los borradores draft de la segunda vertical GT-173). El compilador
+// emite avisos E-SPEC-UNVERIFIED para sus specs unverified; el procedimiento ejecutable siempre emite error.
+function nonExecutableProcedureFiles(bundle: PackBundle): ReadonlySet<string> {
+  const entries = (bundle.manifest.procedures ?? []) as ReadonlyArray<BundleManifestEntry>;
+  const files = new Set<string>();
+  for (const entry of entries) {
+    if (entry.status === "validated" && entry.executable === true) continue;
+    if (typeof entry.document === "string" && /\.ya?ml$/i.test(entry.document)) files.add(entry.document);
+  }
+  return files;
+}
+
+// Garantiza que ningún aviso E-SPEC-UNVERIFIED pertenece al procedimiento ejecutable y que todos los
+// avisos restantes provienen de archivos de procedimientos no ejecutables declarados en el manifiesto.
+function assertUnverifiedWarningsOnlyFromNonExecutable(report: CompileResult["report"], bundle: PackBundle, context: string): void {
+  const drafts = nonExecutableProcedureFiles(bundle);
+  for (const warning of report.warnings) {
+    if (warning.code !== "E-SPEC-UNVERIFIED") continue;
+    assert.equal(
+      warning.file === PROCEDURE_FILE,
+      false,
+      context + ": el procedimiento ejecutable " + PROCEDURE_ID + " no puede emitir E-SPEC-UNVERIFIED como aviso: " + warning.message,
+    );
+    assert.equal(
+      drafts.has(warning.file),
+      true,
+      context + ": aviso E-SPEC-UNVERIFIED en un archivo que no es de un procedimiento no ejecutable del manifiesto (" + warning.file + "): " + warning.message,
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 1. Contrato de la sesión tras la promoción: arranca sin activar el estado protegido; y con una copia
 //    degradada a draft en memoria, el bloqueo fail-closed sigue intacto.
@@ -646,9 +679,12 @@ test("GT86 real (3): la spec de puntos de soporte está verified, con fuente S-0
   assert.equal(label.includes("travesaño central"), false, "la etiqueta no puede decir «travesaño central»");
   assert.equal(label.includes("bajo el eje delantero"), false, "la etiqueta no puede decir «bajo el eje delantero»");
 
-  // Tras la promoción el compilador no puede dejar ningún aviso de spec sin verificar.
+  // Tras la promoción el compilador no puede dejar ningún aviso de spec sin verificar de la spec de
+  // puntos de soporte. Los borradores no ejecutables del manifiesto (draft / executable: false) pueden
+  // emitir avisos E-SPEC-UNVERIFIED de sus propias specs, pero ninguno puede venir del procedimiento
+  // ejecutable (en un ejecutable ese código es siempre error).
   assert.equal(issuesForSpec(result.report.warnings, "E-SPEC-UNVERIFIED").length, 0, "no debe quedar ningún aviso E-SPEC-UNVERIFIED de la spec de puntos de soporte");
-  assert.equal(result.report.warnings.filter((w) => w.code === "E-SPEC-UNVERIFIED").length, 0, "el pack promovido no debe emitir avisos E-SPEC-UNVERIFIED");
+  assertUnverifiedWarningsOnlyFromNonExecutable(result.report, bundle, "pack real");
   assert.equal(result.report.errors.length, 0);
 
   // La spec sigue entrando en el plan de sesión porque el procedimiento la referencia.
@@ -688,6 +724,8 @@ test("GT86 real (4): copias hipotéticas en memoria — con el procedimiento val
   assert.equal(open.ok, true, "con la spec verified y blocked_by vaciado el pack compila (sonda QA 2026-12-17 §9): " + JSON.stringify(open.report.errors));
   assert.ok(open.bundle !== null, "la copia promovida debe producir bundle");
   if (open.bundle === null) throw new Error("sin bundle promovido");
+  // Los eventuales avisos E-SPEC-UNVERIFIED solo pueden venir de procedimientos no ejecutables del manifiesto.
+  assertUnverifiedWarningsOnlyFromNonExecutable(open.report, onDisk.bundle, "copia abierta");
 
   // Y el motor arranca la sesión sin activar el estado protegido: iniciarla no es elevar.
   const promotedBundle = open.bundle as unknown as PackBundle;
@@ -715,7 +753,16 @@ test("GT86 real (4): copias hipotéticas en memoria — con el procedimiento val
     assert.equal(issue.severity, "error");
     assert.equal(issue.file, PROCEDURE_FILE);
   }
-  assert.equal(issuesForSpec(degraded.report.warnings, "E-SPEC-UNVERIFIED").length, 0, "un procedimiento ejecutable no puede dejar la spec sin verificar como simple aviso");
+  // El procedimiento ejecutable no puede dejar la spec degradada como simple aviso (ya es error arriba).
+  // Los avisos E-SPEC-UNVERIFIED que queden deben venir únicamente de procedimientos no ejecutables del
+  // manifiesto (borradores que también referencian la spec de puntos de soporte), nunca del ejecutable.
+  assertUnverifiedWarningsOnlyFromNonExecutable(degraded.report, onDisk.bundle, "copia degradada");
+  const degradedDraftFiles = nonExecutableProcedureFiles(onDisk.bundle);
+  const degradedSupportWarnings = issuesForSpec(degraded.report.warnings, "E-SPEC-UNVERIFIED");
+  for (const warning of degradedSupportWarnings) {
+    assert.notEqual(warning.file, PROCEDURE_FILE, "un procedimiento ejecutable no puede dejar la spec sin verificar como simple aviso");
+    assert.equal(degradedDraftFiles.has(warning.file), true, "el aviso de la spec degradada debe venir de un procedimiento no ejecutable del manifiesto: " + warning.file);
+  }
 
   // (c) Con la spec verified pero un blocked_by no vacío en estado validado, la puerta sigue cerrada por
   //     el esquema: la promoción de la spec no habilita por sí sola validated / executable (QA 2026-12-17 §9).
@@ -732,6 +779,7 @@ test("GT86 real (4): copias hipotéticas en memoria — con el procedimiento val
   );
   assert.equal(issuesForSpec(blocked.report.warnings, "E-SPEC-UNVERIFIED").length, 0, "con la spec verified no puede quedar ningún aviso de spec sin verificar");
   assert.equal(issuesForSpec(blocked.report.errors, "E-SPEC-UNVERIFIED").length, 0);
+  assertUnverifiedWarningsOnlyFromNonExecutable(blocked.report, onDisk.bundle, "copia con blocked_by");
 
   // El pack en disco sigue intacto: ninguna de las copias anteriores escribe nada.
   const after = compilePack(createNodeAdapter(PACK_DIR));
@@ -1205,6 +1253,7 @@ test("GT86 real (14): los helpers de promoción en memoria funcionan con el pack
   assert.equal(entry?.executable, true);
   assert.deepEqual(entry?.blocked_by ?? [], [], "la copia promovida debe dejar blocked_by vacío");
   assert.equal(issuesForSpec(promoted.report.warnings, "E-SPEC-UNVERIFIED").length, 0);
+  assertUnverifiedWarningsOnlyFromNonExecutable(promoted.report, promotedBundle, "copia degradada y promovida");
   assert.equal(promoted.report.errors.length, 0);
 
   // Idempotencia: promover dos veces es igual que promover una.

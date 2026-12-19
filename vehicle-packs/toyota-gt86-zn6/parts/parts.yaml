@@ -92,3 +92,299 @@ parts:
       schematic_2d:
         asset: "assets/gt86-lubrication-2d.svg"
         node_id: "oil_circuit"
+
+# --- Piezas nuevas del borrador de la segunda vertical (GT-173, 2026-12-19; draft).
+# Sin números OEM en las fuentes capturadas (hueco EPC, H-8): no se inventan. La única aproximación de
+# identificación es la pastilla delantera del TSB CP-0020T-0215 (brakes.front_pad_part_number,
+# ADR-0014, unverified); nunca se usa en @spec de par o medición. Los bindings 2D apuntan al SVG
+# original del borrador assets/gt86-brakes-2d.svg.
+  - id: brakes.front_pads
+    name: "Pastillas de freno delanteras (pinzas opuestas/Brembo; sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.front_pad_thickness_standard, brakes.front_pad_thickness_min, brakes.front_pad_friction_material, brakes.front_pad_part_number]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: brakes.front_discs
+    name: "Discos de freno delanteros ventilados (326,0 × 30,0 mm; estándar/mínimo de servicio 30,0/28,0 mm; sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.front_disc_thickness_standard, brakes.front_disc_thickness_min, brakes.front_disc_runout_max, brakes.front_disc_dimensions]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: brakes.front_caliper
+    name: "Pinza delantera de pinzas opuestas/Brembo y soporte (4 cilindros de 40,0 mm; no se sustituye: se extrae e instala para el disco; reparación fuera de alcance)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.front_caliper_type, brakes.front_caliper_to_knuckle_torque, brakes.front_caliper_to_knuckle_torque_union_wrench, brakes.front_caliper_bolt_tool]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: brakes.front_pad_shims
+    name: "Calces antichirrido delanteros n.º 1 y n.º 2 (el n.º 2 con la flecha hacia abajo)"
+    system: brakes
+    parent: brakes.front_pads
+    replaceable: true
+    spec_refs: [brakes.front_pad_shim_orientation, brakes.front_pad_grease]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: brakes.front_pad_hardware
+    name: "Placa de soporte n.º 1, pasadores deslizantes y clips de pasador delanteros (sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: brakes.front_pads
+    replaceable: true
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pad_hardware"
+  - id: brakes.front_hose_no1
+    name: "Manguera flexible delantera n.º 1 (sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.front_hose_union_bolt_torque, brakes.front_hose_to_brake_tube_torque, brakes.front_hose_to_damper_torque, brakes.hose_installation_cautions]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: brakes.front_hose_union_bolt
+    name: "Perno de unión de la manguera delantera al cilindro (nuevo; 26 N·m; sin n.º OEM)"
+    system: brakes
+    parent: brakes.front_hose_no1
+    replaceable: true
+    spec_refs: [brakes.front_hose_union_bolt_torque, brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: brakes.front_hose_gaskets
+    name: "Dos juntas nuevas por conexión de la manguera delantera al cilindro (sin n.º OEM)"
+    system: brakes
+    parent: brakes.front_hose_no1
+    replaceable: true
+    spec_refs: [brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: brakes.front_hose_clip
+    name: "Clip de retención de la manguera delantera (nuevo; no reutilizar; sin n.º OEM)"
+    system: brakes
+    parent: brakes.front_hose_no1
+    replaceable: true
+    spec_refs: [brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: brakes.rear_pads
+    name: "Pastillas de freno traseras (pinzas opuestas/Brembo; sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.rear_pad_thickness_standard, brakes.rear_pad_thickness_min, brakes.rear_pad_friction_material]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: brakes.rear_discs
+    name: "Discos de freno traseros con tambor interior del freno de estacionamiento (316,0 × 20,0 mm; estándar/mínimo 20,0/18,0 mm; sin n.º OEM)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.rear_disc_thickness_standard, brakes.rear_disc_thickness_min, brakes.rear_disc_runout_max, brakes.rear_disc_dimensions, brakes.pb_drum_inner_diameter_standard, brakes.pb_drum_inner_diameter_max]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: brakes.rear_caliper
+    name: "Pinza trasera de pinzas opuestas/Brembo y soporte (2 cilindros de 40,0 mm; no se sustituye: se extrae e instala; reparación fuera de alcance)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.rear_caliper_type, brakes.rear_caliper_to_carrier_torque, brakes.rear_cylinder_condition_check]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: brakes.rear_pad_shims
+    name: "Calce antichirrido trasero n.º 1 (con la flecha hacia arriba)"
+    system: brakes
+    parent: brakes.rear_pads
+    replaceable: true
+    spec_refs: [brakes.rear_pad_shim_orientation, brakes.rear_pad_grease]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: brakes.rear_pad_hardware
+    name: "Placa de soporte, 2 pasadores y 2 clips traseros (sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: brakes.rear_pads
+    replaceable: true
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pad_hardware"
+  - id: brakes.rear_hose
+    name: "Manguera flexible trasera (sin n.º OEM en las fuentes capturadas)"
+    system: brakes
+    parent: null
+    replaceable: true
+    spec_refs: [brakes.rear_hose_union_bolt_torque, brakes.rear_hose_to_bracket_torque, brakes.rear_hose_to_brake_tube_torque, brakes.hose_installation_cautions]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose"
+  - id: brakes.rear_hose_union_bolt
+    name: "Perno de unión de la manguera trasera al cilindro (nuevo; 26 N·m; sin n.º OEM)"
+    system: brakes
+    parent: brakes.rear_hose
+    replaceable: true
+    spec_refs: [brakes.rear_hose_union_bolt_torque, brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: brakes.rear_hose_gaskets
+    name: "Dos juntas nuevas por conexión de la manguera trasera al cilindro (sin n.º OEM)"
+    system: brakes
+    parent: brakes.rear_hose
+    replaceable: true
+    spec_refs: [brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: brakes.rear_hose_clip
+    name: "Clip de retención de la manguera trasera (nuevo; no reutilizar; sin n.º OEM)"
+    system: brakes
+    parent: brakes.rear_hose
+    replaceable: true
+    spec_refs: [brakes.hose_new_consumables]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_clip"
+  - id: brakes.pb_adjuster_plug
+    name: "Tapón del orificio de ajuste del freno de estacionamiento en el disco trasero"
+    system: brakes
+    parent: brakes.rear_discs
+    replaceable: true
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: brakes.pb_drum_shoes
+    name: "Tambor interior del disco trasero y zapatas del freno de estacionamiento (solo inspección; sustitución de zapatas fuera del borrador)"
+    system: brakes
+    parent: brakes.rear_discs
+    replaceable: false
+    spec_refs: [brakes.pb_type, brakes.pb_drum_inner_diameter_standard, brakes.pb_drum_inner_diameter_max, brakes.pb_shoe_lining_standard, brakes.pb_shoe_lining_min, brakes.pb_shoes_replace_both_sides, brakes.pb_shoe_contact_test]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_shoes"
+  - id: brakes.pb_lever
+    name: "Palanca y cables del freno de estacionamiento (comprobación de recorrido y aviso)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.pb_lever_travel, brakes.pb_warning_lamp]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_lever"
+  - id: brakes.rigid_pipe
+    name: "Tubo rígido del freno y conductos (solo inspección; sustitución no modelable con las fuentes capturadas, H-29)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.hose_inspection_criteria, brakes.rigid_pipe_replacement]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "rigid_pipe"
+  - id: brakes.fluid_reservoir
+    name: "Depósito de líquido de frenos (nivel entre MIN y MAX; sin capacidad publicada)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.fluid_spec, brakes.fluid_level_limits]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: brakes.brake_circuit
+    name: "Circuito hidráulico de frenos (contexto de drenaje, purga, fugas y verificación final)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.brake_line_bleed_order, brakes.bleed_screw_torque_opposed, brakes.service_fluid_precondition]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: brakes.front_hub
+    name: "Cubo del eje delantero (holgura del cojinete y descentramiento máximos 0,05 mm)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.front_hub_bearing_clearance_max, brakes.front_hub_runout_max]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hub"
+  - id: brakes.rear_hub
+    name: "Cubo del eje trasero (holgura del cojinete y descentramiento máximos 0,05 mm)"
+    system: brakes
+    parent: null
+    replaceable: false
+    spec_refs: [brakes.rear_hub_bearing_clearance_max, brakes.rear_hub_runout_max]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hub"
+  - id: wheels.wheel
+    name: "Llanta de aluminio 17×7,5J con neumático 215/45R17 87W (equipo de la unidad, S-013; sin medida de vaso de rueda en el RM)"
+    system: wheels
+    parent: null
+    replaceable: false
+    spec_refs: [wheels.nut_torque, wheels.tire_pressure_cold, wheels.runout_max_aluminum, wheels.rotation_maintenance, wheels.rotation_pattern]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: wheels.tire
+    name: "Neumático 215/45R17 87W de verano (inspección visual, presión en frío, descentramiento y equilibrado; sin umbral de dibujo modelado, H-25)"
+    system: wheels
+    parent: wheels.wheel
+    replaceable: true
+    spec_refs: [wheels.tire_pressure_cold, wheels.tire_pressure_table, wheels.runout_max_aluminum, wheels.balance_max_residual, wheels.tpws_notes]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "tire"
+  - id: wheels.tpws_valve
+    name: "Válvula/transmisor del sistema de aviso de presión de neumáticos (TPWS; solo aviso textual, inicialización/registro con GTS fuera de alcance)"
+    system: wheels
+    parent: wheels.wheel
+    replaceable: false
+    spec_refs: [wheels.tpws_notes]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "tpws_valve"

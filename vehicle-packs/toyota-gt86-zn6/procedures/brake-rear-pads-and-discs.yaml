@@ -1,0 +1,1173 @@
+# GarageTwin · procedimiento estructurado (draft, executable: false) brake.rear_pads_and_discs
+# Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
+# frenos Brembo delanteros y traseros (S-013).
+# Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
+# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas están unverified
+# (fuente acotada RM2098-ES S-021; NCF S-015; elevación S-020 y OM18092S S-012) hasta dictamen.
+# Fuente principal: RM2098-ES (S-021), temas RM1000000013YOG, RM1000000013YOH, RM1000000013YOJ,
+# RM1000000013YOL, RM1000000013YNK, RM1000000014D93, RM1000000014D94, RM1000000014D21,
+# RM1000000011CC3, RM1000000011CJU, RM1000000011CJL, RM10000000113YQY (13YQY), RM1000000011CIP,
+# RM1000000011CIR, RM1000000011CJI, RM1000000011CIL, RM1000000011CIN, RM1000000014FFU,
+# RM1000000011BNG. Freno de estacionamiento: tambor dentro del disco trasero (NCF S-015); solo
+# inspección y ajuste (sin sustitución de zapatas: condicional y sin piezas OEM, decisión 2026-12-19).
+# Modelo v0.2: prepare_vehicle (verify, checks: [], safety_gate: false; seis auxiliares) ->
+# place_jack_stands (place_tool; estado protegido true; support_points verificados) -> pasos bajo el
+# vehículo (precondición del estado protegido y safety_gate true) -> lower_vehicle (mismo support_points;
+# estado protegido false) -> final_verification y final_checks con safety_gate
+# «vehicle.supported_on_jack_stands == false». Lados izquierdo y derecho desplegados; estados
+# compartidos de líquido, purga, fugas y nivel. Sin check measurement ni fill con volumen inventado
+# (H-4/H-23/H-32). Calce trasero n.º 1 con la flecha hacia ARRIBA. Errata H-19 anotada en el paso del
+# disco trasero. La reparación de la pinza (13YOI/13YOK) queda fuera de alcance (H-31).
+# Asset 2D propio del borrador: assets/gt86-brakes-2d.svg (obra original del proyecto; uso interno).
+
+id: "brake.rear_pads_and_discs"
+title: "Sustitución de pastillas y discos de freno traseros (pinzas opuestas / Brembo), con inspección del tambor y ajuste del freno de estacionamiento, y purga"
+system: "brakes"
+risk: "high"
+status: "draft"
+prerequisites: []
+tools: ["tool.jack", "tool.jack_stands", "tool.wheel_chocks", "tool.torque_wrench", "tool.wrench", "tool.center_punch_3mm", "tool.hammer", "tool.rule", "tool.micrometer", "tool.dial_indicator_magnetic_base", "tool.drum_gauge", "tool.chalk", "tool.sst_union_nut_wrench_10mm", "tool.vinyl_tube", "tool.oil_resistant_gloves", "tool.protective_clothing"]
+parts: ["lift.support_points", "wheels.wheel", "brakes.rear_pads", "brakes.rear_discs", "brakes.rear_caliper", "brakes.rear_pad_shims", "brakes.rear_pad_hardware", "brakes.rear_hose", "brakes.rear_hose_union_bolt", "brakes.rear_hose_gaskets", "brakes.rear_hose_clip", "brakes.pb_adjuster_plug", "brakes.pb_drum_shoes", "brakes.pb_lever", "brakes.rear_hub", "brakes.fluid_reservoir", "brakes.brake_circuit"]
+consumables: ["consumable.brake_fluid", "consumable.brake_pad_grease", "consumable.brake_chalk"]
+final_checks:
+  - type: "state"
+    state: "brakes.pb_inspected_left"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_inspected_right"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_adjusted_left"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_adjusted_right"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_plug_installed_left"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_plug_installed_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_caliper_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_caliper_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_pads_installed_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_pads_installed_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_shims_installed_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_shims_installed_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_hose_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_wheel_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.rear_wheel_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.brake_line_bled"
+    equals: true
+  - type: "state"
+    state: "brakes.bleed_screw_torqued"
+    equals: true
+  - type: "state"
+    state: "brakes.leaks_checked"
+    equals: true
+  - type: "state"
+    state: "brakes.fluid_level_checked"
+    equals: true
+  - type: "safety_gate"
+    rule: "vehicle.parking_brake_set == true"
+  - type: "safety_gate"
+    rule: "vehicle.shift_in_park == true"
+  - type: "safety_gate"
+    rule: "vehicle.supported_on_jack_stands == false"
+steps:
+  - id: "brake.rear_pads_and_discs.prepare_vehicle"
+    title: "Preparar el vehículo antes de elevar: vehículo sin carga, superficie, freno, palanca en P, motor apagado y calzos"
+    instruction: "Antes de elevar el vehículo, verifica y deja constancia de: vehículo sin carga (nunca elevar un vehículo cargado); vehículo sobre terreno nivelado y estable, superficie sólida, plana y nivelada; freno de estacionamiento firmemente accionado; palanca de cambios en P (6AT; en 6MT sería R, estado separado no habilitado para la unidad); motor apagado; calzos colocados en las ruedas que permanezcan en el suelo. Además, antes de sustituir o purgar el líquido: palanca en P y freno de estacionamiento aplicado (AT). No eleves ni trabajes bajo el vehículo si alguna de las seis condiciones no se cumple."
+    action_type: "verify"
+    target: "lift.support_points"
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects: ["vehicle.parking_brake_set", "vehicle.shift_in_park", "vehicle.engine_off", "vehicle.level_hard_surface", "vehicle.wheel_chocks_placed", "vehicle.unloaded"]
+    checks: []
+    hints: ["Borrador GT-173 (2026-12-19): procedimiento draft / executable: false; uso interno de simulación; NO es una guía de taller real. Las specs nuevas (S-021) están unverified y pendientes de dictamen.", "OM18092S p. 394 (S-012) y decisión QA de 2026-12-17: freno de estacionamiento firmemente accionado y palanca en P (6AT) / R (6MT) durante toda la elevación, con motor apagado y sobre terreno nivelado y estable.", "Calzos obligatorios en las ruedas que permanezcan en el suelo (RM2098-ES RM1000000011BNH, bnh:64 y bnh:101-134; S-020). Vehículo sin carga (bnh:39).", "Precondición de servicio del líquido (RM2098-ES 13YQY y 11CIP; spec brakes.service_fluid_precondition): palanca en P y freno de estacionamiento aplicado (AT) antes de sustituir o purgar; nivel MIN–MAX durante la purga; no accionar el actuador del freno con aire en el sistema.", "Las posiciones de gato y soportes están en la spec verificada lift.support_points.jack_stand_locations_rm2098 (S-020; ilustración D105260E01 sin reproducir). El esquema 2D enlaza el punto de apoyo de contexto: no representa una ubicación real."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.rear_pads_and_discs.place_jack_stands"
+    title: "Colocar el gato y los soportes de gato en las posiciones especificadas (spec verificada)"
+    instruction: "Con el vehículo ya preparado, eleva con el gato hidráulico de taller (no el gato suministrado con el vehículo) y apoya el vehículo en los soportes de gato con protección de goma. Posiciones según RM2098-ES RM1000000011BNH e ilustración D105260E01 (spec verificada; sin escala, no se derivan distancias): gato delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras, y detrás en la zona del diferencial; soportes en cuatro posiciones de los faldones laterales, delanteras y traseras, una a cada lado. Aplica gato y soportes exactamente en las posiciones especificadas; nunca dejes ni trabajes con el vehículo sostenido solo por el gato."
+    action_type: "place_tool"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.parking_brake_set", "vehicle.shift_in_park", "vehicle.engine_off", "vehicle.level_hard_surface", "vehicle.wheel_chocks_placed", "vehicle.unloaded"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: true
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+      - type: "safety_gate"
+        rule: "vehicle.unloaded == true"
+    hints: ["RM2098-ES RM1000000011BNH (S-020): superficie llana y calzos siempre (bnh:64); soportes con protecciones de goma (bnh:70); aplicar gato y soportes exactamente en las posiciones especificadas (bnh:92); nunca trabajar con el vehículo sostenido solo por el gato (bnh:95).", "OM18092S p. 394 (S-012): no usar el gato suministrado con el vehículo; no colocar ninguna parte del cuerpo bajo el vehículo sostenido solo por el gato; no arrancar el motor con el vehículo sujeto por el gato; no levantar con nadie dentro.", "Contrato v0.2 (ADR-0012): este paso activa el estado protegido vehicle.supported_on_jack_stands con parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) y tool_required de tool.jack_stands (safety_equipment: true). Borrador draft: no ejecutable en la app."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.rear_pads_and_discs.remove_rear_wheel_left"
+    title: "Extraer la rueda trasera izquierda"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda trasera izquierda. El RM no da medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.rear_wheel_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: primer paso, extraer la rueda. Par de tuercas de rueda 120 N·m (spec verified wheels.nut_torque; H-30).", "No consta medida de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.drain_brake_fluid_left"
+    title: "Drenar el líquido de frenos (lado izquierdo; sin cantidad publicada)"
+    instruction: "Abre la vía hidráulica drenando líquido de frenos de forma controlada en un recipiente. El RM no publica capacidad de líquido de frenos: no se inventa volumen (H-3/H-23). "
+    action_type: "drain"
+    target: "brakes.brake_circuit"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_wheel_removed_left"]
+    effects: ["brakes.fluid_drained"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: orden del manual: rueda, drenar líquido, pastillas, manguera, cilindro, tapón del orificio de ajuste, disco. Sin cantidad publicada (H-3).", "Lavar la pintura inmediatamente si cae líquido; no accionar el actuador del freno con aire en el sistema."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: "brake.rear_pads_and_discs.remove_rear_pads_left"
+    title: "Extraer el kit de pastillas traseras izquierdo"
+    instruction: "Extrae el kit de pastillas trasero izquierdo: 2 clips; con el punzón de clavo de 3 mm y el martillo extrae los 2 pasadores deslizantes; retira la placa de soporte y las pastillas empujando el pistón con una llave. El RM no da par para estos elementos: no se inventa."
+    action_type: "remove"
+    target: "brakes.rear_pads"
+    tool: "tool.center_punch_3mm"
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_drained", "brakes.rear_wheel_removed_left"]
+    effects: ["brakes.rear_pads_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.center_punch_3mm"
+      - type: "tool_required"
+        tool: "tool.hammer"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: 2 clips; punzón de clavo de 3 mm y martillo para los 2 pasadores; placa; pastillas empujando el pistón con una llave.", "No reutilizar clips; no hay par especificado para estos elementos."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: "brake.rear_pads_and_discs.disconnect_rear_hose_left"
+    title: "Desconectar la manguera flexible trasera (lado izquierdo)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible trasera izquierda de la pinza: perno de unión y 2 juntas (se instalan nuevas). Evita dañar el tubo rígido y no reutilices clips."
+    action_type: "remove"
+    target: "brakes.rear_hose"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_pads_removed_left"]
+    effects: ["brakes.rear_hose_disconnected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOH y RM1000000013YOL: desconectar la manguera (perno de unión + 2 juntas); al instalar, 2 juntas nuevas y perno de unión nuevo; clip nuevo (11CJI).", "No reutilizar clips ni abrazaderas de plástico; mangueras sin aceite/grasa; no doblar ni dañar el tubo."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.remove_rear_caliper_left"
+    title: "Extraer el conjunto del cilindro trasero izquierdo"
+    instruction: "Extrae el conjunto del cilindro trasero izquierdo (pinza opuesta/Brembo) retirando sus 2 pernos. No desmontes la pinza: la reparación de la pinza (13YOI/13YOK) queda fuera de alcance."
+    action_type: "remove"
+    target: "brakes.rear_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_disconnected_left"]
+    effects: ["brakes.rear_caliper_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el conjunto del cilindro trasero (2 pernos).", "H-31: la revisión de la pinza trasera (13YOI/13YOK, aire comprimido y grasa de glicol) queda fuera de alcance."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.remove_pb_plug_left"
+    title: "Extraer el tapón del orificio de ajuste del freno de estacionamiento (lado izquierdo)"
+    instruction: "Extrae el tapón del orificio de ajuste del freno de estacionamiento del lado izquierdo para acceder al ajuste de las zapatas."
+    action_type: "remove"
+    target: "brakes.pb_adjuster_plug"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_removed_left"]
+    effects: ["brakes.pb_plug_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el tapón del orificio de ajuste.", "Sin par especificado para el tapón."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.remove_rear_disc_left"
+    title: "Extraer el disco trasero izquierdo"
+    instruction: "Libera el freno de estacionamiento y extrae el disco trasero izquierdo del cubo. Si se va a reutilizar, marca la correspondencia disco–cubo. Si cuesta extraerlo, usa un destornillador en el orificio de ajuste para contraer el ajuste del freno de estacionamiento."
+    action_type: "remove"
+    target: "brakes.rear_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_plug_removed_left"]
+    effects: ["brakes.rear_disc_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el disco trasero (marcas disco–cubo si se reutiliza); liberar el freno de estacionamiento; si cuesta, destornillador en el orificio para contraer el ajuste.", "No se modela la sustitución de zapatas (fuera del borrador)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.inspect_rear_left"
+    title: "Inspeccionar disco, pastillas, pinza y cubo traseros (lado izquierdo)"
+    instruction: "Inspecciona: cilindro y pistón (corrosión/rayaduras); espesor del forro de pastilla (estándar 9,0 mm; mínimo 1,2 mm); espesor del disco con micrómetro (estándar 20,0 mm; mínimo 18,0 mm); descentramiento del disco con indicador de cuadrante y base magnética (máximo 0,07 mm a 10 mm del borde exterior), con el disco en el cubo y apretado con las 5 tuercas a 120 N·m; y holgura del cojinete y descentramiento del cubo (máximo 0,05 mm cada uno). Compara con las specs textuales; no uses check measurement numérico (H-4/H-32)."
+    action_type: "inspect"
+    target: "brakes.rear_discs"
+    tool: "tool.micrometer"
+    parameters:
+      pad_thickness_standard: "@spec(brakes.rear_pad_thickness_standard)"
+      pad_thickness_min: "@spec(brakes.rear_pad_thickness_min)"
+      disc_thickness_standard: "@spec(brakes.rear_disc_thickness_standard)"
+      disc_thickness_min: "@spec(brakes.rear_disc_thickness_min)"
+      disc_runout_max: "@spec(brakes.rear_disc_runout_max)"
+      hub_bearing_clearance_max: "@spec(brakes.rear_hub_bearing_clearance_max)"
+      hub_runout_max: "@spec(brakes.rear_hub_runout_max)"
+      cylinder_condition: "@spec(brakes.rear_cylinder_condition_check)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_removed_left"]
+    effects: ["brakes.rear_inspected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.micrometer"
+      - type: "tool_required"
+        tool: "tool.dial_indicator_magnetic_base"
+      - type: "tool_required"
+        tool: "tool.rule"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOJ: corrosión/rayaduras del cilindro y pistón; forro 9,0/1,2 mm; disco con micrómetro 20,0/18,0 mm; descentramiento máximo 0,07 mm a 10 mm del borde exterior con disco apretado con 5 tuercas a 120 N·m; comprobar juego axial del cojinete y descentramiento del cubo. Tema RM1000000014D93: mismos valores.", "Cubo: RM1000000011CC3: holgura máxima 0,05 mm y descentramiento máximo 0,05 mm (H-22/H-28: dentro de la vertical de frenos).", "La base magnética, en el amortiguador y lejos del cubo/cojinete y del sensor de velocidad.", "H-4/H-32: sin tolerancia no se usa measurement; comparación textual con las specs. Si el forro o el disco están por debajo del mínimo, el manual manda sustituir (decisión del técnico; sin ramas)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.inspect_pb_left"
+    title: "Inspeccionar tambor y zapatas del freno de estacionamiento (lado izquierdo)"
+    instruction: "Inspecciona el tambor interior del disco trasero con el medidor de tambor: diámetro interior estándar 190 mm, máximo 191 mm (si se supera, sustituir el disco trasero). Comprueba el forro de las zapatas: estándar 3,5 mm, mínimo 1,5 mm; si el desgaste es desigual considerable, el manual manda sustituir ambas zapatas en la misma operación (fuera del borrador). Realiza la prueba de tiza: marca con tiza la superficie interna del disco, desliza la zapata y comprueba el ajuste; limpia la tiza después."
+    action_type: "inspect"
+    target: "brakes.pb_drum_shoes"
+    tool: "tool.drum_gauge"
+    parameters:
+      drum_standard: "@spec(brakes.pb_drum_inner_diameter_standard)"
+      drum_max: "@spec(brakes.pb_drum_inner_diameter_max)"
+      shoe_standard: "@spec(brakes.pb_shoe_lining_standard)"
+      shoe_min: "@spec(brakes.pb_shoe_lining_min)"
+      replace_both_sides: "@spec(brakes.pb_shoes_replace_both_sides)"
+      contact_test: "@spec(brakes.pb_shoe_contact_test)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_removed_left"]
+    effects: ["brakes.pb_inspected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.drum_gauge"
+      - type: "tool_required"
+        tool: "tool.chalk"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CJU: tambor interior del disco 190 mm estándar / 191 mm máximo; forro de zapata 3,5 mm estándar / 1,5 mm mínimo; sustituir siempre ambas zapatas si desgaste desigual; prueba de tiza en la superficie interna del disco y limpiar la tiza.", "H-4/H-32: sin tolerancia no se usa check measurement.", "La sustitución de zapatas (SST 09921-00011 y 09718-00011, arandela nueva, tornillos de ajuste con sentido distinto izq./der.) queda fuera del borrador (decisiones de Mavis 2026-12-19).", "Tiza: tool.chalk y consumable.brake_chalk."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_shoes"
+  - id: "brake.rear_pads_and_discs.install_rear_disc_left"
+    title: "Instalar el disco trasero izquierdo"
+    instruction: "Instala el disco trasero izquierdo en el cubo: alinea las marcas de correspondencia si se reutiliza; si es nuevo, móntalo y mide su descentramiento; aprieta provisionalmente las tuercas de cubo. Aviso de errata H-19: el tema RM1000000013YOL dice «Instale el nuevo disco delantero en el cubo del eje» en el paso del disco trasero; debe leerse «trasero»."
+    action_type: "install"
+    target: "brakes.rear_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_inspected_left", "brakes.pb_inspected_left"]
+    effects: ["brakes.rear_disc_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el disco (marcas); si es nuevo, medir descentramiento; tuercas de cubo provisionales.", "H-19: errata evidente del tema 13YOL («delantero» por «trasero» en el paso del disco trasero): se anota y se lee «trasero»; dictamen pendiente.", "No se inventan pares para las tuercas de cubo en esta fase; en la inspección el disco se aprieta con 5 tuercas a 120 N·m (spec verified wheels.nut_torque)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.adjust_pb_left"
+    title: "Ajustar el freno de estacionamiento (lado izquierdo): bloquear y retornar 10 muescas"
+    instruction: "Gira el ajuste del freno de estacionamiento del lado izquierdo hasta bloquear el disco y retorna 10 muescas; comprueba que no roza. El sentido de los tornillos de ajuste difiere entre el lado izquierdo y el derecho. La tuerca de ajuste no tiene par especificado: no se inventa (H-24)."
+    action_type: "verify"
+    target: "brakes.pb_drum_shoes"
+    tool: "tool.wrench"
+    parameters:
+      adjuster_return: "@spec(brakes.pb_adjuster_return_notches)"
+      adjuster_screw_direction: "@spec(brakes.pb_adjuster_screw_direction)"
+      adjuster_nut_torque: "@spec(brakes.pb_adjuster_nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_installed_left"]
+    effects: ["brakes.pb_adjusted_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJL y RM1000000013YNK: expandir hasta bloquear el disco y retornar 10 muescas; sentido del juego de tornillos de ajuste distinto izquierda/derecha; tuerca de ajuste sin par especificado («con una llave o herramienta similar»).", "H-24: no hay par para la tuerca de ajuste; no se usa @spec de torque.", "Comprobar que no roza tras el ajuste; uso del destornillador en el orificio solo si el disco no sale (13YOH), como pista."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.install_pb_plug_left"
+    title: "Instalar el tapón del orificio de ajuste del freno de estacionamiento (lado izquierdo)"
+    instruction: "Coloca el tapón del orificio de ajuste del freno de estacionamiento del lado izquierdo una vez ajustado."
+    action_type: "install"
+    target: "brakes.pb_adjuster_plug"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_adjusted_left"]
+    effects: ["brakes.pb_plug_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el tapón tras el ajuste.", "Sin par especificado para el tapón."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.install_rear_caliper_left"
+    title: "Instalar el conjunto del cilindro trasero izquierdo"
+    instruction: "Instala el conjunto del cilindro trasero izquierdo con sus 2 pernos. El apriete a 73 N·m es el paso siguiente y no puede omitirse. Matiz: 13YNK dice «2 pernos nuevos» solo en pinzas flotantes; en opuestas, «con los 2 pernos»."
+    action_type: "install"
+    target: "brakes.rear_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_plug_installed_left"]
+    effects: ["brakes.rear_caliper_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el cilindro con 2 pernos; par 73 N·m (744 kgf·cm, 54 ft·lbf).", "Matiz H-21: el adjetivo «nuevos» de 13YNK es de pinzas flotantes; en opuestas se escribe «con los 2 pernos»."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.torque_rear_caliper_left"
+    title: "Apretar los 2 pernos del conjunto del cilindro trasero izquierdo a 73 N·m"
+    instruction: "Con la llave dinamométrica, aprieta los 2 pernos del conjunto del cilindro trasero izquierdo al par de la especificación: 73 N·m (744 kgf·cm, 54 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_caliper"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_caliper_to_carrier_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_installed_left"]
+    effects: ["brakes.rear_caliper_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL, RM1000000014D94 y RM1000000013YNK: 73 N·m (744 kgf·cm, 54 ft·lbf) para los 2 pernos del cilindro trasero.", "H-21: las filas de 66/110 N·m y 26 N·m de 14D94 son de pinzas flotantes; no aplicar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.install_rear_pads_and_shims_left"
+    title: "Instalar pastillas, calce y accesorios traseros izquierdo"
+    instruction: "Aplica grasa para frenos de disco en la pastilla y en el calce antichirrido n.º 1. Instala las pastillas con el calce antichirrido trasero n.º 1 con la flecha hacia ARRIBA. Monta la placa de soporte, los 2 pasadores y 2 clips nuevos. El RM no da par para estos elementos: no se inventa."
+    action_type: "install"
+    target: "brakes.rear_pads"
+    tool: null
+    parameters:
+      shim_orientation: "@spec(brakes.rear_pad_shim_orientation)"
+      pad_grease: "@spec(brakes.rear_pad_grease)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_torqued_left"]
+    effects: ["brakes.rear_pads_installed_left", "brakes.rear_shims_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1; calce antichirrido trasero n.º 1 con la flecha hacia arriba; placa, 2 pasadores y 2 clips.", "No reutilizar clips; la grasa no lleva marca ni cantidad en el RM.", "Aviso: flecha del calce trasero n.º 1 hacia ARRIBA."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: "brake.rear_pads_and_discs.connect_rear_hose_left"
+    title: "Conectar la manguera flexible trasera (lado izquierdo) con juntas y perno nuevos"
+    instruction: "Conecta la manguera flexible trasera izquierda a la pinza con 2 juntas nuevas y perno de unión nuevo. No reutilices clips ni abrazaderas; mantén la manguera exenta de aceite y grasa, evita suciedad, torsiones y daños en el tubo."
+    action_type: "install"
+    target: "brakes.rear_hose"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_pads_installed_left", "brakes.rear_shims_installed_left"]
+    effects: ["brakes.rear_hose_connected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: manguera con 2 juntas nuevas y perno de unión nuevo; par 26 N·m (paso siguiente).", "Precauciones (11CJI/11CIN/11CIL): no reutilizar clips ni abrazaderas de plástico; mangueras sin aceite/grasa; sin torsiones; no doblar ni dañar el tubo."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.torque_rear_hose_union_left"
+    title: "Apretar el perno de unión de la manguera trasera izquierda a 26 N·m"
+    instruction: "Con la llave dinamométrica y sujetando con la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta el perno de unión de la manguera trasera izquierda al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_union_bolt_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_connected_left"]
+    effects: ["brakes.rear_hose_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL y RM1000000014D94: 26 N·m (265 kgf·cm, 19 ft·lbf) con 2 juntas nuevas y perno de unión nuevo.", "SST 09017-1C100 (10 mm): temas RM1000000011CJI y RM1000000014D21."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.check_fluid_level_left"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (lado izquierdo)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_torqued_left"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CIR y RM1000000013YQY: nivel MIN–MAX; DOT 3; palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.", "OM18092S p. 561 (S-012): DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2).", "H-23: no usar fill; sin volumen inventado."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.rear_pads_and_discs.bleed_brake_lines_left"
+    title: "Purgar el circuito de frenos (lado izquierdo): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_filled", "brakes.rear_hose_torqued_left"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en opuestas de dentro hacia fuera; P y freno de estacionamiento (AT); nivel MIN–MAX.", "RM1000000011CIP: purga manual; pisar el pedal y aflojar el tapón con el pedal pisado; cerrar cuando no salga líquido; repetir. GTS y cilindro maestro (19 N·m) fuera de alcance (H-14).", "H-15: «no pisar el pedal» solo aplica a la comprobación VSC con GTS, fuera de la vertical; en la purga manual sí se pisa el pedal."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.rear_pads_and_discs.torque_bleed_screws_left"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (lado izquierdo)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); flotantes 8,0 N·m (referencia no aplicable).", "H-7: pinzas opuestas Brembo delante y detrás: 20 N·m en los cuatro tapones."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.rear_pads_and_discs.check_leaks_and_level_left"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX (lado izquierdo)"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked", "brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL, RM1000000013YQY y RM1000000011CIR: comprobar fugas y nivel MIN–MAX; si está bajo, buscar fugas e inspeccionar pastillas; rellenar a MAX tras reparar.", "Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.rear_pads_and_discs.install_rear_wheel_left"
+    title: "Colocar la rueda trasera izquierda"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda trasera izquierda en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.leaks_checked", "brakes.fluid_level_checked", "brakes.rear_wheel_removed_left"]
+    effects: ["brakes.rear_wheel_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar la rueda (par 120 N·m; spec verified wheels.nut_torque).", "No consta medida de vaso de rueda en el RM."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.torque_rear_wheel_left"
+    title: "Apretar las tuercas de la rueda trasera izquierda a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda trasera izquierda a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_wheel_installed_left"]
+    effects: ["brakes.rear_wheel_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en 13YOL, 11CJI y 14D94 (H-30).", "H-20: 11CJI imprime 88 ft·lbf; prevalece 120 N·m y 89 ft·lbf.", "No consta tamaño de vaso de rueda en el RM."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.remove_rear_wheel_right"
+    title: "Extraer la rueda trasera derecha"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda trasera derecha. El RM no da medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.rear_wheel_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: primer paso, extraer la rueda. Par de tuercas de rueda 120 N·m (spec verified wheels.nut_torque; H-30).", "No consta medida de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.drain_brake_fluid_right"
+    title: "Drenar el líquido de frenos (lado derecho; sin cantidad publicada)"
+    instruction: "Abre la vía hidráulica drenando líquido de frenos de forma controlada en un recipiente. El RM no publica capacidad de líquido de frenos: no se inventa volumen (H-3/H-23). El circuito ya está drenado del lado izquierdo; completa el drenaje del lado derecho sin cantidad."
+    action_type: "drain"
+    target: "brakes.brake_circuit"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_wheel_removed_right"]
+    effects: ["brakes.fluid_drained"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: orden del manual: rueda, drenar líquido, pastillas, manguera, cilindro, tapón del orificio de ajuste, disco. Sin cantidad publicada (H-3).", "Lavar la pintura inmediatamente si cae líquido; no accionar el actuador del freno con aire en el sistema."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: "brake.rear_pads_and_discs.remove_rear_pads_right"
+    title: "Extraer el kit de pastillas traseras derecho"
+    instruction: "Extrae el kit de pastillas trasero derecho: 2 clips; con el punzón de clavo de 3 mm y el martillo extrae los 2 pasadores deslizantes; retira la placa de soporte y las pastillas empujando el pistón con una llave. El RM no da par para estos elementos: no se inventa."
+    action_type: "remove"
+    target: "brakes.rear_pads"
+    tool: "tool.center_punch_3mm"
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_drained", "brakes.rear_wheel_removed_right"]
+    effects: ["brakes.rear_pads_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.center_punch_3mm"
+      - type: "tool_required"
+        tool: "tool.hammer"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: 2 clips; punzón de clavo de 3 mm y martillo para los 2 pasadores; placa; pastillas empujando el pistón con una llave.", "No reutilizar clips; no hay par especificado para estos elementos."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: "brake.rear_pads_and_discs.disconnect_rear_hose_right"
+    title: "Desconectar la manguera flexible trasera (lado derecho)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible trasera derecha de la pinza: perno de unión y 2 juntas (se instalan nuevas). Evita dañar el tubo rígido y no reutilices clips."
+    action_type: "remove"
+    target: "brakes.rear_hose"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_pads_removed_right"]
+    effects: ["brakes.rear_hose_disconnected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOH y RM1000000013YOL: desconectar la manguera (perno de unión + 2 juntas); al instalar, 2 juntas nuevas y perno de unión nuevo; clip nuevo (11CJI).", "No reutilizar clips ni abrazaderas de plástico; mangueras sin aceite/grasa; no doblar ni dañar el tubo."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.remove_rear_caliper_right"
+    title: "Extraer el conjunto del cilindro trasero derecho"
+    instruction: "Extrae el conjunto del cilindro trasero derecho (pinza opuesta/Brembo) retirando sus 2 pernos. No desmontes la pinza: la reparación de la pinza (13YOI/13YOK) queda fuera de alcance."
+    action_type: "remove"
+    target: "brakes.rear_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_disconnected_right"]
+    effects: ["brakes.rear_caliper_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el conjunto del cilindro trasero (2 pernos).", "H-31: la revisión de la pinza trasera (13YOI/13YOK, aire comprimido y grasa de glicol) queda fuera de alcance."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.remove_pb_plug_right"
+    title: "Extraer el tapón del orificio de ajuste del freno de estacionamiento (lado derecho)"
+    instruction: "Extrae el tapón del orificio de ajuste del freno de estacionamiento del lado derecho para acceder al ajuste de las zapatas."
+    action_type: "remove"
+    target: "brakes.pb_adjuster_plug"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_removed_right"]
+    effects: ["brakes.pb_plug_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el tapón del orificio de ajuste.", "Sin par especificado para el tapón."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.remove_rear_disc_right"
+    title: "Extraer el disco trasero derecho"
+    instruction: "Libera el freno de estacionamiento y extrae el disco trasero derecho del cubo. Si se va a reutilizar, marca la correspondencia disco–cubo. Si cuesta extraerlo, usa un destornillador en el orificio de ajuste para contraer el ajuste del freno de estacionamiento."
+    action_type: "remove"
+    target: "brakes.rear_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_plug_removed_right"]
+    effects: ["brakes.rear_disc_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOH: extraer el disco trasero (marcas disco–cubo si se reutiliza); liberar el freno de estacionamiento; si cuesta, destornillador en el orificio para contraer el ajuste.", "No se modela la sustitución de zapatas (fuera del borrador)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.inspect_rear_right"
+    title: "Inspeccionar disco, pastillas, pinza y cubo traseros (lado derecho)"
+    instruction: "Inspecciona: cilindro y pistón (corrosión/rayaduras); espesor del forro de pastilla (estándar 9,0 mm; mínimo 1,2 mm); espesor del disco con micrómetro (estándar 20,0 mm; mínimo 18,0 mm); descentramiento del disco con indicador de cuadrante y base magnética (máximo 0,07 mm a 10 mm del borde exterior), con el disco en el cubo y apretado con las 5 tuercas a 120 N·m; y holgura del cojinete y descentramiento del cubo (máximo 0,05 mm cada uno). Compara con las specs textuales; no uses check measurement numérico (H-4/H-32)."
+    action_type: "inspect"
+    target: "brakes.rear_discs"
+    tool: "tool.micrometer"
+    parameters:
+      pad_thickness_standard: "@spec(brakes.rear_pad_thickness_standard)"
+      pad_thickness_min: "@spec(brakes.rear_pad_thickness_min)"
+      disc_thickness_standard: "@spec(brakes.rear_disc_thickness_standard)"
+      disc_thickness_min: "@spec(brakes.rear_disc_thickness_min)"
+      disc_runout_max: "@spec(brakes.rear_disc_runout_max)"
+      hub_bearing_clearance_max: "@spec(brakes.rear_hub_bearing_clearance_max)"
+      hub_runout_max: "@spec(brakes.rear_hub_runout_max)"
+      cylinder_condition: "@spec(brakes.rear_cylinder_condition_check)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_removed_right"]
+    effects: ["brakes.rear_inspected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.micrometer"
+      - type: "tool_required"
+        tool: "tool.dial_indicator_magnetic_base"
+      - type: "tool_required"
+        tool: "tool.rule"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOJ: corrosión/rayaduras del cilindro y pistón; forro 9,0/1,2 mm; disco con micrómetro 20,0/18,0 mm; descentramiento máximo 0,07 mm a 10 mm del borde exterior con disco apretado con 5 tuercas a 120 N·m; comprobar juego axial del cojinete y descentramiento del cubo. Tema RM1000000014D93: mismos valores.", "Cubo: RM1000000011CC3: holgura máxima 0,05 mm y descentramiento máximo 0,05 mm (H-22/H-28: dentro de la vertical de frenos).", "La base magnética, en el amortiguador y lejos del cubo/cojinete y del sensor de velocidad.", "H-4/H-32: sin tolerancia no se usa measurement; comparación textual con las specs. Si el forro o el disco están por debajo del mínimo, el manual manda sustituir (decisión del técnico; sin ramas)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.inspect_pb_right"
+    title: "Inspeccionar tambor y zapatas del freno de estacionamiento (lado derecho)"
+    instruction: "Inspecciona el tambor interior del disco trasero con el medidor de tambor: diámetro interior estándar 190 mm, máximo 191 mm (si se supera, sustituir el disco trasero). Comprueba el forro de las zapatas: estándar 3,5 mm, mínimo 1,5 mm; si el desgaste es desigual considerable, el manual manda sustituir ambas zapatas en la misma operación (fuera del borrador). Realiza la prueba de tiza: marca con tiza la superficie interna del disco, desliza la zapata y comprueba el ajuste; limpia la tiza después."
+    action_type: "inspect"
+    target: "brakes.pb_drum_shoes"
+    tool: "tool.drum_gauge"
+    parameters:
+      drum_standard: "@spec(brakes.pb_drum_inner_diameter_standard)"
+      drum_max: "@spec(brakes.pb_drum_inner_diameter_max)"
+      shoe_standard: "@spec(brakes.pb_shoe_lining_standard)"
+      shoe_min: "@spec(brakes.pb_shoe_lining_min)"
+      replace_both_sides: "@spec(brakes.pb_shoes_replace_both_sides)"
+      contact_test: "@spec(brakes.pb_shoe_contact_test)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_removed_right"]
+    effects: ["brakes.pb_inspected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.drum_gauge"
+      - type: "tool_required"
+        tool: "tool.chalk"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CJU: tambor interior del disco 190 mm estándar / 191 mm máximo; forro de zapata 3,5 mm estándar / 1,5 mm mínimo; sustituir siempre ambas zapatas si desgaste desigual; prueba de tiza en la superficie interna del disco y limpiar la tiza.", "H-4/H-32: sin tolerancia no se usa check measurement.", "La sustitución de zapatas (SST 09921-00011 y 09718-00011, arandela nueva, tornillos de ajuste con sentido distinto izq./der.) queda fuera del borrador (decisiones de Mavis 2026-12-19).", "Tiza: tool.chalk y consumable.brake_chalk."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_shoes"
+  - id: "brake.rear_pads_and_discs.install_rear_disc_right"
+    title: "Instalar el disco trasero derecho"
+    instruction: "Instala el disco trasero derecho en el cubo: alinea las marcas de correspondencia si se reutiliza; si es nuevo, móntalo y mide su descentramiento; aprieta provisionalmente las tuercas de cubo. Aviso de errata H-19: el tema RM1000000013YOL dice «Instale el nuevo disco delantero en el cubo del eje» en el paso del disco trasero; debe leerse «trasero»."
+    action_type: "install"
+    target: "brakes.rear_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_inspected_right", "brakes.pb_inspected_right"]
+    effects: ["brakes.rear_disc_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el disco (marcas); si es nuevo, medir descentramiento; tuercas de cubo provisionales.", "H-19: errata evidente del tema 13YOL («delantero» por «trasero» en el paso del disco trasero): se anota y se lee «trasero»; dictamen pendiente.", "No se inventan pares para las tuercas de cubo en esta fase; en la inspección el disco se aprieta con 5 tuercas a 120 N·m (spec verified wheels.nut_torque)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.rear_pads_and_discs.adjust_pb_right"
+    title: "Ajustar el freno de estacionamiento (lado derecho): bloquear y retornar 10 muescas"
+    instruction: "Gira el ajuste del freno de estacionamiento del lado derecho hasta bloquear el disco y retorna 10 muescas; comprueba que no roza. El sentido de los tornillos de ajuste difiere entre el lado izquierdo y el derecho. La tuerca de ajuste no tiene par especificado: no se inventa (H-24)."
+    action_type: "verify"
+    target: "brakes.pb_drum_shoes"
+    tool: "tool.wrench"
+    parameters:
+      adjuster_return: "@spec(brakes.pb_adjuster_return_notches)"
+      adjuster_screw_direction: "@spec(brakes.pb_adjuster_screw_direction)"
+      adjuster_nut_torque: "@spec(brakes.pb_adjuster_nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_disc_installed_right"]
+    effects: ["brakes.pb_adjusted_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CJL y RM1000000013YNK: expandir hasta bloquear el disco y retornar 10 muescas; sentido del juego de tornillos de ajuste distinto izquierda/derecha; tuerca de ajuste sin par especificado («con una llave o herramienta similar»).", "H-24: no hay par para la tuerca de ajuste; no se usa @spec de torque.", "Comprobar que no roza tras el ajuste; uso del destornillador en el orificio solo si el disco no sale (13YOH), como pista."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.install_pb_plug_right"
+    title: "Instalar el tapón del orificio de ajuste del freno de estacionamiento (lado derecho)"
+    instruction: "Coloca el tapón del orificio de ajuste del freno de estacionamiento del lado derecho una vez ajustado."
+    action_type: "install"
+    target: "brakes.pb_adjuster_plug"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_adjusted_right"]
+    effects: ["brakes.pb_plug_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el tapón tras el ajuste.", "Sin par especificado para el tapón."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_plug"
+  - id: "brake.rear_pads_and_discs.install_rear_caliper_right"
+    title: "Instalar el conjunto del cilindro trasero derecho"
+    instruction: "Instala el conjunto del cilindro trasero derecho con sus 2 pernos. El apriete a 73 N·m es el paso siguiente y no puede omitirse. Matiz: 13YNK dice «2 pernos nuevos» solo en pinzas flotantes; en opuestas, «con los 2 pernos»."
+    action_type: "install"
+    target: "brakes.rear_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.pb_plug_installed_right"]
+    effects: ["brakes.rear_caliper_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar el cilindro con 2 pernos; par 73 N·m (744 kgf·cm, 54 ft·lbf).", "Matiz H-21: el adjetivo «nuevos» de 13YNK es de pinzas flotantes; en opuestas se escribe «con los 2 pernos»."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.torque_rear_caliper_right"
+    title: "Apretar los 2 pernos del conjunto del cilindro trasero derecho a 73 N·m"
+    instruction: "Con la llave dinamométrica, aprieta los 2 pernos del conjunto del cilindro trasero derecho al par de la especificación: 73 N·m (744 kgf·cm, 54 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_caliper"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_caliper_to_carrier_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_installed_right"]
+    effects: ["brakes.rear_caliper_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL, RM1000000014D94 y RM1000000013YNK: 73 N·m (744 kgf·cm, 54 ft·lbf) para los 2 pernos del cilindro trasero.", "H-21: las filas de 66/110 N·m y 26 N·m de 14D94 son de pinzas flotantes; no aplicar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.rear_pads_and_discs.install_rear_pads_and_shims_right"
+    title: "Instalar pastillas, calce y accesorios traseros derecho"
+    instruction: "Aplica grasa para frenos de disco en la pastilla y en el calce antichirrido n.º 1. Instala las pastillas con el calce antichirrido trasero n.º 1 con la flecha hacia ARRIBA. Monta la placa de soporte, los 2 pasadores y 2 clips nuevos. El RM no da par para estos elementos: no se inventa."
+    action_type: "install"
+    target: "brakes.rear_pads"
+    tool: null
+    parameters:
+      shim_orientation: "@spec(brakes.rear_pad_shim_orientation)"
+      pad_grease: "@spec(brakes.rear_pad_grease)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_caliper_torqued_right"]
+    effects: ["brakes.rear_pads_installed_right", "brakes.rear_shims_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1; calce antichirrido trasero n.º 1 con la flecha hacia arriba; placa, 2 pasadores y 2 clips.", "No reutilizar clips; la grasa no lleva marca ni cantidad en el RM.", "Aviso: flecha del calce trasero n.º 1 hacia ARRIBA."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: "brake.rear_pads_and_discs.connect_rear_hose_right"
+    title: "Conectar la manguera flexible trasera (lado derecho) con juntas y perno nuevos"
+    instruction: "Conecta la manguera flexible trasera derecha a la pinza con 2 juntas nuevas y perno de unión nuevo. No reutilices clips ni abrazaderas; mantén la manguera exenta de aceite y grasa, evita suciedad, torsiones y daños en el tubo."
+    action_type: "install"
+    target: "brakes.rear_hose"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_pads_installed_right", "brakes.rear_shims_installed_right"]
+    effects: ["brakes.rear_hose_connected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: manguera con 2 juntas nuevas y perno de unión nuevo; par 26 N·m (paso siguiente).", "Precauciones (11CJI/11CIN/11CIL): no reutilizar clips ni abrazaderas de plástico; mangueras sin aceite/grasa; sin torsiones; no doblar ni dañar el tubo."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.torque_rear_hose_union_right"
+    title: "Apretar el perno de unión de la manguera trasera derecha a 26 N·m"
+    instruction: "Con la llave dinamométrica y sujetando con la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta el perno de unión de la manguera trasera derecha al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.rear_hose"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.rear_hose_union_bolt_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_connected_right"]
+    effects: ["brakes.rear_hose_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL y RM1000000014D94: 26 N·m (265 kgf·cm, 19 ft·lbf) con 2 juntas nuevas y perno de unión nuevo.", "SST 09017-1C100 (10 mm): temas RM1000000011CJI y RM1000000014D21."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.rear_pads_and_discs.check_fluid_level_right"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (lado derecho)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_hose_torqued_right"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CIR y RM1000000013YQY: nivel MIN–MAX; DOT 3; palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.", "OM18092S p. 561 (S-012): DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2).", "H-23: no usar fill; sin volumen inventado."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.rear_pads_and_discs.bleed_brake_lines_right"
+    title: "Purgar el circuito de frenos (lado derecho): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_filled", "brakes.rear_hose_torqued_right"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en opuestas de dentro hacia fuera; P y freno de estacionamiento (AT); nivel MIN–MAX.", "RM1000000011CIP: purga manual; pisar el pedal y aflojar el tapón con el pedal pisado; cerrar cuando no salga líquido; repetir. GTS y cilindro maestro (19 N·m) fuera de alcance (H-14).", "H-15: «no pisar el pedal» solo aplica a la comprobación VSC con GTS, fuera de la vertical; en la purga manual sí se pisa el pedal."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.rear_pads_and_discs.torque_bleed_screws_right"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (lado derecho)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); flotantes 8,0 N·m (referencia no aplicable).", "H-7: pinzas opuestas Brembo delante y detrás: 20 N·m en los cuatro tapones."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.rear_pads_and_discs.check_leaks_and_level_right"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX (lado derecho)"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked", "brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YOL, RM1000000013YQY y RM1000000011CIR: comprobar fugas y nivel MIN–MAX; si está bajo, buscar fugas e inspeccionar pastillas; rellenar a MAX tras reparar.", "Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.rear_pads_and_discs.install_rear_wheel_right"
+    title: "Colocar la rueda trasera derecha"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda trasera derecha en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.leaks_checked", "brakes.fluid_level_checked", "brakes.rear_wheel_removed_right"]
+    effects: ["brakes.rear_wheel_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YOL: instalar la rueda (par 120 N·m; spec verified wheels.nut_torque).", "No consta medida de vaso de rueda en el RM."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.torque_rear_wheel_right"
+    title: "Apretar las tuercas de la rueda trasera derecha a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda trasera derecha a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_wheel_installed_right"]
+    effects: ["brakes.rear_wheel_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en 13YOL, 11CJI y 14D94 (H-30).", "H-20: 11CJI imprime 88 ft·lbf; prevalece 120 N·m y 89 ft·lbf.", "No consta tamaño de vaso de rueda en el RM."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.rear_pads_and_discs.lower_vehicle_and_remove_jack_stands"
+    title: "Bajar el vehículo al suelo y retirar los soportes de gato (mismos puntos)"
+    instruction: "Con las ruedas traseras instaladas y apretadas, el freno de estacionamiento ajustado, las fugas y el nivel comprobados, retira los soportes de gato de las mismas posiciones especificadas y baja el vehículo al suelo con el gato hidráulico. Coloca los calzos según las reglas del RM al bajar (bnh:123-134). No arranques el motor hasta que el vehículo esté en el suelo y sin soportes."
+    action_type: "lower_vehicle"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.rear_wheel_torqued_left", "brakes.rear_wheel_torqued_right", "brakes.pb_inspected_left", "brakes.pb_inspected_right", "brakes.pb_adjusted_left", "brakes.pb_adjusted_right", "brakes.pb_plug_installed_left", "brakes.pb_plug_installed_right", "brakes.rear_caliper_torqued_left", "brakes.rear_caliper_torqued_right", "brakes.rear_pads_installed_left", "brakes.rear_pads_installed_right", "brakes.rear_shims_installed_left", "brakes.rear_shims_installed_right", "brakes.rear_hose_torqued_left", "brakes.rear_hose_torqued_right", "brakes.bleed_screw_torqued", "brakes.leaks_checked", "brakes.fluid_level_checked"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: false
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+    hints: ["Transición modelada v0.2: lower_vehicle con { state: vehicle.supported_on_jack_stands, value: false } y los mismos support_points que la activación.", "RM2098-ES RM1000000011BNH (S-020), bnh:123-134: calzos según qué ruedas se bajen; OM18092S p. 394: no arrancar con el vehículo sujeto por el gato."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.rear_pads_and_discs.final_verification"
+    title: "Verificación final: recorrido de palanca, testigo, ruedas, fugas y nivel (trasero)"
+    instruction: "Con el vehículo en el suelo y sin soportes de gato, repasa: recorrido de la palanca del freno de estacionamiento de 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf); el indicador de advertencia se ilumina al primer clic; ruedas traseras apretadas a 120 N·m; pinzas a 73 N·m; mangueras con juntas y pernos nuevos a 26 N·m; ajuste del freno de estacionamiento con retorno de 10 muescas y tapones colocados; purga en las cuatro ruedas y tapones a 20 N·m; fugas y nivel MIN–MAX comprobados. Recoge herramientas y limpia derrames."
+    action_type: "verify"
+    target: "brakes.pb_lever"
+    tool: null
+    parameters:
+      lever_travel: "@spec(brakes.pb_lever_travel)"
+      warning_lamp: "@spec(brakes.pb_warning_lamp)"
+    preconditions: ["brakes.rear_wheel_torqued_left", "brakes.rear_wheel_torqued_right", "brakes.pb_inspected_left", "brakes.pb_inspected_right", "brakes.pb_adjusted_left", "brakes.pb_adjusted_right", "brakes.pb_plug_installed_left", "brakes.pb_plug_installed_right", "brakes.rear_caliper_torqued_left", "brakes.rear_caliper_torqued_right", "brakes.rear_pads_installed_left", "brakes.rear_pads_installed_right", "brakes.rear_shims_installed_left", "brakes.rear_shims_installed_right", "brakes.rear_hose_torqued_left", "brakes.rear_hose_torqued_right", "brakes.bleed_screw_torqued", "brakes.leaks_checked", "brakes.fluid_level_checked"]
+    effects: []
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == false"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+    hints: ["Borrador GT-173 (2026-12-19): uso interno de simulación; no es una guía de taller real.", "RM2098-ES (S-021), temas RM1000000011CJL y RM1000000013YNK: recorrido de palanca 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf); indicador de advertencia al primer clic.", "Aviso de errata H-19 (13YOL dice «delantero» en el paso del disco trasero; leer «trasero»).", "H-14/H-15: GTS fuera de alcance. Reservas H-1/H-2/H-4/H-20/H-21/H-24/H-32 pendientes de dictamen; piezas sin OEM (H-8)."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_lever"

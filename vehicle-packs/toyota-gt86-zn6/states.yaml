@@ -150,3 +150,469 @@ states:
     initial: false
     description: "Nivel de aceite comprobado en la varilla (ambos lados, medición inferior, entre L y F); si estaba bajo, se añadió aceite del mismo tipo (1,0 L de Low a Full) (OM18092S pp. 396 y 397; specs engine.oil.level_check_wait y engine.oil.level_add_low_to_full)."
     source_refs: [S-012]
+
+  # --- Estados nuevos del borrador de la segunda vertical (GT-173, 2026-12-19; draft): frenos
+  # delanteros y traseros, freno de estacionamiento, mangueras/conductos y ruedas/neumáticos.
+  # Todos booleanos, initial: false; fuente acotada S-021. Lados izquierdo/derecho unrollados y
+  # estados compartidos de líquido, purga, fugas y nivel. El estado protegido y los siete
+  # auxiliares vehicle.* existentes se reutilizan sin cambios.
+  - id: brakes.fluid_drained
+    type: boolean
+    initial: false
+    description: "Líquido de frenos drenado del circuito para abrir la vía hidráulica, sin cantidad publicada (RM2098-ES 13XHL y 13YOH; H-3 y H-23: la capacidad no se publica y no se inventa)."
+    source_refs: [S-021]
+  - id: brakes.fluid_filled
+    type: boolean
+    initial: false
+    description: "Líquido de frenos añadido manteniendo el nivel entre las líneas MIN y MAX (spec brakes.fluid_level_limits; sin volumen publicado; no se usa la acción fill con volumen inventado, H-23)."
+    source_refs: [S-021]
+  - id: brakes.brake_line_bled
+    type: boolean
+    initial: false
+    description: "Circuito de frenos purgado en el orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho y, en pinzas opuestas, de dentro hacia fuera, con P + freno de estacionamiento aplicado y nivel MIN–MAX durante la purga (RM2098-ES 13YQY y 11CIP; specs brakes.brake_line_bleed_order y brakes.service_fluid_precondition)."
+    source_refs: [S-021]
+  - id: brakes.bleed_screw_torqued
+    type: boolean
+    initial: false
+    description: "Tapones de purga de las cuatro pinzas opuestas apretados a 20 N·m (RM2098-ES 13YQY, 14D0Q y 14D94; spec brakes.bleed_screw_torque_opposed; la fila de pinzas flotantes de 8,0 N·m no aplica)."
+    source_refs: [S-021]
+  - id: brakes.leaks_checked
+    type: boolean
+    initial: false
+    description: "Comprobado que no hay fugas de líquido de frenos en las conexiones y zonas intervenidas tras la purga (RM2098-ES 13XHP, 13YOL y 13YQY)."
+    source_refs: [S-021]
+  - id: brakes.fluid_level_checked
+    type: boolean
+    initial: false
+    description: "Nivel de líquido de frenos comprobado entre MIN y MAX tras la reparación y la purga; si está bajo, buscar fugas e inspeccionar las pastillas y rellenar a MAX tras reparar (RM2098-ES 11CIR; spec brakes.fluid_level_limits)."
+    source_refs: [S-021]
+  - id: wheels.pressures_checked
+    type: boolean
+    initial: false
+    description: "Presiones de los cuatro neumáticos comprobadas en frío con manómetro: 240 kPa (2,4 bar, 35 psi) delante y detrás para 215/45R17 87W (RM2098-ES 11CFA y 11BSL; spec verified wheels.tire_pressure_cold)."
+    source_refs: [S-021]
+  - id: wheels.tires_inspected
+    type: boolean
+    initial: false
+    description: "Neumáticos y llantas inspeccionados visualmente (desgaste y estado); la profundidad mínima de dibujo no consta en 11CFA ni en el OM de la biblioteca (H-25): no se modela umbral."
+    source_refs: [S-021]
+  - id: wheels.runout_checked
+    type: boolean
+    initial: false
+    description: "Descentramiento vertical y lateral de las cuatro ruedas comprobado con indicador de cuadrante y base magnética; máximo 1,0 mm para llanta de aluminio (RM2098-ES 11CFA y 11BSL; spec wheels.runout_max_aluminum); la fila de acero tiene conflicto H-18 y no se usa."
+    source_refs: [S-021]
+  - id: wheels.balance_checked
+    type: boolean
+    initial: false
+    description: "Equilibrado de ruedas comprobado fuera del vehículo (opcional/condicional): falta máxima de equilibrado 10,0 g (0,0220 lb) o menos (RM2098-ES 11CFA y 11BSL; spec wheels.balance_max_residual)."
+    source_refs: [S-021]
+  - id: wheels.rotated
+    type: boolean
+    initial: false
+    description: "Cuatro ruedas rotadas según la ilustración C224078 de RM2098-ES 11CFA (lectura de la figura: patrón cruzado en X, inferencia a contrastar, H-33; spec wheels.rotation_pattern); operación de mantenimiento de 11BTR."
+    source_refs: [S-021]
+  - id: wheels.nuts_torqued
+    type: boolean
+    initial: false
+    description: "Tuercas de las cuatro ruedas apretadas en cruz a 120 N·m (1224 kgf·cm, 89 ft·lbf) con llave dinamométrica (spec verified wheels.nut_torque, S-012; corroborado por 11CFA, 11CJL, 13YOL, 13XHP, 11CBU, 11CC3, 14D0K y 14D94; H-30)."
+    source_refs: [S-021]
+  - id: brakes.hoses_pipes_inspected
+    type: boolean
+    initial: false
+    description: "Mangueras flexibles de freno y conductos/tubos rígidos inspeccionados según el mantenimiento 14FFU: con espejo, buena luz y ruedas giradas a tope en las delanteras; daños, desgaste, deformación, grietas, pliegues, corrosión, fugas, torsiones, abrazaderas firmes, sin fugas en conexiones, lejos de aristas, piezas móviles o escape, tubos por el centro de los ojales (spec brakes.hose_inspection_criteria)."
+    source_refs: [S-021]
+  - id: brakes.pb_lever_checked
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento comprobado: recorrido de la palanca de 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf), indicador de advertencia al primer clic y cables sin deformar ni agarrotar (RM2098-ES 11CJL y 13YNK; specs brakes.pb_lever_travel y brakes.pb_warning_lamp)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_removed_left
+    type: boolean
+    initial: false
+    description: "Rueda delantera izquierda extraída (RM2098-ES 13XHL; par final de rueda 120 N·m, spec wheels.nut_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_pads_removed_left
+    type: boolean
+    initial: false
+    description: "Kit de pastillas delantero izquierdo extraído: 2 clips, 2 pasadores deslizantes (punzón de 3 mm y martillo), placa de soporte, 2 pastillas y calces antichirrido n.º 1 y n.º 2 (RM2098-ES 13XHL; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_disconnected_left
+    type: boolean
+    initial: false
+    description: "Manguera flexible delantera n.º 1 izquierda desconectada de la pinza (perno de unión y 2 juntas; se instalan nuevos) (RM2098-ES 13XHL y 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_removed_left
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro y soporte delantero izquierdo (pinza opuesta/Brembo) extraído con sus 2 pernos (RM2098-ES 13XHL; la reparación de la pinza 13XHM/13XHO queda fuera de alcance, H-31)."
+    source_refs: [S-021]
+  - id: brakes.front_disc_removed_left
+    type: boolean
+    initial: false
+    description: "Disco de freno delantero izquierdo extraído del cubo, con marcas de correspondencia disco–cubo si se reutiliza (RM2098-ES 13XHL)."
+    source_refs: [S-021]
+  - id: brakes.front_inspected_left
+    type: boolean
+    initial: false
+    description: "Inspección delantera izquierda completada: cilindro/pistón, forro de pastilla 8,9/1,2 mm, disco 30,0/28,0 mm con micrómetro, descentramiento 0,075 mm a 10 mm del borde con indicador y base magnética, y cubo 0,05/0,05 mm, con disco apretado con 5 tuercas de cubo a 120 N·m (RM2098-ES 13XHN y 11CBU; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.front_disc_installed_left
+    type: boolean
+    initial: false
+    description: "Disco delantero izquierdo instalado en el cubo: marcas alineadas si se reutiliza; si es nuevo, montado y con descentramiento medido; tuercas de cubo apretadas provisionalmente (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_installed_left
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro y soporte delantero izquierdo instalado con sus 2 pernos, enroscados a mano hasta que no giran (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_torqued_left
+    type: boolean
+    initial: false
+    description: "Pernos del conjunto del cilindro y soporte delantero izquierdo apretados a 120 N·m (1224 kgf·cm, 89 ft·lbf) (RM2098-ES 13XHP; spec brakes.front_caliper_to_knuckle_torque; discrepancia de rótulo H-1 en 14D0K)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_union_wrench_torqued_left
+    type: boolean
+    initial: false
+    description: "Perno superior del cilindro delantero izquierdo apretado a 111,6 N·m con llave de tuercas de unión SST 09017-1C130 (17 mm) y llave dinamométrica de 400 mm (fórmula de par T' = (L2/(L1+L2)) × T) (RM2098-ES 13XHP y 11BNG; spec brakes.front_caliper_to_knuckle_torque_union_wrench)."
+    source_refs: [S-021]
+  - id: brakes.front_pads_installed_left
+    type: boolean
+    initial: false
+    description: "Pastillas delanteras izquierdas instaladas con grasa para frenos de disco en la pastilla y el calce n.º 1, placa de soporte n.º 1, 2 pasadores deslizantes y 2 clips (RM2098-ES 13XHP; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.front_shims_installed_left
+    type: boolean
+    initial: false
+    description: "Calces antichirrido delanteros izquierdo instalados: calce n.º 1 y calce n.º 2 en cada pastilla, el n.º 2 con la flecha hacia abajo (RM2098-ES 13XHP; spec brakes.front_pad_shim_orientation)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_connected_left
+    type: boolean
+    initial: false
+    description: "Manguera flexible delantera n.º 1 izquierda conectada a la pinza con 2 juntas nuevas y perno de unión nuevo, sin clips reutilizados (RM2098-ES 13XHP y 11CJ9)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_torqued_left
+    type: boolean
+    initial: false
+    description: "Perno de unión de la manguera delantera izquierdo apretado a 26 N·m (265 kgf·cm, 19 ft·lbf) (RM2098-ES 13XHP y 14D0K; spec brakes.front_hose_union_bolt_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_installed_left
+    type: boolean
+    initial: false
+    description: "Rueda delantera izquierda colocada en el cubo con las tuercas enroscadas a mano, antes del par (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_torqued_left
+    type: boolean
+    initial: false
+    description: "Tuercas de la rueda delantera izquierdo apretadas a 120 N·m (1224 kgf·cm, 89 ft·lbf) (spec verified wheels.nut_torque, S-012; RM2098-ES 13XHP, 11CBU y 14D0K; H-20 y H-30)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_removed_right
+    type: boolean
+    initial: false
+    description: "Rueda delantera derecha extraída (RM2098-ES 13XHL; par final de rueda 120 N·m, spec wheels.nut_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_pads_removed_right
+    type: boolean
+    initial: false
+    description: "Kit de pastillas delantero derecho extraído: 2 clips, 2 pasadores deslizantes (punzón de 3 mm y martillo), placa de soporte, 2 pastillas y calces antichirrido n.º 1 y n.º 2 (RM2098-ES 13XHL; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_disconnected_right
+    type: boolean
+    initial: false
+    description: "Manguera flexible delantera n.º 1 derecha desconectada de la pinza (perno de unión y 2 juntas; se instalan nuevos) (RM2098-ES 13XHL y 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_removed_right
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro y soporte delantero derecho (pinza opuesta/Brembo) extraído con sus 2 pernos (RM2098-ES 13XHL; la reparación de la pinza 13XHM/13XHO queda fuera de alcance, H-31)."
+    source_refs: [S-021]
+  - id: brakes.front_disc_removed_right
+    type: boolean
+    initial: false
+    description: "Disco de freno delantero derecho extraído del cubo, con marcas de correspondencia disco–cubo si se reutiliza (RM2098-ES 13XHL)."
+    source_refs: [S-021]
+  - id: brakes.front_inspected_right
+    type: boolean
+    initial: false
+    description: "Inspección delantera derecha completada: cilindro/pistón, forro de pastilla 8,9/1,2 mm, disco 30,0/28,0 mm con micrómetro, descentramiento 0,075 mm a 10 mm del borde con indicador y base magnética, y cubo 0,05/0,05 mm, con disco apretado con 5 tuercas de cubo a 120 N·m (RM2098-ES 13XHN y 11CBU; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.front_disc_installed_right
+    type: boolean
+    initial: false
+    description: "Disco delantero derecho instalado en el cubo: marcas alineadas si se reutiliza; si es nuevo, montado y con descentramiento medido; tuercas de cubo apretadas provisionalmente (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_installed_right
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro y soporte delantero derecho instalado con sus 2 pernos, enroscados a mano hasta que no giran (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_torqued_right
+    type: boolean
+    initial: false
+    description: "Pernos del conjunto del cilindro y soporte delantero derecho apretados a 120 N·m (1224 kgf·cm, 89 ft·lbf) (RM2098-ES 13XHP; spec brakes.front_caliper_to_knuckle_torque; discrepancia de rótulo H-1 en 14D0K)."
+    source_refs: [S-021]
+  - id: brakes.front_caliper_union_wrench_torqued_right
+    type: boolean
+    initial: false
+    description: "Perno superior del cilindro delantero derecho apretado a 111,6 N·m con llave de tuercas de unión SST 09017-1C130 (17 mm) y llave dinamométrica de 400 mm (fórmula de par T' = (L2/(L1+L2)) × T) (RM2098-ES 13XHP y 11BNG; spec brakes.front_caliper_to_knuckle_torque_union_wrench)."
+    source_refs: [S-021]
+  - id: brakes.front_pads_installed_right
+    type: boolean
+    initial: false
+    description: "Pastillas delanteras derechas instaladas con grasa para frenos de disco en la pastilla y el calce n.º 1, placa de soporte n.º 1, 2 pasadores deslizantes y 2 clips (RM2098-ES 13XHP; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.front_shims_installed_right
+    type: boolean
+    initial: false
+    description: "Calces antichirrido delanteros derecho instalados: calce n.º 1 y calce n.º 2 en cada pastilla, el n.º 2 con la flecha hacia abajo (RM2098-ES 13XHP; spec brakes.front_pad_shim_orientation)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_connected_right
+    type: boolean
+    initial: false
+    description: "Manguera flexible delantera n.º 1 derecha conectada a la pinza con 2 juntas nuevas y perno de unión nuevo, sin clips reutilizados (RM2098-ES 13XHP y 11CJ9)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_torqued_right
+    type: boolean
+    initial: false
+    description: "Perno de unión de la manguera delantera derecho apretado a 26 N·m (265 kgf·cm, 19 ft·lbf) (RM2098-ES 13XHP y 14D0K; spec brakes.front_hose_union_bolt_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_installed_right
+    type: boolean
+    initial: false
+    description: "Rueda delantera derecha colocada en el cubo con las tuercas enroscadas a mano, antes del par (RM2098-ES 13XHP)."
+    source_refs: [S-021]
+  - id: brakes.front_wheel_torqued_right
+    type: boolean
+    initial: false
+    description: "Tuercas de la rueda delantera derecho apretadas a 120 N·m (1224 kgf·cm, 89 ft·lbf) (spec verified wheels.nut_torque, S-012; RM2098-ES 13XHP, 11CBU y 14D0K; H-20 y H-30)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_removed_left
+    type: boolean
+    initial: false
+    description: "Rueda trasera izquierda extraída (RM2098-ES 13YOH; par final de rueda 120 N·m, spec wheels.nut_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_pads_removed_left
+    type: boolean
+    initial: false
+    description: "Kit de pastillas trasero izquierdo extraído: 2 clips, 2 pasadores (punzón de clavo de 3 mm y martillo), placa de soporte y pastillas empujando el pistón con una llave (RM2098-ES 13YOH; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_disconnected_left
+    type: boolean
+    initial: false
+    description: "Manguera flexible trasera izquierda desconectada de la pinza (perno de unión y 2 juntas; se instalan nuevos) (RM2098-ES 13YOH y 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_removed_left
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro trasero izquierdo (pinza opuesta/Brembo) extraído con sus 2 pernos (RM2098-ES 13YOH; la reparación de la pinza 13YOI/13YOK queda fuera de alcance, H-31)."
+    source_refs: [S-021]
+  - id: brakes.pb_plug_removed_left
+    type: boolean
+    initial: false
+    description: "Tapón del orificio de ajuste del freno de estacionamiento del lado izquierdo extraído (RM2098-ES 13YOH)."
+    source_refs: [S-021]
+  - id: brakes.rear_disc_removed_left
+    type: boolean
+    initial: false
+    description: "Disco trasero izquierdo extraído del cubo, con marcas de correspondencia si se reutiliza; freno de estacionamiento liberado y, si cuesta extraerlo, destornillador en el orificio de ajuste para contraer el ajuste (RM2098-ES 13YOH)."
+    source_refs: [S-021]
+  - id: brakes.rear_inspected_left
+    type: boolean
+    initial: false
+    description: "Inspección trasera izquierda completada: cilindro/pistón sin corrosión ni rayaduras, forro de pastilla 9,0/1,2 mm, disco 20,0/18,0 mm con micrómetro, descentramiento 0,07 mm a 10 mm del borde con disco apretado con 5 tuercas a 120 N·m, y cubo 0,05/0,05 mm (RM2098-ES 13YOJ y 11CC3; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.pb_inspected_left
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento del lado izquierdo inspeccionado: tambor interior del disco 190 mm estándar / 191 mm máximo, forro de zapata 3,5/1,5 mm, desgaste desigual (sustituir ambas zapatas si procede; fuera del borrador) y prueba de tiza en la superficie interna del disco (RM2098-ES 11CJU; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.rear_disc_installed_left
+    type: boolean
+    initial: false
+    description: "Disco trasero izquierdo instalado en el cubo: marcas alineadas si se reutiliza; si es nuevo, montado y con descentramiento medido; tuercas de cubo provisionales (RM2098-ES 13YOL; errata H-19: el tema dice «delantero» en el paso del disco trasero, se lee «trasero»)."
+    source_refs: [S-021]
+  - id: brakes.pb_adjusted_left
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento del lado izquierdo ajustado: expansor hasta bloquear el disco y retorno de 10 muescas, comprobando que no roza (RM2098-ES 11CJL y 13YNK; specs brakes.pb_adjuster_return_notches y brakes.pb_adjuster_screw_direction; tuerca de ajuste sin par especificado, H-24)."
+    source_refs: [S-021]
+  - id: brakes.pb_plug_installed_left
+    type: boolean
+    initial: false
+    description: "Tapón del orificio de ajuste del freno de estacionamiento del lado izquierdo instalado tras el ajuste (RM2098-ES 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_installed_left
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro trasero izquierdo instalado con sus 2 pernos (RM2098-ES 13YOL; 13YNK dice «con los 2 pernos», el adjetivo «nuevos» es de pinzas flotantes: matiz H-21)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_torqued_left
+    type: boolean
+    initial: false
+    description: "Pernos del conjunto del cilindro trasero izquierdo apretados a 73 N·m (744 kgf·cm, 54 ft·lbf) (RM2098-ES 13YOL y 14D94; spec brakes.rear_caliper_to_carrier_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_pads_installed_left
+    type: boolean
+    initial: false
+    description: "Pastillas traseras izquierdas instaladas con grasa para frenos de disco en la pastilla y el calce n.º 1, placa de soporte, 2 pasadores y 2 clips (RM2098-ES 13YOL; sin par especificado; no reutilizar clips)."
+    source_refs: [S-021]
+  - id: brakes.rear_shims_installed_left
+    type: boolean
+    initial: false
+    description: "Calce antichirrido trasero n.º 1 del lado izquierdo instalado con la flecha hacia ARRIBA (RM2098-ES 13YOL; spec brakes.rear_pad_shim_orientation)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_connected_left
+    type: boolean
+    initial: false
+    description: "Manguera flexible trasera izquierda conectada a la pinza con 2 juntas nuevas y perno de unión nuevo (RM2098-ES 13YOL y 11CJI)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_torqued_left
+    type: boolean
+    initial: false
+    description: "Perno de unión de la manguera trasera izquierdo apretado a 26 N·m (265 kgf·cm, 19 ft·lbf) (RM2098-ES 13YOL y 14D94; spec brakes.rear_hose_union_bolt_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_installed_left
+    type: boolean
+    initial: false
+    description: "Rueda trasera izquierda colocada en el cubo con las tuercas enroscadas a mano, antes del par (RM2098-ES 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_torqued_left
+    type: boolean
+    initial: false
+    description: "Tuercas de la rueda trasera izquierdo apretadas a 120 N·m (1224 kgf·cm, 89 ft·lbf) (spec verified wheels.nut_torque, S-012; RM2098-ES 13YOL, 11CJI y 14D94; H-20 y H-30)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_removed_right
+    type: boolean
+    initial: false
+    description: "Rueda trasera derecha extraída (RM2098-ES 13YOH; par final de rueda 120 N·m, spec wheels.nut_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_pads_removed_right
+    type: boolean
+    initial: false
+    description: "Kit de pastillas trasero derecho extraído: 2 clips, 2 pasadores (punzón de clavo de 3 mm y martillo), placa de soporte y pastillas empujando el pistón con una llave (RM2098-ES 13YOH; sin par especificado)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_disconnected_right
+    type: boolean
+    initial: false
+    description: "Manguera flexible trasera derecha desconectada de la pinza (perno de unión y 2 juntas; se instalan nuevos) (RM2098-ES 13YOH y 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_removed_right
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro trasero derecho (pinza opuesta/Brembo) extraído con sus 2 pernos (RM2098-ES 13YOH; la reparación de la pinza 13YOI/13YOK queda fuera de alcance, H-31)."
+    source_refs: [S-021]
+  - id: brakes.pb_plug_removed_right
+    type: boolean
+    initial: false
+    description: "Tapón del orificio de ajuste del freno de estacionamiento del lado derecho extraído (RM2098-ES 13YOH)."
+    source_refs: [S-021]
+  - id: brakes.rear_disc_removed_right
+    type: boolean
+    initial: false
+    description: "Disco trasero derecho extraído del cubo, con marcas de correspondencia si se reutiliza; freno de estacionamiento liberado y, si cuesta extraerlo, destornillador en el orificio de ajuste para contraer el ajuste (RM2098-ES 13YOH)."
+    source_refs: [S-021]
+  - id: brakes.rear_inspected_right
+    type: boolean
+    initial: false
+    description: "Inspección trasera derecha completada: cilindro/pistón sin corrosión ni rayaduras, forro de pastilla 9,0/1,2 mm, disco 20,0/18,0 mm con micrómetro, descentramiento 0,07 mm a 10 mm del borde con disco apretado con 5 tuercas a 120 N·m, y cubo 0,05/0,05 mm (RM2098-ES 13YOJ y 11CC3; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.pb_inspected_right
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento del lado derecho inspeccionado: tambor interior del disco 190 mm estándar / 191 mm máximo, forro de zapata 3,5/1,5 mm, desgaste desigual (sustituir ambas zapatas si procede; fuera del borrador) y prueba de tiza en la superficie interna del disco (RM2098-ES 11CJU; sin measurement numérico, H-4/H-32)."
+    source_refs: [S-021]
+  - id: brakes.rear_disc_installed_right
+    type: boolean
+    initial: false
+    description: "Disco trasero derecho instalado en el cubo: marcas alineadas si se reutiliza; si es nuevo, montado y con descentramiento medido; tuercas de cubo provisionales (RM2098-ES 13YOL; errata H-19: el tema dice «delantero» en el paso del disco trasero, se lee «trasero»)."
+    source_refs: [S-021]
+  - id: brakes.pb_adjusted_right
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento del lado derecho ajustado: expansor hasta bloquear el disco y retorno de 10 muescas, comprobando que no roza (RM2098-ES 11CJL y 13YNK; specs brakes.pb_adjuster_return_notches y brakes.pb_adjuster_screw_direction; tuerca de ajuste sin par especificado, H-24)."
+    source_refs: [S-021]
+  - id: brakes.pb_plug_installed_right
+    type: boolean
+    initial: false
+    description: "Tapón del orificio de ajuste del freno de estacionamiento del lado derecho instalado tras el ajuste (RM2098-ES 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_installed_right
+    type: boolean
+    initial: false
+    description: "Conjunto del cilindro trasero derecho instalado con sus 2 pernos (RM2098-ES 13YOL; 13YNK dice «con los 2 pernos», el adjetivo «nuevos» es de pinzas flotantes: matiz H-21)."
+    source_refs: [S-021]
+  - id: brakes.rear_caliper_torqued_right
+    type: boolean
+    initial: false
+    description: "Pernos del conjunto del cilindro trasero derecho apretados a 73 N·m (744 kgf·cm, 54 ft·lbf) (RM2098-ES 13YOL y 14D94; spec brakes.rear_caliper_to_carrier_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_pads_installed_right
+    type: boolean
+    initial: false
+    description: "Pastillas traseras derechas instaladas con grasa para frenos de disco en la pastilla y el calce n.º 1, placa de soporte, 2 pasadores y 2 clips (RM2098-ES 13YOL; sin par especificado; no reutilizar clips)."
+    source_refs: [S-021]
+  - id: brakes.rear_shims_installed_right
+    type: boolean
+    initial: false
+    description: "Calce antichirrido trasero n.º 1 del lado derecho instalado con la flecha hacia ARRIBA (RM2098-ES 13YOL; spec brakes.rear_pad_shim_orientation)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_connected_right
+    type: boolean
+    initial: false
+    description: "Manguera flexible trasera derecha conectada a la pinza con 2 juntas nuevas y perno de unión nuevo (RM2098-ES 13YOL y 11CJI)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_torqued_right
+    type: boolean
+    initial: false
+    description: "Perno de unión de la manguera trasera derecho apretado a 26 N·m (265 kgf·cm, 19 ft·lbf) (RM2098-ES 13YOL y 14D94; spec brakes.rear_hose_union_bolt_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_installed_right
+    type: boolean
+    initial: false
+    description: "Rueda trasera derecha colocada en el cubo con las tuercas enroscadas a mano, antes del par (RM2098-ES 13YOL)."
+    source_refs: [S-021]
+  - id: brakes.rear_wheel_torqued_right
+    type: boolean
+    initial: false
+    description: "Tuercas de la rueda trasera derecho apretadas a 120 N·m (1224 kgf·cm, 89 ft·lbf) (spec verified wheels.nut_torque, S-012; RM2098-ES 13YOL, 11CJI y 14D94; H-20 y H-30)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_tube_nut_torqued_left
+    type: boolean
+    initial: false
+    description: "Tuerca de unión del tubo del freno a la manguera delantera izquierda apretada a 15 N·m (155 kgf·cm, 11 ft·lbf) con llave de tuercas de unión SST 09017-1C100 (10 mm) y fórmula de par T' = (L2/(L1+L2)) × T (RM2098-ES 11CJ9 y 11BNG; spec brakes.front_hose_to_brake_tube_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_mount_torqued_left
+    type: boolean
+    initial: false
+    description: "Perno de fijación de la manguera delantera izquierda al amortiguador apretado a 33 N·m (337 kgf·cm, 24 ft·lbf) (RM2098-ES 11CJ9 y 14D0K; spec brakes.front_hose_to_damper_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_tube_nut_torqued_left
+    type: boolean
+    initial: false
+    description: "Tuerca de unión del tubo del freno a la manguera trasera izquierda apretada a 15 N·m (155 kgf·cm, 11 ft·lbf) con llave de tuercas de unión SST 09017-1C100 (10 mm) y fórmula de par T' = (L2/(L1+L2)) × T (RM2098-ES 11CJI y 11BNG; spec brakes.rear_hose_to_brake_tube_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_mount_torqued_left
+    type: boolean
+    initial: false
+    description: "Perno de fijación de la manguera trasera izquierda al soporte trasero apretado a 33 N·m (337 kgf·cm, 24 ft·lbf) (RM2098-ES 11CJI y 14D94; spec brakes.rear_hose_to_bracket_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_tube_nut_torqued_right
+    type: boolean
+    initial: false
+    description: "Tuerca de unión del tubo del freno a la manguera delantera derecha apretada a 15 N·m (155 kgf·cm, 11 ft·lbf) con llave de tuercas de unión SST 09017-1C100 (10 mm) y fórmula de par T' = (L2/(L1+L2)) × T (RM2098-ES 11CJ9 y 11BNG; spec brakes.front_hose_to_brake_tube_torque)."
+    source_refs: [S-021]
+  - id: brakes.front_hose_mount_torqued_right
+    type: boolean
+    initial: false
+    description: "Perno de fijación de la manguera delantera derecha al amortiguador apretado a 33 N·m (337 kgf·cm, 24 ft·lbf) (RM2098-ES 11CJ9 y 14D0K; spec brakes.front_hose_to_damper_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_tube_nut_torqued_right
+    type: boolean
+    initial: false
+    description: "Tuerca de unión del tubo del freno a la manguera trasera derecha apretada a 15 N·m (155 kgf·cm, 11 ft·lbf) con llave de tuercas de unión SST 09017-1C100 (10 mm) y fórmula de par T' = (L2/(L1+L2)) × T (RM2098-ES 11CJI y 11BNG; spec brakes.rear_hose_to_brake_tube_torque)."
+    source_refs: [S-021]
+  - id: brakes.rear_hose_mount_torqued_right
+    type: boolean
+    initial: false
+    description: "Perno de fijación de la manguera trasera derecha al soporte trasero apretado a 33 N·m (337 kgf·cm, 24 ft·lbf) (RM2098-ES 11CJI y 14D94; spec brakes.rear_hose_to_bracket_torque)."
+    source_refs: [S-021]

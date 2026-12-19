@@ -1,0 +1,1026 @@
+# GarageTwin · procedimiento estructurado (draft, executable: false) brake.front_pads_and_discs
+# Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
+# frenos Brembo delanteros y traseros (S-013).
+# Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
+# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas citadas están
+# unverified (fuente acotada RM2098-ES S-021; identificaciones NCF S-015; TSB S-019) hasta dictamen.
+# Fuente principal: RM2098-ES (S-021), temas RM1000000013XHK, RM1000000013XHL, RM1000000013XHN,
+# RM1000000013XHP, RM1000000014D0L, RM1000000014D0K, RM1000000014D21, RM1000000011CBU,
+# RM1000000013YQY, RM1000000011CIP, RM1000000011CIR, RM1000000011CIL, RM1000000011CIN, RM1000000014FFU,
+# RM1000000011BNG; elevación: S-020 (RM1000000011BNH) y OM18092S p. 394 (S-012).
+# Modelo v0.2: prepare_vehicle (verify, checks: [], safety_gate: false; seis auxiliares) ->
+# place_jack_stands (place_tool; estado protegido true; support_points verificados) -> pasos bajo el
+# vehículo (precondición del estado protegido y safety_gate true) -> lower_vehicle (mismo support_points;
+# estado protegido false) -> final_verification y final_checks con safety_gate
+# «vehicle.supported_on_jack_stands == false». Lados izquierdo y derecho desplegados (sin bucles);
+# estados compartidos de líquido, purga, fugas y nivel. Sin check measurement ni fill con volumen
+# inventado (H-4/H-23/H-32). Purga con safety_gate de parking_brake_set y shift_in_park (AT).
+# Sustitución de manguera delantera n.º 1 con juntas nuevas y perno de unión nuevo (26 N·m).
+# La reparación de la pinza (13XHM/13XHO) queda fuera de alcance (H-31).
+# Asset 2D propio del borrador: assets/gt86-brakes-2d.svg (obra original del proyecto; uso interno).
+
+id: "brake.front_pads_and_discs"
+title: "Sustitución de pastillas y discos de freno delanteros (pinzas opuestas / Brembo), con inspección de espesores, descentramiento y cubo"
+system: "brakes"
+risk: "high"
+status: "draft"
+prerequisites: []
+tools: ["tool.jack", "tool.jack_stands", "tool.wheel_chocks", "tool.torque_wrench", "tool.wrench", "tool.center_punch_3mm", "tool.hammer", "tool.rule", "tool.micrometer", "tool.dial_indicator_magnetic_base", "tool.sst_union_nut_wrench_17mm", "tool.sst_union_nut_wrench_10mm", "tool.vinyl_tube", "tool.oil_resistant_gloves", "tool.protective_clothing"]
+parts: ["lift.support_points", "wheels.wheel", "brakes.front_hose_no1", "brakes.front_hose_union_bolt", "brakes.front_hose_gaskets", "brakes.front_hose_clip", "brakes.front_caliper", "brakes.front_discs", "brakes.front_pads", "brakes.front_pad_shims", "brakes.front_pad_hardware", "brakes.front_hub", "brakes.fluid_reservoir", "brakes.brake_circuit"]
+consumables: ["consumable.brake_fluid", "consumable.brake_pad_grease"]
+final_checks:
+  - type: "state"
+    state: "brakes.front_caliper_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_caliper_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_caliper_union_wrench_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_caliper_union_wrench_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_hose_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_pads_installed_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_pads_installed_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_shims_installed_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_shims_installed_right"
+    equals: true
+  - type: "state"
+    state: "brakes.front_wheel_torqued_left"
+    equals: true
+  - type: "state"
+    state: "brakes.front_wheel_torqued_right"
+    equals: true
+  - type: "state"
+    state: "brakes.brake_line_bled"
+    equals: true
+  - type: "state"
+    state: "brakes.bleed_screw_torqued"
+    equals: true
+  - type: "state"
+    state: "brakes.leaks_checked"
+    equals: true
+  - type: "state"
+    state: "brakes.fluid_level_checked"
+    equals: true
+  - type: "safety_gate"
+    rule: "vehicle.parking_brake_set == true"
+  - type: "safety_gate"
+    rule: "vehicle.shift_in_park == true"
+  - type: "safety_gate"
+    rule: "vehicle.supported_on_jack_stands == false"
+steps:
+  - id: "brake.front_pads_and_discs.prepare_vehicle"
+    title: "Preparar el vehículo antes de elevar: vehículo sin carga, superficie, freno, palanca en P, motor apagado y calzos"
+    instruction: "Antes de elevar el vehículo, verifica y deja constancia de: vehículo sin carga (nunca elevar un vehículo cargado); vehículo sobre terreno nivelado y estable, superficie sólida, plana y nivelada; freno de estacionamiento firmemente accionado; palanca de cambios en P (6AT; en 6MT sería R, estado separado no habilitado para la unidad); motor apagado; calzos colocados en las ruedas que permanezcan en el suelo. Además, antes de sustituir o purgar el líquido: palanca en P y freno de estacionamiento aplicado (AT). No eleves ni trabajes bajo el vehículo si alguna de las seis condiciones no se cumple."
+    action_type: "verify"
+    target: "lift.support_points"
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects: ["vehicle.parking_brake_set", "vehicle.shift_in_park", "vehicle.engine_off", "vehicle.level_hard_surface", "vehicle.wheel_chocks_placed", "vehicle.unloaded"]
+    checks: []
+    hints: ["Borrador GT-173 (2026-12-19): procedimiento draft / executable: false; uso interno de simulación; NO es una guía de taller real. Las specs nuevas (S-021) están unverified y pendientes de dictamen.", "OM18092S p. 394 (S-012) y decisión QA de 2026-12-17: freno de estacionamiento firmemente accionado y palanca en P (6AT) / R (6MT) durante toda la elevación, con motor apagado y sobre terreno nivelado y estable.", "Calzos obligatorios en las ruedas que permanezcan en el suelo (RM2098-ES RM1000000011BNH, bnh:64 y reglas de calzado bnh:101-134; S-020). Vehículo sin carga (bnh:39).", "Precondición de servicio del líquido (RM2098-ES 13YQY y 11CIP; spec brakes.service_fluid_precondition): palanca en P y freno de estacionamiento aplicado (AT) antes de sustituir o purgar; nivel MIN–MAX durante la purga; no accionar el actuador del freno con aire en el sistema.", "Las posiciones de gato y soportes están en la spec verificada lift.support_points.jack_stand_locations_rm2098 (S-020; ilustración D105260E01 sin reproducir; no se derivan distancias). El esquema 2D enlaza el punto de apoyo de contexto: no representa una ubicación real."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.front_pads_and_discs.place_jack_stands"
+    title: "Colocar el gato y los soportes de gato en las posiciones especificadas (spec verificada)"
+    instruction: "Con el vehículo ya preparado, eleva con el gato hidráulico de taller (no el gato suministrado con el vehículo) y apoya el vehículo en los soportes de gato con protección de goma. Posiciones según RM2098-ES RM1000000011BNH e ilustración D105260E01 (spec verificada; sin escala, no se derivan distancias): gato delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras, y detrás en la zona del diferencial; soportes en cuatro posiciones de los faldones laterales, delanteras y traseras, una a cada lado. Aplica gato y soportes exactamente en las posiciones especificadas; nunca dejes ni trabajes con el vehículo sostenido solo por el gato."
+    action_type: "place_tool"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.parking_brake_set", "vehicle.shift_in_park", "vehicle.engine_off", "vehicle.level_hard_surface", "vehicle.wheel_chocks_placed", "vehicle.unloaded"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: true
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+      - type: "safety_gate"
+        rule: "vehicle.unloaded == true"
+    hints: ["RM2098-ES RM1000000011BNH (S-020): superficie llana y calzos siempre (bnh:64); soportes con protecciones de goma (bnh:70); aplicar gato y soportes exactamente en las posiciones especificadas (bnh:92); nunca trabajar con el vehículo sostenido solo por el gato (bnh:95).", "OM18092S p. 394 (S-012): no usar el gato suministrado con el vehículo; no colocar ninguna parte del cuerpo bajo el vehículo sostenido solo por el gato; no arrancar el motor con el vehículo sujeto por el gato; no levantar con nadie dentro.", "Contrato v0.2 (ADR-0012): este paso activa el estado protegido vehicle.supported_on_jack_stands con parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) y tool_required de tool.jack_stands (safety_equipment: true). Borrador draft: no ejecutable en la app."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.front_pads_and_discs.remove_front_wheel_left"
+    title: "Extraer la rueda delantera izquierda"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda delantera izquierda. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.front_wheel_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).", "No consta la medida del vaso de rueda en el RM: no se especifica.", "Borrador: 13XHL es la vía documentada para la pinza opuesta; no se infiere separar la pinza delantera sin desconectar la manguera (H-22)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.drain_brake_fluid_left"
+    title: "Drenar el líquido de frenos (lado izquierdo; sin cantidad publicada)"
+    instruction: "Abre la vía hidráulica drenando líquido de frenos de forma controlada en un recipiente. El RM no publica capacidad de líquido de frenos: no se inventa volumen (H-3/H-23). "
+    action_type: "drain"
+    target: "brakes.brake_circuit"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_wheel_removed_left"]
+    effects: ["brakes.fluid_drained"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: orden del manual: rueda, drenar líquido, pastillas, manguera, cilindro + soporte, disco. El líquido drenado sin cantidad publicada (H-3).", "Lavar la pintura inmediatamente si cae líquido de frenos; evitar el contacto con la piel; no accionar el actuador del freno con aire en el sistema.", "No se usa action_type fill con volumen inventado (H-23)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: "brake.front_pads_and_discs.remove_front_pads_left"
+    title: "Extraer el kit de pastillas delanteras izquierdo"
+    instruction: "Extrae el kit de pastillas delantero izquierdo: 2 clips de pasador; con el punzón de clavo de 3 mm y el martillo extrae los 2 pasadores deslizantes y la placa de soporte; extrae las 2 pastillas y los calces antichirrido n.º 1 y n.º 2 de cada pastilla. El RM no da par para estos elementos: no se inventa."
+    action_type: "remove"
+    target: "brakes.front_pads"
+    tool: "tool.center_punch_3mm"
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_drained", "brakes.front_wheel_removed_left"]
+    effects: ["brakes.front_pads_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.center_punch_3mm"
+      - type: "tool_required"
+        tool: "tool.hammer"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: 2 clips de pasador; punzón de clavo de 3 mm y martillo para los 2 pasadores deslizantes y la placa de soporte; 2 pastillas; calces antichirrido n.º 1 y n.º 2 de cada pastilla.", "No reutilizar clips; no hay par especificado para pasadores, clips, placa ni calces.", "Conservar los calces si se reutilizan; el n.º 2 va con la flecha hacia abajo al instalar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: "brake.front_pads_and_discs.disconnect_front_hose_left"
+    title: "Desconectar la manguera flexible delantera n.º 1 (lado izquierdo)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible delantera n.º 1 izquierda de la pinza: perno de unión y 2 juntas (se instalan nuevas). Evita dañar el tubo rígido y no reutilices clips."
+    action_type: "remove"
+    target: "brakes.front_hose_no1"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_pads_removed_left"]
+    effects: ["brakes.front_hose_disconnected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHL y RM1000000013XHP: desconectar la manguera; al instalar se usan 2 juntas nuevas y perno de unión nuevo; clip nuevo (11CJ9).", "No reutilizar clips ni abrazaderas de plástico; mangueras exentas de aceite/grasa; evitar suciedad; no doblar ni dañar el tubo (11CIN/11CIL).", "Esquema 2D: nodo de unión de manguera; no representa la posición real."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.remove_front_caliper_left"
+    title: "Extraer el conjunto del cilindro y soporte delantero izquierdo"
+    instruction: "Extrae el conjunto del cilindro y soporte delantero izquierdo (pinza opuesta/Brembo) retirando sus 2 pernos. No desmontes la pinza: la reparación de la pinza (aire comprimido, grasa de glicol, sellos nuevos) queda fuera de alcance."
+    action_type: "remove"
+    target: "brakes.front_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_disconnected_left"]
+    effects: ["brakes.front_caliper_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: extraer el conjunto del cilindro y soporte (2 pernos).", "H-31: los temas RM1000000013XHM y RM1000000013XHO (desmontaje/montaje de la pinza, con aire comprimido y grasa de glicol) quedan fuera de alcance."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.remove_front_disc_left"
+    title: "Extraer el disco de freno delantero izquierdo"
+    instruction: "Extrae el disco de freno delantero izquierdo del cubo. Si se va a reutilizar, marca previamente la correspondencia disco–cubo."
+    action_type: "remove"
+    target: "brakes.front_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_removed_left"]
+    effects: ["brakes.front_disc_removed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: extraer el disco (marcas de correspondencia disco–cubo si se reutiliza).", "No inventar pares para las tuercas de cubo en esta fase; en la inspección el disco se aprieta con 5 tuercas de cubo a 120 N·m (spec verified wheels.nut_torque)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.inspect_front_left"
+    title: "Inspeccionar disco, pastillas, pinza y cubo delanteros (lado izquierdo)"
+    instruction: "Con las piezas desmontadas, inspecciona: cilindro y pistón (corrosión/rayaduras); espesor del forro de pastilla (estándar 8,9 mm; mínimo 1,2 mm); espesor del disco con micrómetro (estándar 30,0 mm; mínimo 28,0 mm); descentramiento del disco con indicador de cuadrante y base magnética en el amortiguador (máximo 0,075 mm a 10 mm del borde exterior), con el disco montado en el cubo y apretado con las 5 tuercas de cubo a 120 N·m; y, antes, holgura del cojinete del cubo y descentramiento del cubo (máximo 0,05 mm cada uno). No uses check measurement numérico (los umbrales no traen tolerancia, H-4/H-32): compara con las specs textuales indicadas."
+    action_type: "inspect"
+    target: "brakes.front_discs"
+    tool: "tool.dial_indicator_magnetic_base"
+    parameters:
+      pad_thickness_standard: "@spec(brakes.front_pad_thickness_standard)"
+      pad_thickness_min: "@spec(brakes.front_pad_thickness_min)"
+      disc_thickness_standard: "@spec(brakes.front_disc_thickness_standard)"
+      disc_thickness_min: "@spec(brakes.front_disc_thickness_min)"
+      disc_runout_max: "@spec(brakes.front_disc_runout_max)"
+      hub_bearing_clearance_max: "@spec(brakes.front_hub_bearing_clearance_max)"
+      hub_runout_max: "@spec(brakes.front_hub_runout_max)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_disc_removed_left"]
+    effects: ["brakes.front_inspected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.dial_indicator_magnetic_base"
+      - type: "tool_required"
+        tool: "tool.micrometer"
+      - type: "tool_required"
+        tool: "tool.rule"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHN (inspección): cilindro/pistón; espesor del forro de pastilla (estándar 8,9 mm; mínimo 1,2 mm); espesor del disco (estándar 30,0 mm; mínimo 28,0 mm); descentramiento máximo 0,075 mm a 10 mm del borde exterior; disco apretado con las 5 tuercas de cubo a 120 N·m. Tema RM1000000014D0L: tabla de pinzas opuestas con 8,9/1,2 mm, 30,0/28,0 mm y 0,075 mm.", "Cubo: RM1000000011CBU: holgura máxima del cojinete 0,05 mm y descentramiento máximo del cubo 0,05 mm; rueda a 120 N·m (H-22/H-28: se comprueba dentro de la vertical de frenos).", "La base magnética se coloca en el amortiguador y se mantiene lejos del cubo/cojinete y del sensor de velocidad.", "H-4/H-32: sin tolerancia no se usa check measurement; los valores se comparan en texto con las specs. Si el forro o el disco están por debajo del mínimo, el manual manda sustituir (decisión del técnico; sin ramas en v0.2).", "Si el disco está fuera de mínimo se sustituye; no se inventan tolerancias ni valores de mecanizado."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.install_front_disc_left"
+    title: "Instalar el disco de freno delantero izquierdo"
+    instruction: "Instala el disco delantero izquierdo en el cubo: alinea las marcas de correspondencia si se reutiliza; si es nuevo, móntalo y mide su descentramiento; aprieta provisionalmente las tuercas de cubo."
+    action_type: "install"
+    target: "brakes.front_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_inspected_left"]
+    effects: ["brakes.front_disc_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar el disco; alinear marcas si se reutiliza; si es nuevo, montar y medir descentramiento; apretar provisionalmente las tuercas de cubo.", "El descentramiento máximo del disco es 0,075 mm a 10 mm del borde exterior (spec brakes.front_disc_runout_max, unverified)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.install_front_caliper_left"
+    title: "Instalar el conjunto del cilindro y soporte delantero izquierdo"
+    instruction: "Instala el conjunto del cilindro y soporte delantero izquierdo con sus 2 pernos: enróscalos a mano hasta que no giren. Después se aprietan a 120 N·m; el perno superior se aprieta a 111,6 N·m con llave de tuercas de unión de 17 mm (SST 09017-1C130) y llave dinamométrica de 400 mm aplicando la fórmula de par T' = (L2/(L1+L2)) × T."
+    action_type: "install"
+    target: "brakes.front_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_disc_installed_left"]
+    effects: ["brakes.front_caliper_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar el conjunto del cilindro y soporte (2 pernos); a mano hasta que no giren y luego a 120 N·m; perno superior con llave de tuercas de unión de 17 mm: 111,6 N·m con llave de unión de 30 mm y dinamométrica de 400 mm (fórmula de 11BNG).", "H-1: la tabla 14D0K rotula la fila de 120/111,6 N·m como «trasero» bajo frenos delanteros; 13XHP da 120 N·m a los 2 pernos y 111,6 N·m con llave de 17 mm. Discrepancia a dictamen; prevalece 13XHP.", "No se inventa la medida de la llave de 30 mm ni se declara herramienta no documentada en tools.yaml."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.torque_front_caliper_left"
+    title: "Apretar los 2 pernos del conjunto del cilindro delantero izquierdo a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta los 2 pernos del conjunto del cilindro y soporte delantero izquierdo al par de la especificación: 120 N·m (1224 kgf·cm, 89 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_caliper"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_caliper_to_knuckle_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_installed_left"]
+    effects: ["brakes.front_caliper_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: 120 N·m (1224 kgf·cm, 89 ft·lbf) para los 2 pernos.", "H-1: discrepancia de rótulo en 14D0K («trasero») registrada; no cambia la lectura del tema 13XHP.", "Spec brakes.front_caliper_to_knuckle_torque: candidata unverified (S-021); sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.torque_front_caliper_union_wrench_left"
+    title: "Apretar el perno superior del cilindro delantero izquierdo a 111,6 N·m con SST 09017-1C130 (17 mm)"
+    instruction: "Con la llave de tuercas de unión SST 09017-1C130 (17 mm) y la llave dinamométrica de 400 mm, aprieta el perno superior del cilindro delantero izquierdo al par de la especificación: 111,6 N·m (1138 kgf·cm, 82 ft·lbf), aplicando la fórmula de par con herramienta adicional T' = (L2/(L1+L2)) × T."
+    action_type: "torque"
+    target: "brakes.front_caliper"
+    tool: "tool.sst_union_nut_wrench_17mm"
+    parameters:
+      torque: "@spec(brakes.front_caliper_to_knuckle_torque_union_wrench)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_torqued_left"]
+    effects: ["brakes.front_caliper_union_wrench_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_17mm"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: perno superior con llave de tuercas de unión de 17 mm; 111,6 N·m (1138 kgf·cm, 82 ft·lbf) con llave de unión de 30 mm y dinamométrica de 400 mm; método de la fórmula de par del tema RM1000000011BNG.", "SST 09017-1C130 (17 mm): tema RM1000000014D21. H-1: la fila de 14D0K sigue rotulada «trasero».", "Spec brakes.front_caliper_to_knuckle_torque_union_wrench candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.install_front_pads_and_shims_left"
+    title: "Instalar pastillas, calces y accesorios delanteros izquierdo"
+    instruction: "Aplica grasa para frenos de disco en la pastilla y en el calce antichirrido n.º 1. Instala las pastillas con sus calces: calce n.º 2 con la flecha hacia abajo. Monta la placa de soporte n.º 1, los 2 pasadores deslizantes y 2 clips nuevos en el conjunto del cilindro. El RM no da par para estos elementos: no se inventa."
+    action_type: "install"
+    target: "brakes.front_pads"
+    tool: null
+    parameters:
+      shim_orientation: "@spec(brakes.front_pad_shim_orientation)"
+      pad_grease: "@spec(brakes.front_pad_grease)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_union_wrench_torqued_left"]
+    effects: ["brakes.front_pads_installed_left", "brakes.front_shims_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1; calce n.º 2 con la flecha hacia abajo; placa de soporte n.º 1, 2 pasadores deslizantes y 2 clips en el conjunto del cilindro.", "No reutilizar clips; la grasa no lleva marca ni cantidad en el RM.", "Aviso: flecha del calce n.º 2 hacia abajo (delantero); el trasero n.º 1 va hacia arriba."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: "brake.front_pads_and_discs.connect_front_hose_left"
+    title: "Conectar la manguera flexible delantera n.º 1 (lado izquierdo) con juntas y perno nuevos"
+    instruction: "Conecta la manguera flexible delantera n.º 1 izquierda a la pinza con 2 juntas nuevas y perno de unión nuevo. No reutilices clips ni abrazaderas; mantén la manguera exenta de aceite y grasa y evita suciedad y torsiones."
+    action_type: "install"
+    target: "brakes.front_hose_no1"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_pads_installed_left", "brakes.front_shims_installed_left"]
+    effects: ["brakes.front_hose_connected_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: conectar la manguera flexible n.º 1 con 2 juntas nuevas y perno de unión nuevo; par 26 N·m (paso siguiente).", "Precauciones (11CIL/11CIN): no reutilizar clips; mangueras sin aceite/grasa; sin torsiones ni retorceduras; tubo por el centro de los ojales; no doblar ni dañar el tubo.", "El paso de apriete a 26 N·m es obligatorio y no puede omitirse."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.torque_front_hose_union_left"
+    title: "Apretar el perno de unión de la manguera delantera izquierda a 26 N·m"
+    instruction: "Con la llave dinamométrica y sujetando con la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta el perno de unión de la manguera delantera izquierda al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_union_bolt_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_connected_left"]
+    effects: ["brakes.front_hose_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHP y RM1000000014D0K: 26 N·m (265 kgf·cm, 19 ft·lbf) para el perno de unión de la manguera.", "SST 09017-1C100 (10 mm): temas RM1000000011CJ9 y RM1000000014D21. No dañar el tubo.", "Spec brakes.front_hose_union_bolt_torque candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.check_fluid_level_left"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (lado izquierdo)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_torqued_left"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.", "OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.", "H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.front_pads_and_discs.bleed_brake_lines_left"
+    title: "Purgar el circuito de frenos (lado izquierdo): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_filled", "brakes.front_hose_torqued_left"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.", "RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).", "H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.", "No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.front_pads_and_discs.torque_bleed_screws_left"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (lado izquierdo)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).", "H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.", "Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.front_pads_and_discs.check_leaks_and_level_left"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX (lado izquierdo)"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked", "brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHP, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.", "Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.", "H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.front_pads_and_discs.install_front_wheel_left"
+    title: "Colocar la rueda delantera izquierda"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda delantera izquierda en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.leaks_checked", "brakes.fluid_level_checked", "brakes.front_wheel_removed_left"]
+    effects: ["brakes.front_wheel_installed_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar la rueda (par 120 N·m; spec verified wheels.nut_torque).", "No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.torque_front_wheel_left"
+    title: "Apretar las tuercas de la rueda delantera izquierda a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda delantera izquierda a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_wheel_installed_left"]
+    effects: ["brakes.front_wheel_torqued_left"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en 13XHP, 11CBU y 14D0K (H-30).", "H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.", "No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.remove_front_wheel_right"
+    title: "Extraer la rueda delantera derecha"
+    instruction: "Con el vehículo sobre los soportes de gato, extrae la rueda delantera derecha. El RM2098-ES no tiene tema propio de extracción de rueda ni indica medida de vaso: no se inventa."
+    action_type: "remove"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.front_wheel_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: primer paso, extraer la rueda. El par de las tuercas de rueda es 120 N·m (spec verified wheels.nut_torque, S-012; H-30).", "No consta la medida del vaso de rueda en el RM: no se especifica.", "Borrador: 13XHL es la vía documentada para la pinza opuesta; no se infiere separar la pinza delantera sin desconectar la manguera (H-22)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.drain_brake_fluid_right"
+    title: "Drenar el líquido de frenos (lado derecho; sin cantidad publicada)"
+    instruction: "Abre la vía hidráulica drenando líquido de frenos de forma controlada en un recipiente. El RM no publica capacidad de líquido de frenos: no se inventa volumen (H-3/H-23). El circuito ya está drenado del lado izquierdo; completa el drenaje del lado derecho sin cantidad."
+    action_type: "drain"
+    target: "brakes.brake_circuit"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_wheel_removed_right"]
+    effects: ["brakes.fluid_drained"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: orden del manual: rueda, drenar líquido, pastillas, manguera, cilindro + soporte, disco. El líquido drenado sin cantidad publicada (H-3).", "Lavar la pintura inmediatamente si cae líquido de frenos; evitar el contacto con la piel; no accionar el actuador del freno con aire en el sistema.", "No se usa action_type fill con volumen inventado (H-23)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "brake_circuit"
+  - id: "brake.front_pads_and_discs.remove_front_pads_right"
+    title: "Extraer el kit de pastillas delanteras derecho"
+    instruction: "Extrae el kit de pastillas delantero derecho: 2 clips de pasador; con el punzón de clavo de 3 mm y el martillo extrae los 2 pasadores deslizantes y la placa de soporte; extrae las 2 pastillas y los calces antichirrido n.º 1 y n.º 2 de cada pastilla. El RM no da par para estos elementos: no se inventa."
+    action_type: "remove"
+    target: "brakes.front_pads"
+    tool: "tool.center_punch_3mm"
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_drained", "brakes.front_wheel_removed_right"]
+    effects: ["brakes.front_pads_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.center_punch_3mm"
+      - type: "tool_required"
+        tool: "tool.hammer"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: 2 clips de pasador; punzón de clavo de 3 mm y martillo para los 2 pasadores deslizantes y la placa de soporte; 2 pastillas; calces antichirrido n.º 1 y n.º 2 de cada pastilla.", "No reutilizar clips; no hay par especificado para pasadores, clips, placa ni calces.", "Conservar los calces si se reutilizan; el n.º 2 va con la flecha hacia abajo al instalar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pads"
+  - id: "brake.front_pads_and_discs.disconnect_front_hose_right"
+    title: "Desconectar la manguera flexible delantera n.º 1 (lado derecho)"
+    instruction: "Sujeta con llave y desconecta la manguera flexible delantera n.º 1 derecha de la pinza: perno de unión y 2 juntas (se instalan nuevas). Evita dañar el tubo rígido y no reutilices clips."
+    action_type: "remove"
+    target: "brakes.front_hose_no1"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_pads_removed_right"]
+    effects: ["brakes.front_hose_disconnected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHL y RM1000000013XHP: desconectar la manguera; al instalar se usan 2 juntas nuevas y perno de unión nuevo; clip nuevo (11CJ9).", "No reutilizar clips ni abrazaderas de plástico; mangueras exentas de aceite/grasa; evitar suciedad; no doblar ni dañar el tubo (11CIN/11CIL).", "Esquema 2D: nodo de unión de manguera; no representa la posición real."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.remove_front_caliper_right"
+    title: "Extraer el conjunto del cilindro y soporte delantero derecho"
+    instruction: "Extrae el conjunto del cilindro y soporte delantero derecho (pinza opuesta/Brembo) retirando sus 2 pernos. No desmontes la pinza: la reparación de la pinza (aire comprimido, grasa de glicol, sellos nuevos) queda fuera de alcance."
+    action_type: "remove"
+    target: "brakes.front_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_disconnected_right"]
+    effects: ["brakes.front_caliper_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: extraer el conjunto del cilindro y soporte (2 pernos).", "H-31: los temas RM1000000013XHM y RM1000000013XHO (desmontaje/montaje de la pinza, con aire comprimido y grasa de glicol) quedan fuera de alcance."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.remove_front_disc_right"
+    title: "Extraer el disco de freno delantero derecho"
+    instruction: "Extrae el disco de freno delantero derecho del cubo. Si se va a reutilizar, marca previamente la correspondencia disco–cubo."
+    action_type: "remove"
+    target: "brakes.front_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_removed_right"]
+    effects: ["brakes.front_disc_removed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHL: extraer el disco (marcas de correspondencia disco–cubo si se reutiliza).", "No inventar pares para las tuercas de cubo en esta fase; en la inspección el disco se aprieta con 5 tuercas de cubo a 120 N·m (spec verified wheels.nut_torque)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.inspect_front_right"
+    title: "Inspeccionar disco, pastillas, pinza y cubo delanteros (lado derecho)"
+    instruction: "Con las piezas desmontadas, inspecciona: cilindro y pistón (corrosión/rayaduras); espesor del forro de pastilla (estándar 8,9 mm; mínimo 1,2 mm); espesor del disco con micrómetro (estándar 30,0 mm; mínimo 28,0 mm); descentramiento del disco con indicador de cuadrante y base magnética en el amortiguador (máximo 0,075 mm a 10 mm del borde exterior), con el disco montado en el cubo y apretado con las 5 tuercas de cubo a 120 N·m; y, antes, holgura del cojinete del cubo y descentramiento del cubo (máximo 0,05 mm cada uno). No uses check measurement numérico (los umbrales no traen tolerancia, H-4/H-32): compara con las specs textuales indicadas."
+    action_type: "inspect"
+    target: "brakes.front_discs"
+    tool: "tool.dial_indicator_magnetic_base"
+    parameters:
+      pad_thickness_standard: "@spec(brakes.front_pad_thickness_standard)"
+      pad_thickness_min: "@spec(brakes.front_pad_thickness_min)"
+      disc_thickness_standard: "@spec(brakes.front_disc_thickness_standard)"
+      disc_thickness_min: "@spec(brakes.front_disc_thickness_min)"
+      disc_runout_max: "@spec(brakes.front_disc_runout_max)"
+      hub_bearing_clearance_max: "@spec(brakes.front_hub_bearing_clearance_max)"
+      hub_runout_max: "@spec(brakes.front_hub_runout_max)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_disc_removed_right"]
+    effects: ["brakes.front_inspected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.dial_indicator_magnetic_base"
+      - type: "tool_required"
+        tool: "tool.micrometer"
+      - type: "tool_required"
+        tool: "tool.rule"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHN (inspección): cilindro/pistón; espesor del forro de pastilla (estándar 8,9 mm; mínimo 1,2 mm); espesor del disco (estándar 30,0 mm; mínimo 28,0 mm); descentramiento máximo 0,075 mm a 10 mm del borde exterior; disco apretado con las 5 tuercas de cubo a 120 N·m. Tema RM1000000014D0L: tabla de pinzas opuestas con 8,9/1,2 mm, 30,0/28,0 mm y 0,075 mm.", "Cubo: RM1000000011CBU: holgura máxima del cojinete 0,05 mm y descentramiento máximo del cubo 0,05 mm; rueda a 120 N·m (H-22/H-28: se comprueba dentro de la vertical de frenos).", "La base magnética se coloca en el amortiguador y se mantiene lejos del cubo/cojinete y del sensor de velocidad.", "H-4/H-32: sin tolerancia no se usa check measurement; los valores se comparan en texto con las specs. Si el forro o el disco están por debajo del mínimo, el manual manda sustituir (decisión del técnico; sin ramas en v0.2).", "Si el disco está fuera de mínimo se sustituye; no se inventan tolerancias ni valores de mecanizado."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.install_front_disc_right"
+    title: "Instalar el disco de freno delantero derecho"
+    instruction: "Instala el disco delantero derecho en el cubo: alinea las marcas de correspondencia si se reutiliza; si es nuevo, móntalo y mide su descentramiento; aprieta provisionalmente las tuercas de cubo."
+    action_type: "install"
+    target: "brakes.front_discs"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_inspected_right"]
+    effects: ["brakes.front_disc_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar el disco; alinear marcas si se reutiliza; si es nuevo, montar y medir descentramiento; apretar provisionalmente las tuercas de cubo.", "El descentramiento máximo del disco es 0,075 mm a 10 mm del borde exterior (spec brakes.front_disc_runout_max, unverified)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "disc"
+  - id: "brake.front_pads_and_discs.install_front_caliper_right"
+    title: "Instalar el conjunto del cilindro y soporte delantero derecho"
+    instruction: "Instala el conjunto del cilindro y soporte delantero derecho con sus 2 pernos: enróscalos a mano hasta que no giren. Después se aprietan a 120 N·m; el perno superior se aprieta a 111,6 N·m con llave de tuercas de unión de 17 mm (SST 09017-1C130) y llave dinamométrica de 400 mm aplicando la fórmula de par T' = (L2/(L1+L2)) × T."
+    action_type: "install"
+    target: "brakes.front_caliper"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_disc_installed_right"]
+    effects: ["brakes.front_caliper_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar el conjunto del cilindro y soporte (2 pernos); a mano hasta que no giren y luego a 120 N·m; perno superior con llave de tuercas de unión de 17 mm: 111,6 N·m con llave de unión de 30 mm y dinamométrica de 400 mm (fórmula de 11BNG).", "H-1: la tabla 14D0K rotula la fila de 120/111,6 N·m como «trasero» bajo frenos delanteros; 13XHP da 120 N·m a los 2 pernos y 111,6 N·m con llave de 17 mm. Discrepancia a dictamen; prevalece 13XHP.", "No se inventa la medida de la llave de 30 mm ni se declara herramienta no documentada en tools.yaml."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.torque_front_caliper_right"
+    title: "Apretar los 2 pernos del conjunto del cilindro delantero derecho a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta los 2 pernos del conjunto del cilindro y soporte delantero derecho al par de la especificación: 120 N·m (1224 kgf·cm, 89 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_caliper"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_caliper_to_knuckle_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_installed_right"]
+    effects: ["brakes.front_caliper_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: 120 N·m (1224 kgf·cm, 89 ft·lbf) para los 2 pernos.", "H-1: discrepancia de rótulo en 14D0K («trasero») registrada; no cambia la lectura del tema 13XHP.", "Spec brakes.front_caliper_to_knuckle_torque: candidata unverified (S-021); sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.torque_front_caliper_union_wrench_right"
+    title: "Apretar el perno superior del cilindro delantero derecho a 111,6 N·m con SST 09017-1C130 (17 mm)"
+    instruction: "Con la llave de tuercas de unión SST 09017-1C130 (17 mm) y la llave dinamométrica de 400 mm, aprieta el perno superior del cilindro delantero derecho al par de la especificación: 111,6 N·m (1138 kgf·cm, 82 ft·lbf), aplicando la fórmula de par con herramienta adicional T' = (L2/(L1+L2)) × T."
+    action_type: "torque"
+    target: "brakes.front_caliper"
+    tool: "tool.sst_union_nut_wrench_17mm"
+    parameters:
+      torque: "@spec(brakes.front_caliper_to_knuckle_torque_union_wrench)"
+      wrench_formula: "@spec(brakes.hose_union_nut_wrench_formula)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_torqued_right"]
+    effects: ["brakes.front_caliper_union_wrench_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_17mm"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: perno superior con llave de tuercas de unión de 17 mm; 111,6 N·m (1138 kgf·cm, 82 ft·lbf) con llave de unión de 30 mm y dinamométrica de 400 mm; método de la fórmula de par del tema RM1000000011BNG.", "SST 09017-1C130 (17 mm): tema RM1000000014D21. H-1: la fila de 14D0K sigue rotulada «trasero».", "Spec brakes.front_caliper_to_knuckle_torque_union_wrench candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "caliper"
+  - id: "brake.front_pads_and_discs.install_front_pads_and_shims_right"
+    title: "Instalar pastillas, calces y accesorios delanteros derecho"
+    instruction: "Aplica grasa para frenos de disco en la pastilla y en el calce antichirrido n.º 1. Instala las pastillas con sus calces: calce n.º 2 con la flecha hacia abajo. Monta la placa de soporte n.º 1, los 2 pasadores deslizantes y 2 clips nuevos en el conjunto del cilindro. El RM no da par para estos elementos: no se inventa."
+    action_type: "install"
+    target: "brakes.front_pads"
+    tool: null
+    parameters:
+      shim_orientation: "@spec(brakes.front_pad_shim_orientation)"
+      pad_grease: "@spec(brakes.front_pad_grease)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_caliper_union_wrench_torqued_right"]
+    effects: ["brakes.front_pads_installed_right", "brakes.front_shims_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1; calce n.º 2 con la flecha hacia abajo; placa de soporte n.º 1, 2 pasadores deslizantes y 2 clips en el conjunto del cilindro.", "No reutilizar clips; la grasa no lleva marca ni cantidad en el RM.", "Aviso: flecha del calce n.º 2 hacia abajo (delantero); el trasero n.º 1 va hacia arriba."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "shims"
+  - id: "brake.front_pads_and_discs.connect_front_hose_right"
+    title: "Conectar la manguera flexible delantera n.º 1 (lado derecho) con juntas y perno nuevos"
+    instruction: "Conecta la manguera flexible delantera n.º 1 derecha a la pinza con 2 juntas nuevas y perno de unión nuevo. No reutilices clips ni abrazaderas; mantén la manguera exenta de aceite y grasa y evita suciedad y torsiones."
+    action_type: "install"
+    target: "brakes.front_hose_no1"
+    tool: "tool.wrench"
+    parameters:
+      new_parts: "@spec(brakes.hose_new_consumables)"
+      cautions: "@spec(brakes.hose_installation_cautions)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_pads_installed_right", "brakes.front_shims_installed_right"]
+    effects: ["brakes.front_hose_connected_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: conectar la manguera flexible n.º 1 con 2 juntas nuevas y perno de unión nuevo; par 26 N·m (paso siguiente).", "Precauciones (11CIL/11CIN): no reutilizar clips; mangueras sin aceite/grasa; sin torsiones ni retorceduras; tubo por el centro de los ojales; no doblar ni dañar el tubo.", "El paso de apriete a 26 N·m es obligatorio y no puede omitirse."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.torque_front_hose_union_right"
+    title: "Apretar el perno de unión de la manguera delantera derecha a 26 N·m"
+    instruction: "Con la llave dinamométrica y sujetando con la llave de tuercas de unión SST 09017-1C100 (10 mm), aprieta el perno de unión de la manguera delantera derecha al par de la especificación: 26 N·m (265 kgf·cm, 19 ft·lbf)."
+    action_type: "torque"
+    target: "brakes.front_hose_no1"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.front_hose_union_bolt_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_connected_right"]
+    effects: ["brakes.front_hose_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+      - type: "tool_required"
+        tool: "tool.sst_union_nut_wrench_10mm"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHP y RM1000000014D0K: 26 N·m (265 kgf·cm, 19 ft·lbf) para el perno de unión de la manguera.", "SST 09017-1C100 (10 mm): temas RM1000000011CJ9 y RM1000000014D21. No dañar el tubo.", "Spec brakes.front_hose_union_bolt_torque candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "hose_union"
+  - id: "brake.front_pads_and_discs.check_fluid_level_right"
+    title: "Añadir líquido de frenos manteniendo el nivel entre MIN y MAX (lado derecho)"
+    instruction: "Añade líquido de frenos manteniendo el nivel del depósito entre las líneas MIN y MAX. El RM no publica capacidad: no se usa la acción fill con volumen inventado (H-3/H-23). Consulta la spec del líquido: DOT 3 o DOT 4 según OM18092S p. 561; el RM solo cita DOT 3. Si cae líquido sobre la pintura, lávala inmediatamente."
+    action_type: "inspect"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+      fluid_spec: "@spec(brakes.fluid_spec)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_hose_torqued_right"]
+    effects: ["brakes.fluid_filled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CIR: nivel entre MIN y MAX; DOT 3. Tema RM1000000013YQY: palanca en P y freno de estacionamiento (AT); no accionar el actuador con aire.", "OM18092S p. 561 (S-012): líquido SAE J1703/J1704 DOT 3 o DOT 4; spec única brakes.fluid_spec (H-2), candidata unverified en este borrador.", "H-23: no usar fill; nivel MIN–MAX con spec textual; sin volumen inventado. Lavar la pintura inmediatamente si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.front_pads_and_discs.bleed_brake_lines_right"
+    title: "Purgar el circuito de frenos (lado derecho): FR→FL→TR→TD, de dentro hacia fuera"
+    instruction: "Conecta un tubo de vinilo al tapón de purga y purga el circuito en el orden documentado: Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera. Antes de purgar: palanca en P y freno de estacionamiento aplicado (AT). Durante la purga mantén el nivel entre MIN y MAX: pisa el pedal varias veces y, con el pedal pisado, afloja el tapón; aprieta y suelta cuando no salga líquido; repite hasta que no haya aire y salga líquido nuevo. Repite en las cuatro pinzas. La purga con GTS (actuador ABS/VSC) queda fuera de alcance."
+    action_type: "verify"
+    target: "brakes.brake_circuit"
+    tool: "tool.vinyl_tube"
+    parameters:
+      bleed_order: "@spec(brakes.brake_line_bleed_order)"
+      fluid_precondition: "@spec(brakes.service_fluid_precondition)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.fluid_filled", "brakes.front_hose_torqued_right"]
+    effects: ["brakes.brake_line_bled"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "tool_required"
+        tool: "tool.vinyl_tube"
+    hints: ["RM2098-ES (S-021), tema RM1000000013YQY: orden Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera; palanca en P y freno de estacionamiento (AT); nivel MIN–MAX durante la purga.", "RM1000000011CIP: purga manual con tubo de vinilo; pisar el pedal varias veces y con el pedal pisado aflojar el tapón; cerrar cuando no salga líquido; repetir. La purga con GTS y la del cilindro maestro (19 N·m, condicional) quedan fuera de alcance (H-14).", "H-15: «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical; durante la purga manual sí se pisa el pedal.", "No accionar el actuador del freno con aire en el sistema; lavar la pintura si cae líquido."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.front_pads_and_discs.torque_bleed_screws_right"
+    title: "Apretar los tapones de purga de las cuatro pinzas opuestas a 20 N·m (lado derecho)"
+    instruction: "Con la llave dinamométrica, aprieta los tapones de purga de las cuatro pinzas opuestas al par de la especificación: 20 N·m (204 kgf·cm, 15 ft·lbf). No uses el par de pinzas flotantes (8,0 N·m): no aplica a la unidad."
+    action_type: "torque"
+    target: "brakes.brake_circuit"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(brakes.bleed_screw_torque_opposed)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.brake_line_bled"]
+    effects: ["brakes.bleed_screw_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf); pinzas flotantes 8,0 N·m (referencia no aplicable).", "H-7: la unidad monta pinzas opuestas Brembo delante y detrás (S-013): 20 N·m en los cuatro tapones.", "Spec brakes.bleed_screw_torque_opposed candidata unverified; sin check measurement."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "bleed_screw"
+  - id: "brake.front_pads_and_discs.check_leaks_and_level_right"
+    title: "Comprobar fugas de líquido y nivel MIN–MAX (lado derecho)"
+    instruction: "Comprueba que no hay fugas de líquido en las conexiones y zonas intervenidas y que el nivel del depósito está entre MIN y MAX. Si el nivel está bajo, busca fugas e inspecciona las pastillas; rellena hasta MAX tras reparar. No se usa volumen inventado."
+    action_type: "verify"
+    target: "brakes.fluid_reservoir"
+    tool: null
+    parameters:
+      fluid_level: "@spec(brakes.fluid_level_limits)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.bleed_screw_torqued"]
+    effects: ["brakes.leaks_checked", "brakes.fluid_level_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), temas RM1000000013XHP, RM1000000013YQY y RM1000000011CIR: comprobar fugas de líquido; nivel entre MIN y MAX; si está bajo, buscar fugas e inspeccionar las pastillas; rellenar a MAX tras reparar.", "Lavar la pintura inmediatamente si cae líquido; evitar contacto con la piel.", "H-3/H-23: sin capacidad publicada; nivel con spec textual brakes.fluid_level_limits."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "fluid_reservoir"
+  - id: "brake.front_pads_and_discs.install_front_wheel_right"
+    title: "Colocar la rueda delantera derecha"
+    instruction: "Con fugas y nivel comprobados, coloca la rueda delantera derecha en el cubo y enrosca las tuercas a mano. El apriete a 120 N·m es el paso siguiente y no puede omitirse."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.leaks_checked", "brakes.fluid_level_checked", "brakes.front_wheel_removed_right"]
+    effects: ["brakes.front_wheel_installed_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000013XHP: instalar la rueda (par 120 N·m; spec verified wheels.nut_torque).", "No consta medida de vaso de rueda en el RM; no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.torque_front_wheel_right"
+    title: "Apretar las tuercas de la rueda delantera derecha a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de la rueda delantera derecha a 120 N·m (1224 kgf·cm, 89 ft·lbf), en cruz."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_wheel_installed_right"]
+    effects: ["brakes.front_wheel_torqued_right"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en 13XHP, 11CBU y 14D0K (H-30).", "H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.", "No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "brake.front_pads_and_discs.lower_vehicle_and_remove_jack_stands"
+    title: "Bajar el vehículo al suelo y retirar los soportes de gato (mismos puntos)"
+    instruction: "Con las ruedas instaladas y apretadas, las fugas y el nivel comprobados, retira los soportes de gato de las mismas posiciones especificadas en que se colocaron y baja el vehículo al suelo con el gato hidráulico. Antes de bajar, coloca los calzos según las reglas del RM (bnh:123-134). No arranques el motor hasta que el vehículo esté en el suelo y sin soportes."
+    action_type: "lower_vehicle"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.supported_on_jack_stands", "brakes.front_wheel_torqued_left", "brakes.front_wheel_torqued_right", "brakes.front_hose_torqued_left", "brakes.front_hose_torqued_right", "brakes.front_caliper_torqued_left", "brakes.front_caliper_torqued_right", "brakes.front_caliper_union_wrench_torqued_left", "brakes.front_caliper_union_wrench_torqued_right", "brakes.front_pads_installed_left", "brakes.front_pads_installed_right", "brakes.front_shims_installed_left", "brakes.front_shims_installed_right", "brakes.bleed_screw_torqued", "brakes.leaks_checked", "brakes.fluid_level_checked"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: false
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+    hints: ["Transición modelada del contrato v0.2 (ADR-0012): action_type lower_vehicle con efecto { state: vehicle.supported_on_jack_stands, value: false } y parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) (el mismo que la activación).", "RM2098-ES RM1000000011BNH (S-020), reglas de calzado al bajar (bnh:123-134): si bajas primero las ruedas delanteras, calzos delante de las traseras; si bajas primero las traseras, calzos detrás de las delanteras.", "OM18092S p. 394 (S-012): no arrancar el motor con el vehículo sujeto por el gato.", "Las dos ruedas delanteras deben estar colocadas y apretadas a 120 N·m antes de bajar."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "brake.front_pads_and_discs.final_verification"
+    title: "Verificación final: ruedas apretadas, fugas y nivel comprobados (delantero)"
+    instruction: "Con el vehículo en el suelo y sin soportes de gato, repasa la verificación final: ruedas delanteras apretadas a 120 N·m; mangueras conectadas con juntas y perno nuevos y apretadas a 26 N·m; pernos de pinza a 120 N·m y perno superior con llave de unión a 111,6 N·m; purga realizada en las cuatro ruedas y tapones a 20 N·m; fugas comprobadas y nivel entre MIN y MAX. Opcional futuro no modelado: altura de pedal (150 mm AT), juego libre (0,5–2,7 mm) y reserva (superior a 55 mm a 490 N). Recoge herramientas y limpia derrames."
+    action_type: "verify"
+    target: "wheels.wheel"
+    tool: null
+    parameters: {}
+    preconditions: ["brakes.front_caliper_torqued_left", "brakes.front_caliper_torqued_right", "brakes.front_caliper_union_wrench_torqued_left", "brakes.front_caliper_union_wrench_torqued_right", "brakes.front_hose_torqued_left", "brakes.front_hose_torqued_right", "brakes.front_pads_installed_left", "brakes.front_pads_installed_right", "brakes.front_shims_installed_left", "brakes.front_shims_installed_right", "brakes.front_wheel_torqued_left", "brakes.front_wheel_torqued_right", "brakes.bleed_screw_torqued", "brakes.leaks_checked", "brakes.fluid_level_checked"]
+    effects: []
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == false"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+    hints: ["Borrador GT-173 (2026-12-19): uso interno de simulación; no es una guía de taller real.", "Aviso: la comprobación VSC con GTS y el «no pisar el pedal» asociado (11CIP) quedan fuera de la vertical (H-14/H-15).", "Lavar la pintura inmediatamente si cae líquido; no accionar el actuador del freno con aire en el sistema.", "Reservas: variante por equipamiento/metadatos sin confirmación por VIN (H-12); discrepancias H-1/H-2/H-4/H-19/H-20/H-32 pendientes de dictamen; piezas sin OEM (H-8)."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"

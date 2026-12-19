@@ -628,3 +628,44 @@ sources:
       vehicle.supported_on_jack_stands); el pack está validated / executable: true
       desde la promoción controlada de 2026-12-17 (veredicto separado favorable
       de QA).
+
+  - id: S-021
+    type: service_manual
+    title: "RM2098-ES · temas revisados de frenos delanteros y traseros, freno de estacionamiento, mangueras/conductos, ruedas/neumáticos, cubos y mantenimiento general"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "Publicación RM2098 (pubId M4-M3W8Bxx4OuExTrWlV; altPubId RM2098), temas revisados a texto completo en el borrador GT-173 (2026-12-19): frenos delanteros para pinzas opuestas (RM1000000013XHK, RM1000000013XHL, RM1000000013XHM, RM1000000013XHN, RM1000000013XHO, RM1000000013XHP), frenos traseros para pinzas opuestas (RM1000000013YOG, RM1000000013YOH, RM1000000013YOI, RM1000000013YOJ, RM1000000013YOK, RM1000000013YOL), datos de servicio y preparación (RM1000000014D0L, RM1000000014D0K, RM1000000014D0Q, RM1000000014D21, RM1000000014D93, RM1000000014D94, RM1000000011BPM, RM1000000011BPN, RM1000000011BPO, RM1000000011BPP, RM1000000011BPQ, RM1000000011BSO), freno de estacionamiento (RM1000000013YNM, RM1000000013YNH, RM1000000013YNK, RM1000000011CJU, RM1000000011CJL), mangueras y conductos (RM1000000011CJA, RM1000000011CJB, RM1000000011CJ9, RM1000000011CJJ, RM1000000011CJK, RM1000000011CJI, RM1000000011CIN, RM1000000011CIO, RM1000000011CIL, RM1000000014FFU, RM1000000011BNG, RM1000000011CIR, RM1000000013YQY, RM1000000011CIP), ruedas/neumáticos/TPWS (RM1000000011CFA, RM1000000011BSL, RM1000000011BPF, RM1000000011BTR, RM1000000011IEQ, RM1000000011CE8, RM1000000011CES, RM1000000011CEP) y cubos (RM1000000011CBU, RM1000000011CC3). Variantes: temas «para pinzas opuestas» con term-date-from 201703 sin fin; temas de ruedas/neumáticos y cubos según su tema"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/RM2098-ES/topics/<id en minúsculas>.html (lista de ids revisados en edition; p. ej. rm1000000013xhn.html, rm1000000013yoj.html, rm1000000011cfa.html); la publicación completa sigue en S-014 y la fuente acotada previa del cambio de aceite en S-020"
+    accessed: "2026-12-19"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Fuente de alcance acotado (patrón S-020) creada por el Archivista GT86 el
+      2026-12-19 para el borrador de la segunda vertical (ticket GT-173): son los
+      temas de RM2098-ES revisados a texto completo para frenos, freno de
+      estacionamiento, mangueras/conductos, ruedas/neumáticos y cubos
+      (review_level: full_text y full_text_reviewed: true son ciertos para esos
+      temas). La publicación completa sigue registrada en S-014 con
+      applies_to_unit: pending y la publicación no se copia al repositorio. En el
+      pack solo hay resúmenes propios y citas con localización (tema y sección),
+      sin texto literal extenso ni ilustraciones Toyota (las figuras C378335E01,
+      C378336E01, C224078, C221582E05 no se reproducen; el SVG 2D del borrador es
+      obra original propia con licencia registrada). Procedencia: toyota-tech.eu,
+      suscripción personal del usuario; licencia de uso personal, no publicar, no
+      compartir, no redistribuir. Aplicabilidad a la unidad: variante europea
+      ZN6, unidad España 2019 6AT FA20 con frenos Brembo delanteros y traseros y
+      neumáticos 215/45R17 87W sobre llanta de aluminio 17×7,5J (S-013); la
+      selección de variante por metadatos term-date-from/to y equipamiento es
+      una regla inferida de los metadatos —no documentada en el manual— y no es
+      confirmación oficial de Toyota por VIN (reserva H-12). Los temas «para
+      pinzas flotantes» y las filas de acero quedan como referencia no aplicable.
+      Datos de identificación de la NCF-ES (S-015) y del TSB CP-0020T-0215 (S-019)
+      se citan solo como candidatos de identificación (ADR-0014). Todos los
+      valores derivados de esta fuente quedan unverified en el borrador hasta
+      dictamen de verificación de Mavis; no son guía de taller real. Discrepancias
+      documentadas en docs/frenos-ruedas-y-neumaticos-gt86.md: H-1, H-2, H-3,
+      H-4, H-18, H-19, H-20, H-21, H-22, H-23, H-24, H-25, H-26, H-28, H-29,
+      H-31, H-32 y H-33.

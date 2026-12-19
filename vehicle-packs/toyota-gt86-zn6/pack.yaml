@@ -10,6 +10,13 @@
 # 9 partes, 11 herramientas, 3 consumibles; 1 procedimiento estructurado validated / executable: true
 # (23 pasos, ninguno opcional);
 # 1 asset 2D con licencia registrada. El pack_hash vigente es el que reporta `npm run validate:packs`.
+# Borrador de la segunda vertical (GT-173, 2026-12-19, Archivista GT86): fuente acotada S-021; 84 specs nuevas
+# unverified (S-021, S-015, S-019 y la aproximación ADR-0014 brakes.front_pad_part_number); 92 estados nuevos;
+# 12 herramientas, 29 piezas y 3 consumibles nuevos; asset 2D original propio assets/gt86-brakes-2d.svg
+# (licencia registrada en assets/licenses.yaml); 4 procedimientos draft / executable: false
+# (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation y
+# brake.hose_replacement), pendientes de dictamen de verificación y de revisión de Mavis (tester).
+# La promoción vigente del pack (validated) y de maint.oil_and_filter (executable: true) no se altera.
 schema: garage-twin/vehicle-pack@0.2
 id: toyota-gt86-zn6
 version: 0.1.0-plan
@@ -167,12 +174,37 @@ procedures:
     note: "Procedimiento estructurado v0.2 (validated, executable: true desde la promoción controlada del 2026-12-17 tras el veredicto separado favorable de QA, docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md; 23 pasos, ninguno opcional: la unión del filtro es ordinaria y encadena extracción → instalación → apriete a 45 N·m; prepare_vehicle con checks: [] y safety_gate: false [CP-A/P1-N1]; los seis estados auxiliares siguen exigiéndose como precondición y gate en place_jack_stands y cinco en la bajada); uso interno de simulación, no es una guía de taller real; guía narrativa en procedures/cambio-aceite-y-filtro.md."
     blocked_by: []
   - id: brake.front_pads_and_discs
-    title: "Sustitución de pastillas y discos de freno delanteros"
-    status: planned
+    title: "Sustitución de pastillas y discos de freno delanteros (pinzas opuestas / Brembo), con inspección de espesores, descentramiento y cubo"
+    status: draft
     executable: false
     risk: high
-    document: null
-    note: "Se aborda en el Tramo 2; requiere tabla de verdad y procedimiento propios."
+    document: "procedures/brake-pads-and-discs.yaml"
+    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021, S-015, S-019) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 44 pasos, draft / executable: false. Fuentes: RM2098-ES (S-021, temas de frenos delanteros para pinzas opuestas), NCF (S-015) y TSB (S-019) solo para identificación; elevación S-020 y OM18092S p. 394 (S-012). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-pads-and-discs.md. Uso interno de simulación; no es guía de taller real. La promoción vigente del pack y de maint.oil_and_filter no se altera."
+  - id: brake.rear_pads_and_discs
+    title: "Sustitución de pastillas y discos de freno traseros (pinzas opuestas / Brembo), con inspección del tambor y ajuste del freno de estacionamiento, y purga"
+    status: draft
+    executable: false
+    risk: high
+    document: "procedures/brake-rear-pads-and-discs.yaml"
+    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021, S-015, S-019) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 50 pasos, draft / executable: false. Incluye inspección del tambor y de las zapatas (sin sustitución de zapatas: condicional, fuera del borrador) y ajuste del freno de estacionamiento con retorno de 10 muescas; errata H-19 anotada. Fuentes: RM2098-ES (S-021, temas de frenos traseros para pinzas opuestas y freno de estacionamiento). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-rear-pads-and-discs.md. Uso interno de simulación; no es guía de taller real."
+  - id: wheels.tire_inspection_and_rotation
+    title: "Inspección de neumáticos y llantas, presiones, rotación e inspección de mangueras/conductos y freno de estacionamiento (sin abrir circuito)"
+    status: draft
+    executable: false
+    risk: medium
+    document: "procedures/wheels-tire-inspection-and-rotation.yaml"
+    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 12 pasos, draft / executable: false; riesgo medium; equilibrado en posiciones opcionales (optional: true); patrón de rotación como inferencia de la figura C224078 (H-33); cubos fuera de esta vertical (H-28); TPWS solo aviso (H-26). Fuentes: RM2098-ES (S-021, temas de neumático y rueda, mantenimiento de chasis y frenos). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/wheels-tire-inspection-and-rotation.md. Uso interno de simulación; no es guía de taller real."
+  - id: brake.hose_replacement
+    title: "Sustitución de mangueras flexibles de freno (delanteras y traseras), con clip, juntas y perno de unión nuevos, y purga"
+    status: draft
+    executable: false
+    risk: high
+    document: "procedures/brake-hose-replacement.yaml"
+    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 53 pasos, draft / executable: false; cuatro esquinas desplegadas (delantera izquierda y derecha, trasera izquierda y derecha) con purga por esquina; par de la tuerca de unión al tubo 15 N·m, fijación 33 N·m y perno de unión nuevo 26 N·m; la sustitución del tubo rígido no se modela (H-29). Fuentes: RM2098-ES (S-021, temas de manguera flexible delantera y trasera, tubo rígido, precauciones, fórmula de par, líquido y purga). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-hose-replacement.md. Uso interno de simulación; no es guía de taller real."
 
 diagnostics:
   - id: diag.p0301_misfire_cylinder_1
@@ -199,4 +231,5 @@ quality:
     - "Limitación declarada P2-N1 (veredicto separado de QA 2026-12-17): una unidad 6MT puede abrir sesión y ejecutar el procedimiento de 6AT; el perfil 6MT no se habilita y la edición de perfil no se habilita hasta cerrar esta limitación (la unidad es 6AT). Las 8 specs de RM2098-ES declaran «6AT y 6MT (tema común de gama; no consta transmisión en el tema)»; no se extrapola a 6MT nada específico de 6AT"
     - "Procedimiento de frenos aún no redactado (la unidad monta frenos Brembo delanteros y traseros según S-013; faltan datos de servicio)"
     - "Caso P0301 sin causa oculta ni pruebas definidas"
+    - "Borrador de la segunda vertical (ticket GT-173, 2026-12-19): cuatro procedimientos draft / executable: false (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation y brake.hose_replacement) con 84 specs nuevas unverified y un asset 2D propio; pendientes de dictamen de verificación de las specs (S-021/S-015/S-019) y de revisión de Mavis (tester) antes de cualquier promoción (ver docs/frenos-ruedas-y-neumaticos-gt86.md §6 y §7). La reserva previa sobre frenos queda cubierta por el borrador, sin promoción hasta dictamen"
   # Pendiente no bloqueante (ADR-0014): confirmar la fidelidad de los 4 números de pieza OEM aproximados con catálogo EPC/FRT oficial (2019 6AT, por VIN); sustituibles por dato oficial manual.

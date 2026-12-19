@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img" aria-labelledby="gt86-brakes-title gt86-brakes-desc" lang="es" data-gt-asset="gt86-brakes-2d" data-gt-asset-version="1.0.0" preserveAspectRatio="xMidYMid meet">
+  <title id="gt86-brakes-title">Frenos, ruedas y mangueras del GT86 · esquema 2D de relaciones del borrador</title>
+  <desc id="gt86-brakes-desc">Esquema original de GarageTwin, obra propia del proyecto y sin escala, para el borrador de la segunda vertical del Toyota GT86 (pack toyota-gt86-zn6): rincón de rueda y freno (neumático, llanta, válvula TPWS, cubo, disco, pinza, pastillas, calces, herrajes, tambor y zapatas del freno de estacionamiento, tapón de ajuste, manguera flexible, unión de manguera, clip, tubo rígido, tornillo de purga), depósito y circuito esquemático de líquido, palanca del freno de estacionamiento y punto de apoyo con soporte de gato. No reproduce ilustraciones ni textos de Toyota, no tiene escala, no representa posiciones reales de montaje y no contiene valores técnicos ni pares de apriete.</desc>
+  <style>
+    svg[data-gt-asset="gt86-brakes-2d"] text { font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #16202b; }
+    svg[data-gt-asset="gt86-brakes-2d"] text.gt-soft { fill: #47525f; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="locked"] { opacity: .55; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="skipped"] { opacity: .5; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="skipped"] .gt-shape { stroke-dasharray: 2 7; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="available"] .gt-shape { stroke: #16202b; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="active"] .gt-shape { stroke: #1d4f7a; stroke-width: 6.5px; stroke-dasharray: none; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="active"] .gt-fill { fill: #1d4f7a; fill-opacity: .2; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="done"] .gt-shape { stroke: #2c6e4f; stroke-width: 5px; stroke-dasharray: none; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="blocked"] .gt-shape,
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="failed"] .gt-shape { stroke: #8a3b3b; stroke-width: 5.5px; stroke-dasharray: 11 6; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="blocked"] .gt-fill,
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-state="failed"] .gt-fill { fill: #8a3b3b; fill-opacity: .14; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-dim="true"] { opacity: .32; }
+    svg[data-gt-asset="gt86-brakes-2d"] .gt-node[data-gt-focus="true"] .gt-shape { stroke-width: 7px; }
+    @media (prefers-reduced-motion: reduce) { svg[data-gt-asset="gt86-brakes-2d"] * { transition: none !important; animation: none !important; } }
+  </style>
+
+  <!-- Papel y marco -->
+  <rect x="0" y="0" width="960" height="700" fill="#f2f4f7"/>
+  <rect x="1" y="1" width="958" height="698" rx="16" fill="none" stroke="#16202b" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Cabecera -->
+  <text x="40" y="56" font-size="30" font-weight="700">Frenos, ruedas y mangueras · GT86</text>
+  <text x="40" y="84" font-size="17" class="gt-soft">Esquema de relaciones del borrador · sin escala, sin posiciones reales y sin valores</text>
+  <rect x="654" y="30" width="266" height="34" rx="17" fill="#f2f4f7" stroke="#47525f" stroke-width="2"/>
+  <text x="787" y="53" text-anchor="middle" font-size="16" font-weight="600" class="gt-soft">Esquema ilustrativo · sin valores</text>
+
+  <!-- Nodo de contexto: circuito hidráulico -->
+  <g id="brake_circuit" class="gt-node" data-gt-node="brake_circuit" data-gt-state="idle">
+    <rect class="gt-shape" x="60" y="112" width="840" height="86" rx="14" fill="none" stroke="#47525f" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="3 7"/>
+    <text x="78" y="138" font-size="16" class="gt-soft">Circuito hidráulico de frenos · recorrido esquemático; no describe el circuito real ni el orden de purga</text>
+    <path class="gt-shape gt-fill" d="M96,162 L864,162" fill="none" stroke="#1d4f7a" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <polygon points="230,162 214,155 214,169" fill="#1d4f7a"/>
+    <polygon points="430,162 414,155 414,169" fill="#1d4f7a"/>
+    <polygon points="640,162 624,155 624,169" fill="#1d4f7a"/>
+    <text x="150" y="187" text-anchor="middle" font-size="15" class="gt-soft">depósito</text>
+    <text x="330" y="187" text-anchor="middle" font-size="15" class="gt-soft">tubo rígido</text>
+    <text x="540" y="187" text-anchor="middle" font-size="15" class="gt-soft">manguera</text>
+    <text x="760" y="187" text-anchor="middle" font-size="15" class="gt-soft">pinza</text>
+  </g>
+
+  <!-- Depósito de líquido de frenos -->
+  <g id="fluid_reservoir" class="gt-node" data-gt-node="fluid_reservoir" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="86" y="236" width="104" height="96" rx="14" fill="#d5e2ee" stroke="#16202b" stroke-width="3.5"/>
+    <rect class="gt-shape" x="118" y="222" width="40" height="16" rx="5" fill="#ecd9c6" stroke="#16202b" stroke-width="3"/>
+    <path class="gt-shape" d="M90,286 L186,286" fill="none" stroke="#1d4f7a" stroke-width="3" stroke-dasharray="6 5"/>
+    <path class="gt-shape" d="M90,308 L186,308" fill="none" stroke="#1d4f7a" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="138" y="303" text-anchor="middle" font-size="13" class="gt-soft">MIN–MAX</text>
+  </g>
+
+  <!-- Tubería rígida del freno (conducto) -->
+  <g id="rigid_pipe" class="gt-node" data-gt-node="rigid_pipe" data-gt-state="idle">
+    <path class="gt-shape" d="M138,332 L138,560 Q138,590 168,590 L620,590 Q660,590 660,560 L660,510" fill="none" stroke="#16202b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M138,332 L138,560 Q138,590 168,590 L620,590 Q660,590 660,560 L660,510" fill="none" stroke="#9fb3c8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rueda y neumático -->
+  <g id="tire" class="gt-node" data-gt-node="tire" data-gt-state="idle">
+    <circle class="gt-shape gt-fill" cx="540" cy="430" r="182" fill="#26313d" stroke="#16202b" stroke-width="4"/>
+    <circle cx="540" cy="430" r="176" fill="none" stroke="#47525f" stroke-width="2" stroke-dasharray="4 8"/>
+  </g>
+  <g id="wheel" class="gt-node" data-gt-node="wheel" data-gt-state="idle">
+    <circle class="gt-shape gt-fill" cx="540" cy="430" r="132" fill="#dfe6ed" stroke="#16202b" stroke-width="3.5"/>
+    <g stroke="#47525f" stroke-width="5" stroke-linecap="round">
+      <line x1="540" y1="430" x2="540" y2="326"/>
+      <line x1="540" y1="430" x2="633" y2="484"/>
+      <line x1="540" y1="430" x2="633" y2="376"/>
+      <line x1="540" y1="430" x2="447" y2="484"/>
+      <line x1="540" y1="430" x2="447" y2="376"/>
+    </g>
+  </g>
+  <g id="tpws_valve" class="gt-node" data-gt-node="tpws_valve" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="470" y="594" width="22" height="34" rx="8" fill="#a85c1b" stroke="#16202b" stroke-width="3"/>
+    <circle cx="481" cy="624" r="6" fill="#f2f4f7" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Disco, tambor/zapatas del freno de estacionamiento, cubo y tapón de ajuste -->
+  <g id="disc" class="gt-node" data-gt-node="disc" data-gt-state="idle">
+    <circle class="gt-shape gt-fill" cx="540" cy="430" r="104" fill="#cbd5df" stroke="#16202b" stroke-width="3.5"/>
+    <circle cx="540" cy="430" r="86" fill="none" stroke="#47525f" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <circle cx="540" cy="430" r="58" fill="none" stroke="#47525f" stroke-width="2"/>
+  </g>
+  <g id="pb_shoes" class="gt-node" data-gt-node="pb_shoes" data-gt-state="idle">
+    <path class="gt-shape gt-fill" d="M462,470 A96,96 0 0 0 540,526 L540,494 A64,64 0 0 1 488,458 Z" fill="#ecd9c6" stroke="#a85c1b" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M476,486 A82,82 0 0 0 534,512" fill="none" stroke="#a85c1b" stroke-width="2.5" stroke-dasharray="5 5"/>
+  </g>
+  <g id="pb_plug" class="gt-node" data-gt-node="pb_plug" data-gt-state="idle">
+    <circle class="gt-shape gt-fill" cx="482" cy="494" r="11" fill="#f2f4f7" stroke="#a85c1b" stroke-width="3.5"/>
+    <circle cx="482" cy="494" r="3.5" fill="#a85c1b"/>
+  </g>
+  <g id="hub" class="gt-node" data-gt-node="hub" data-gt-state="idle">
+    <circle class="gt-shape gt-fill" cx="540" cy="430" r="38" fill="#e6ebf0" stroke="#16202b" stroke-width="3.5"/>
+    <circle cx="540" cy="430" r="7" fill="#16202b"/>
+    <g fill="#16202b">
+      <circle cx="540" cy="404" r="4.5"/>
+      <circle cx="565" cy="422" r="4.5"/>
+      <circle cx="555" cy="451" r="4.5"/>
+      <circle cx="525" cy="451" r="4.5"/>
+      <circle cx="515" cy="422" r="4.5"/>
+    </g>
+  </g>
+
+  <!-- Pinza, pastillas, calces, herrajes y tornillo de purga -->
+  <g id="caliper" class="gt-node" data-gt-node="caliper" data-gt-state="idle">
+    <path class="gt-shape gt-fill" d="M632,332 Q700,340 702,430 Q700,520 632,528 L604,528 L604,332 Z" fill="#a85c1b" fill-opacity="0.72" stroke="#16202b" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="666" cy="390" r="13" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+    <circle cx="666" cy="470" r="13" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+  </g>
+  <g id="pads" class="gt-node" data-gt-node="pads" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="606" y="352" width="18" height="156" rx="5" fill="#ecd9c6" stroke="#16202b" stroke-width="3.5"/>
+    <rect class="gt-shape gt-fill" x="588" y="352" width="14" height="156" rx="4" fill="#ecd9c6" stroke="#16202b" stroke-width="3"/>
+  </g>
+  <g id="shims" class="gt-node" data-gt-node="shims" data-gt-state="idle">
+    <rect class="gt-shape" x="628" y="360" width="7" height="140" rx="3" fill="#9fb3c8" stroke="#16202b" stroke-width="2.5"/>
+    <rect class="gt-shape" x="580" y="360" width="7" height="140" rx="3" fill="#9fb3c8" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+  <g id="pad_hardware" class="gt-node" data-gt-node="pad_hardware" data-gt-state="idle">
+    <line class="gt-shape" x1="594" y1="342" x2="630" y2="342" stroke="#16202b" stroke-width="5" stroke-linecap="round"/>
+    <line class="gt-shape" x1="594" y1="520" x2="630" y2="520" stroke="#16202b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="640" cy="342" r="6" fill="none" stroke="#1d4f7a" stroke-width="3"/>
+    <circle cx="640" cy="520" r="6" fill="none" stroke="#1d4f7a" stroke-width="3"/>
+  </g>
+  <g id="bleed_screw" class="gt-node" data-gt-node="bleed_screw" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="648" y="306" width="16" height="30" rx="4" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+    <circle cx="656" cy="302" r="8" fill="#1d4f7a" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Manguera flexible, clip y unión a la pinza -->
+  <g id="hose" class="gt-node" data-gt-node="hose" data-gt-state="idle">
+    <path class="gt-shape" d="M702,452 Q760,452 760,400 Q760,350 700,350" fill="none" stroke="#16202b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M702,452 Q760,452 760,400 Q760,350 700,350" fill="none" stroke="#9fb3c8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="hose_clip" class="gt-node" data-gt-node="hose_clip" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="742" y="392" width="36" height="18" rx="5" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+    <line x1="760" y1="392" x2="760" y2="410" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+  <g id="hose_union" class="gt-node" data-gt-node="hose_union" data-gt-state="idle">
+    <rect class="gt-shape gt-fill" x="688" y="356" width="22" height="26" rx="4" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+    <ellipse class="gt-shape" cx="684" cy="369" rx="5" ry="15" fill="none" stroke="#a85c1b" stroke-width="3"/>
+    <ellipse class="gt-shape" cx="676" cy="369" rx="5" ry="15" fill="none" stroke="#a85c1b" stroke-width="3"/>
+  </g>
+
+  <!-- Palanca del freno de estacionamiento -->
+  <g id="pb_lever" class="gt-node" data-gt-node="pb_lever" data-gt-state="idle">
+    <path class="gt-shape gt-fill" d="M792,560 Q840,540 872,580 L856,600 Q832,572 800,586 Z" fill="#d5e2ee" stroke="#16202b" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle class="gt-shape" cx="786" cy="572" r="14" fill="#f2f4f7" stroke="#16202b" stroke-width="3"/>
+    <path class="gt-shape" d="M786,586 Q740,620 620,606" fill="none" stroke="#47525f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Punto de elevación / soporte de gato -->
+  <g id="lift_point" class="gt-node" data-gt-node="lift_point" data-gt-state="idle">
+    <path class="gt-shape" d="M120,622 L300,622" fill="none" stroke="#16202b" stroke-width="8" stroke-linecap="round"/>
+    <polygon class="gt-shape gt-fill" points="188,622 210,622 236,674 162,674" fill="#dfe6ed" stroke="#16202b" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect class="gt-shape" x="154" y="674" width="90" height="12" rx="4" fill="#47525f" stroke="#16202b" stroke-width="3"/>
+    <rect class="gt-shape" x="196" y="604" width="28" height="18" rx="5" fill="#2c6e4f" stroke="#16202b" stroke-width="3"/>
+  </g>
+
+  <!-- Etiquetas decorativas (fuera de los nodos) -->
+  <g aria-hidden="true">
+    <text x="82" y="356" font-size="16" font-weight="700">Depósito</text>
+    <text x="72" y="378" font-size="13" class="gt-soft">nivel entre líneas MIN y MAX (sin volumen)</text>
+
+    <text x="318" y="612" text-anchor="middle" font-size="16" font-weight="700">Tubo rígido (conducto)</text>
+    <text x="318" y="632" text-anchor="middle" font-size="13" class="gt-soft">solo inspección en el borrador</text>
+
+    <text x="540" y="244" text-anchor="middle" font-size="17" font-weight="700">Rincón de rueda · lado izquierdo o derecho (esquema)</text>
+
+    <text x="340" y="352" text-anchor="end" font-size="16" font-weight="700">Cubo</text>
+    <line x1="344" y1="356" x2="504" y2="420" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="382" y="420" text-anchor="end" font-size="16" font-weight="700">Disco</text>
+    <line x1="386" y1="424" x2="448" y2="430" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="382" y="506" text-anchor="end" font-size="16" font-weight="700">Tambor y zapatas</text>
+    <text x="382" y="526" text-anchor="end" font-size="13" class="gt-soft">freno de estacionamiento</text>
+    <line x1="386" y1="500" x2="450" y2="482" stroke="#a85c1b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="420" y="556" text-anchor="end" font-size="14" font-weight="700">Tapón de ajuste</text>
+    <line x1="424" y1="552" x2="472" y2="502" stroke="#a85c1b" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="722" y="322" font-size="16" font-weight="700">Pinza</text>
+    <text x="722" y="342" font-size="13" class="gt-soft">pinzas opuestas / Brembo</text>
+    <line x1="734" y1="348" x2="690" y2="380" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+
+    <text x="722" y="286" font-size="14" font-weight="700">Tornillo de purga</text>
+    <line x1="700" y1="292" x2="660" y2="304" stroke="#1d4f7a" stroke-width="2.2" stroke-linecap="round"/>
+
+    <text x="642" y="566" font-size="15" font-weight="700">Pastillas, calces y herrajes</text>
+    <line x1="646" y1="552" x2="620" y2="508" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+
+    <text x="802" y="344" font-size="16" font-weight="700">Manguera flexible</text>
+    <text x="802" y="364" font-size="13" class="gt-soft">clip nuevo y unión con juntas</text>
+    <line x1="798" y1="370" x2="768" y2="398" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+
+    <text x="700" y="632" font-size="16" font-weight="700">Palanca del freno de estacionamiento</text>
+    <text x="700" y="652" font-size="13" class="gt-soft">recorrido y testigo (texto en el pack)</text>
+
+    <text x="280" y="664" font-size="14" font-weight="700">Punto de apoyo con soporte de gato</text>
+    <text x="280" y="682" font-size="12" class="gt-soft">(esquemático; ver spec verificada de puntos)</text>
+
+    <text x="760" y="258" font-size="13" class="gt-soft">TPWS: solo aviso</text>
+    <line x1="770" y1="266" x2="496" y2="606" stroke="#47525f" stroke-width="1.8" stroke-dasharray="4 5" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Pie de esquema -->
+  <text x="40" y="668" font-size="14" class="gt-soft">Obra original de GarageTwin para el borrador (uso interno; no redistribuir; licencia de publicación pendiente).</text>
+  <text x="40" y="688" font-size="14" class="gt-soft">Sin valores, sin escala, sin posiciones reales de montaje ni ilustraciones de Toyota; no es una guía de taller.</text>
+</svg>

@@ -72,3 +72,82 @@ tools:
     size: null
     calibrated: false
     safety_equipment: true
+
+# --- Herramientas nuevas del borrador de la segunda vertical (GT-173, 2026-12-19; draft).
+# Fuente acotada RM2098-ES S-021 (frenos, freno de estacionamiento, mangueras y ruedas/neumáticos).
+# No se declara tamaño de vaso de rueda (no consta en el RM), ni herramientas de 30 mm, ni SST de
+# zapatas (solo se usan si se sustituyen zapatas, fuera del borrador), ni cable de sujeción (no se usa:
+# las mangueras se desconectan). Las EPI existentes y gato/soportes/calzos/llave dinamométrica se
+# reutilizan sin cambios.
+  - id: tool.sst_union_nut_wrench_10mm
+    name: "Llave de tuercas de unión SST 09017-1C100 (10 mm) para la tuerca de unión del tubo del freno en la manguera (RM2098-ES 14D21 y 11BPO)"
+    type: special_service_tool
+    size: "SST 09017-1C100 (10 mm)"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.sst_union_nut_wrench_17mm
+    name: "Llave de tuercas de unión SST 09017-1C130 (17 mm) para el perno superior del cilindro delantero opuesto (RM2098-ES 13XHP y 14D21)"
+    type: special_service_tool
+    size: "SST 09017-1C130 (17 mm)"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.center_punch_3mm
+    name: "Punzón de clavo de 3 mm para extraer los pasadores deslizantes de las pastillas (RM2098-ES 13XHL y 13YOH)"
+    type: hand_tool
+    size: "3 mm"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.hammer
+    name: "Martillo para extraer los pasadores deslizantes con el punzón de 3 mm (RM2098-ES 13XHL y 13YOH)"
+    type: hand_tool
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.rule
+    name: "Regla para comprobar espesores de forro de pastilla y de disco (RM2098-ES 11BPM y 13XHN)"
+    type: measuring_tool
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.micrometer
+    name: "Micrómetro para medir el espesor del disco (delantero 30,0/28,0 mm; trasero 20,0/18,0 mm) (RM2098-ES 11BPM y 13XHN/13YOJ)"
+    type: measuring_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.dial_indicator_magnetic_base
+    name: "Indicador de cuadrante con base magnética para descentramiento de disco, cubo y rueda; la base magnética se coloca en el amortiguador y se mantiene lejos del cubo/cojinete y del sensor de velocidad (RM2098-ES 11BPM, 13XHN, 11CBU y 11CFA)"
+    type: measuring_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.tire_pressure_gauge
+    name: "Manómetro de neumáticos para comprobar la presión en frío (RM2098-ES 11BPF y 11CFA)"
+    type: measuring_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.wheel_balancer
+    name: "Equilibrador de ruedas (equilibrado fuera del vehículo; falta máxima de equilibrado 10,0 g) (RM2098-ES 11BPF, 11CFA y 11BSL)"
+    type: workshop_equipment
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.drum_gauge
+    name: "Medidor de tambor para el diámetro interior del tambor del freno de estacionamiento en el disco trasero (190/191 mm) (RM2098-ES 11CJU)"
+    type: measuring_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.chalk
+    name: "Tiza para la prueba de contacto de la zapata en la superficie interna del tambor del disco trasero (RM2098-ES 11CJU); el consumible asociado es consumable.brake_chalk"
+    type: marking_tool
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.vinyl_tube
+    name: "Tubo de vinilo para la purga manual del líquido de frenos (conectado al tapón de purga) (RM2098-ES 13YQY y 11CIP)"
+    type: bleeding_tool
+    size: null
+    calibrated: false
+    safety_equipment: false

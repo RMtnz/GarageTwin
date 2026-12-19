@@ -531,9 +531,12 @@ test("UI (humo) · «Información y avisos»: aviso persistente, pack_hash, apro
   assert.ok(info.includes("Las denominaciones Toyota, GT86, Subaru y BRZ se usan de forma nominativa para identificar el vehículo simulado."), "uso nominativo de marcas (GT-168)");
   assert.ok(info.includes("Aprox."), "sección de aproximaciones con chip textual");
   assert.ok(info.includes("No usar en el taller real"), "cautela de las aproximaciones");
+  const approxSpecs = catalog.specs.filter((s: any) => s.approximation !== undefined && s.approximation !== null);
+  assert.equal(approxSpecs.length, 5, "el catálogo GT86 declara 5 aproximaciones (4 de aceite + 1 de frenos, GT-173)");
   const approxItems = findAll(infoNode, (el) => el.getAttribute("data-approx-item") !== null);
-  assert.equal(approxItems.length, 4, "se listan las 4 aproximaciones de identificación del plan: " + String(approxItems.length));
+  assert.equal(approxItems.length, approxSpecs.length, "se listan las 5 aproximaciones de identificación del plan: " + String(approxItems.length));
   for (const item of approxItems) assert.ok(textOf(item).includes("Aprox."), "cada aproximación lleva chip «Aprox.»: " + textOf(item).slice(0, 120));
+  for (const spec of approxSpecs) assert.ok(approxItems.some((item) => textOf(item).includes(String(spec.label))), "aproximación del plan listada: " + spec.id);
   assert.ok(info.includes("Especificaciones y fuentes"), "la sesión activa sigue mostrando las especificaciones del plan");
   assert.ok(info.includes("Fuente: "), "las especificaciones citan sus fuentes");
 

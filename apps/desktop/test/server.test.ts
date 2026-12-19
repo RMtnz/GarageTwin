@@ -175,7 +175,7 @@ test("servidor real: escucha solo en 127.0.0.1, sirve la UI y la API y aplica ca
     const gt86 = packsJson.packs.find((p) => p.pack_id === "toyota-gt86-zn6");
     assert.ok(gt86 !== undefined);
     assert.equal(gt86.is_default, true);
-    assert.equal(gt86.pack_hash, "db9c7a3a77823c501e691b0e8853b3d99c27b76923723d13dc02f1f19de04a28");
+    assert.equal(gt86.pack_hash, "5589f4760f19493289098238a94e73e95becf6548e07f7c649d84f4344a82d1f");
     assert.equal(packsJson.packs.some((p) => p.pack_id === "subaru-brz-zc6-2020"), false, "el pack oculto no se lista");
 
     const hiddenPack = await fetch(baseUrl + "api/pack?pack_id=subaru-brz-zc6-2020");

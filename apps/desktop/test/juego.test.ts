@@ -509,8 +509,24 @@ test("modo juego: pantalla limpia con HUD mínimo, sin aviso gigante ni formular
     assert.equal(t.includes("tipo:"), false, "#" + id + " no muestra jerga de herramientas: " + t);
     assert.equal(t.includes("tool."), false, "#" + id + " no muestra ids de herramienta: " + t);
   }
+  // El cinturón muestra solo las herramientas que declara el procedimiento activo (maint.oil_and_filter:
+  // 11), no las 23 del pack (que incluyen las de los borradores de frenos/ruedas de GT-173).
+  const oilProcedure = catalog.procedures.find((p: any) => p.id === GT86_PROCEDURE);
+  assert.ok(oilProcedure !== undefined && Array.isArray(oilProcedure.tools), "el procedimiento de aceite declara sus herramientas");
+  const oilTools = oilProcedure.tools as string[];
+  assert.equal(oilTools.length, 11, "el procedimiento de aceite declara 11 herramientas");
   const cinturonButtons = findAll(reg("juego-cinturon"), (el) => el.tagName === "button");
-  assert.equal(cinturonButtons.length, 11, "el cinturón lista las 11 herramientas con nombre corto");
+  assert.equal(cinturonButtons.length, 11, "el cinturón lista las 11 herramientas del procedimiento con nombre corto");
+  assert.deepEqual(
+    cinturonButtons.map((el) => el.getAttribute("data-tool-id")).sort(),
+    oilTools.slice().sort(),
+    "el cinturón lista exactamente las herramientas declaradas por el procedimiento activo",
+  );
+  assert.equal(
+    cinturonButtons.some((el) => el.getAttribute("data-tool-id") === "tool.micrometer" || el.getAttribute("data-tool-id") === "tool.wheel_balancer"),
+    false,
+    "no lista herramientas de otros procedimientos del pack",
+  );
   assert.ok(findAll(reg("juego-cinturon"), (el) => textOf(el).includes("Llave dinamométrica")).length > 0, "nombre de usuario");
   assert.ok(findAll(reg("juego-cinturon"), (el) => textOf(el).includes("SST del filtro")).length > 0, "SST con nombre corto");
   assert.ok(findAll(reg("juego-cinturon"), (el) => textOf(el).includes("Soportes")).length > 0, "soportes con nombre corto");
@@ -2080,17 +2096,20 @@ function regActivaDePaso(step: any): string | null {
   if (step.action_type === "place_tool" || step.action_type === "lower_vehicle") return null;
   return REG_ACTIVA_POR_OBJETIVO[step.target] ?? null;
 }
-function regPasosDePack(id: string): any[] {
+function regPasosDePack(id: string, procedureId: string): any[] {
   const packs = loadPacksFromWorkspace(ROOT);
   const entry = packs.find((p) => p.id === id);
   assert.ok(entry !== undefined && entry.bundle !== null, "pack cargado: " + id);
   const procs: any = (entry!.bundle as any).procedures;
-  const proc = Array.isArray(procs) ? procs[0] : Object.values(procs)[0];
+  const list: any[] = Array.isArray(procs) ? procs : Object.values(procs);
+  // Por id, no por índice: el bundle lista primero brake.front_pads_and_discs (borrador).
+  const proc = list.find((p) => p !== null && p !== undefined && p.id === procedureId);
+  assert.ok(proc !== undefined, "procedimiento del pack " + id + ": " + procedureId);
   return Array.isArray(proc.steps) ? proc.steps : [];
 }
 
 test("regresión visual (pasos GT86 23): el hotspot activo nunca sale oculto y se ve desde la cámara de su paso", async () => {
-  const gt86Steps = regPasosDePack(GT86_ID);
+  const gt86Steps = regPasosDePack(GT86_ID, GT86_PROCEDURE);
   assert.equal(gt86Steps.length, 23, "GT86: 23 pasos");
   assert.equal(gt86Steps[21].id.split(".").pop(), "check_oil_level", "paso 22 GT86 = comprobar nivel");
 
@@ -2709,9 +2728,31 @@ function guardar(pill: string): number {
 // ---------------------------------------------------------------------------------------------
 test("arranque por defecto (GT-157): la app abre en la vista única de juego con el GT86 cargado", async () => {
   const base = makeHandler();
+  const sessionBodies: any[] = [];
+  const handler: ApiHandler = (req) => {
+    if (req.method === "POST" && String(req.url) === "/api/session") {
+      try {
+        sessionBodies.push(JSON.parse(req.body ?? "null"));
+      } catch {
+        sessionBodies.push(null);
+      }
+    }
+    return base(req);
+  };
   const recorder = emptyRecorder();
-  await loadApp(base, recorder);
+  await loadApp(handler, recorder);
   await settleAll(7);
+  assert.ok(sessionBodies.length >= 1, "la app pidió abrir la sesión del procedimiento por defecto");
+  assert.equal(
+    sessionBodies[0].procedure_id,
+    GT86_PROCEDURE,
+    "defaultProcedureId elige maint.oil_and_filter (primer executable: true) y no el borrador brake.front_pads_and_discs que ocupa procedures[0]",
+  );
+  assert.equal(
+    sessionBodies.some((b) => b !== null && b.procedure_id === "brake.front_pads_and_discs"),
+    false,
+    "la app nunca pide abrir un procedimiento draft",
+  );
   assert.equal(documentShim.body.getAttribute("data-modo"), "juego", "la app abre directamente en modo juego");
   assert.equal(reg("juego").hidden, false, "#juego es la vista visible");
   assert.equal(reg("juego").getAttribute("data-estado"), "ready");
@@ -2881,7 +2922,7 @@ test("P3-04 (GT-158): en modo consulta «Información y avisos» lista las aprox
   };
   const catalog = JSON.parse(handler({ method: "GET", url: "/api/pack?pack_id=" + GT86_ID, body: null }).body);
   const approxSpecs = catalog.specs.filter((s: any) => s.approximation !== undefined && s.approximation !== null);
-  assert.equal(approxSpecs.length, 4, "el catálogo GT86 declara 4 specs aproximadas");
+  assert.equal(approxSpecs.length, 5, "el catálogo GT86 declara 5 specs aproximadas (4 de aceite + 1 de frenos, GT-173)");
   const verifiedSpec = catalog.specs.find((s: any) => s.status === "verified");
   assert.ok(verifiedSpec !== undefined, "el catálogo GT86 tiene specs verificadas");
 
@@ -2898,10 +2939,10 @@ test("P3-04 (GT-158): en modo consulta «Información y avisos» lista las aprox
   const body = reg("juego-info-body");
   const info = textOf(body);
 
-  // Aproximaciones del catálogo (respaldo sin sesión): las 4, con chip textual y cautela.
+  // Aproximaciones del catálogo (respaldo sin sesión): las 5, con chip textual y cautela.
   assert.ok(info.includes("Aproximaciones de identificación (Aprox.)"), "sección de aproximaciones en consulta");
   const approxItems = findAll(body, (el) => el.getAttribute("data-approx-item") !== null);
-  assert.equal(approxItems.length, 4, "se listan las 4 aproximaciones del catálogo: " + approxItems.map((i) => i.getAttribute("data-approx-item")).join(", "));
+  assert.equal(approxItems.length, approxSpecs.length, "se listan las 5 aproximaciones del catálogo: " + approxItems.map((i) => i.getAttribute("data-approx-item")).join(", "));
   for (const spec of approxSpecs) {
     assert.ok(approxItems.some((item) => textOf(item).includes(String(spec.label))), "aproximación listada: " + spec.id);
     assert.ok(info.includes("Spec: " + spec.id), "spec aproximada visible: " + spec.id);

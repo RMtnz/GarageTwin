@@ -36,9 +36,9 @@ const PUBLIC_DIR = join(ROOT, "apps", "desktop", "public");
 const VIEWER_MODULE = join(ROOT, "packages", "viewer-2d", "src", "viewer-2d.js");
 const GT86_ID = "toyota-gt86-zn6";
 const GT86_PROCEDURE = "maint.oil_and_filter";
-const GT86_HASH = "db9c7a3a77823c501e691b0e8853b3d99c27b76923723d13dc02f1f19de04a28";
+const GT86_HASH = "5589f4760f19493289098238a94e73e95becf6548e07f7c649d84f4344a82d1f";
 const BRZ_ID = "subaru-brz-zc6-2020";
-const GT86_PLANNED_PROCEDURE = "brake.front_pads_and_discs";
+const GT86_DRAFT_PROCEDURE = "brake.front_pads_and_discs";
 const SVG_ASSET = "assets/gt86-lubrication-2d.svg";
 const SVG_SHA256 = "4e2ec14cc02a8abfc3cac61d3c490e06db2921a1492b15b2ca372cb4b1c8c988";
 const STEP_LOWER = "maint.oil_and_filter.lower_vehicle_and_remove_jack_stands";
@@ -125,6 +125,21 @@ function stepIndex(steps: ReadonlyArray<any>, id: string): number {
   return index;
 }
 
+// Localiza procedimientos y entradas de manifiesto por id (el orden del bundle/manifiesto no
+// garantiza que el primero sea el de aceite: brake.front_pads_and_discs es procedures[0]).
+function procedureById(bundle: any, id: string): any {
+  const proc = Array.isArray(bundle.procedures) ? bundle.procedures.find((p: any) => p !== null && p.id === id) : undefined;
+  if (proc === undefined) throw new Error("no se encontró el procedimiento " + id);
+  return proc;
+}
+
+function manifestEntryById(bundle: any, id: string): any {
+  const list = bundle.manifest && Array.isArray(bundle.manifest.procedures) ? bundle.manifest.procedures : [];
+  const entry = list.find((p: any) => p !== null && p.id === id);
+  if (entry === undefined) throw new Error("no se encontró la entrada de manifiesto " + id);
+  return entry;
+}
+
 // ---------------------------------------------------------------------------
 // Pack expuesto y decisión de producto: el BRZ se oculta solo en la aplicación.
 
@@ -139,19 +154,30 @@ test("API: el pack GT86 se carga en memoria con el pack_hash de la promoción co
   assert.equal(gt86.pack_hash, GT86_HASH);
   assert.equal(gt86.status, "validated");
   assert.equal(gt86.schema_version, "0.2");
-  assert.equal(gt86.procedures[0].id, GT86_PROCEDURE);
-  assert.equal(gt86.procedures[0].steps_count, 23);
-  assert.equal(gt86.procedures[0].optional_steps_count, 0);
-  assert.equal(gt86.manifest_procedures[0].executable, true);
+  // Procedimientos por id: el bundle lista primero brake.front_pads_and_discs (draft), no el aceite.
+  const oilProcedure = gt86.procedures.find((p: any) => p.id === GT86_PROCEDURE);
+  assert.ok(oilProcedure !== undefined, "el pack declara el procedimiento de aceite");
+  assert.equal(oilProcedure.status, "validated");
+  assert.equal(oilProcedure.steps_count, 23);
+  assert.equal(oilProcedure.optional_steps_count, 0);
+  const oilManifest = gt86.manifest_procedures.find((p: any) => p.id === GT86_PROCEDURE);
+  assert.ok(oilManifest !== undefined, "el manifiesto declara el procedimiento de aceite");
+  assert.equal(oilManifest.executable, true);
+  assert.deepEqual(
+    gt86.manifest_procedures.filter((p: any) => p.executable === true).map((p: any) => p.id),
+    [GT86_PROCEDURE],
+    "solo el cambio de aceite es ejecutable: los borradores GT-173 no se ofrecen para ejecutar",
+  );
 
   const catalog = call(handler, "GET", "/api/pack?pack_id=" + GT86_ID);
   assert.equal(catalog.status, 200);
-  assert.equal(catalog.json.specs.length, 25);
-  assert.equal(catalog.json.sources.length, 20);
-  assert.equal(catalog.json.states.length, 27);
-  assert.equal(catalog.json.parts.length, 9);
-  assert.equal(catalog.json.tools.length, 11);
-  assert.equal(catalog.json.consumables.length, 3);
+  assert.equal(catalog.json.specs.length, 109);
+  assert.equal(catalog.json.sources.length, 21);
+  assert.equal(catalog.json.states.length, 119);
+  assert.equal(catalog.json.parts.length, 38);
+  assert.equal(catalog.json.tools.length, 23);
+  assert.equal(catalog.json.consumables.length, 6);
+  assert.equal(catalog.json.counts.procedures, 5);
   assert.equal(catalog.json.persistent_notice.declared, true);
   assert.ok(String(catalog.json.persistent_notice.text).includes(NOTICE_FRAGMENT));
 
@@ -281,7 +307,7 @@ test("API (b2): herramienta y parámetros incorrectos se rechazan y no avanza el
 
 test("API (b3): el gate de arranque en el suelo no se puede saltar (bundle manipulado sin la bajada del paso 18)", () => {
   const entry = tampered((bundle) => {
-    const steps = bundle.procedures[0].steps;
+    const steps = procedureById(bundle, GT86_PROCEDURE).steps;
     steps[stepIndex(steps, STEP_LOWER)].effects = [];
   });
   const handler = makeApi([entry]);
@@ -308,7 +334,7 @@ test("API (b3): el gate de arranque en el suelo no se puede saltar (bundle manip
 
 test("API (b4): la precondición protegida no se puede saltar (bundle manipulado sin la activación del paso 2)", () => {
   const entry = tampered((bundle) => {
-    const steps = bundle.procedures[0].steps;
+    const steps = procedureById(bundle, GT86_PROCEDURE).steps;
     steps[stepIndex(steps, STEP_PLACE)].effects = [];
   });
   const handler = makeApi([entry]);
@@ -411,8 +437,8 @@ test("API (d): informe y checklist GT86 son deterministas, autocontenidos y con 
   assert.equal(torque.sources[0].full_text_reviewed, true);
   assert.equal(doc.spec_traceability.every((s: any) => s.status === "verified"), true);
   assert.equal(doc.step_spec_usage.filter((s: any) => s.spec_ids.length > 0).length > 0, true);
-  assert.equal(doc.approximations.length, 4, "el plan real GT86 declara 4 aproximaciones de identificación");
-  assert.equal(doc.approximation_checklist_reference.length, 4);
+  assert.equal(doc.approximations.length, 5, "el plan real GT86 declara 5 aproximaciones de identificación (4 de aceite + 1 de frenos)");
+  assert.equal(doc.approximation_checklist_reference.length, 5);
   assert.equal(JSON.stringify(doc).includes("C:/Users/"), false, "el JSON no debe exportar rutas locales privadas");
   assert.equal(JSON.stringify(doc).includes("sigue draft"), false, "el JSON no debe exportar la nota obsoleta de draft/executable: false");
   assert.equal(doc.status, "completed");
@@ -511,21 +537,75 @@ test("API (e1): el pack GT86 abre sesión y el núcleo acepta start_session si y
   assert.equal(replayed.json.matches_current_state, true);
 });
 
-test("API (e1b): un procedimiento del manifiesto sin Procedure estructurado se rechaza con procedure_not_found", () => {
+test("API (e1b): un borrador draft no puede iniciar ni avanzar, y un id desconocido o sin Procedure estructurado da procedure_not_found", () => {
   const handler = makeApi();
-  const res = openSession(handler, GT86_ID, GT86_PLANNED_PROCEDURE);
-  assert.equal(res.status, 409);
-  assert.equal(res.json.accepted, false);
-  assert.equal(res.json.rejection.code, "procedure_not_found");
-  assert.ok(String(res.json.rejection.how_to_fix).length > 0);
+
+  // 1) El borrador GT-173 existe como Procedure estructurado draft: la sesión se abre en ready,
+  //    pero start_session se rechaza (action_not_accepted) y el estado no avanza.
+  const packs = call(handler, "GET", "/api/packs");
+  const gt86 = packs.json.packs.find((p: any) => p.pack_id === GT86_ID);
+  const draftManifest = gt86.manifest_procedures.find((p: any) => p.id === GT86_DRAFT_PROCEDURE);
+  assert.ok(draftManifest !== undefined, "el manifiesto declara el borrador");
+  assert.equal(draftManifest.status, "draft");
+  assert.equal(draftManifest.executable, false);
+  const draftCreated = openSession(handler, GT86_ID, GT86_DRAFT_PROCEDURE);
+  assert.equal(draftCreated.status, 201);
+  assert.equal(draftCreated.json.state.status, "ready");
+  assert.equal(draftCreated.json.state.plan.procedure.id, GT86_DRAFT_PROCEDURE);
+  assert.ok(draftCreated.json.state.steps.length > 0);
+  assert.equal(draftCreated.json.state.steps.every((s: any) => s.status === "locked"), true);
+
+  const draftStarted = send(handler, draftCreated.json.session_id, { type: "start_session" });
+  assert.equal(draftStarted.status, 200);
+  assert.equal(draftStarted.json.feedback.outcome, "rejected");
+  assert.equal(draftStarted.json.feedback.code, "action_not_accepted");
+  assert.equal(draftStarted.json.state.status, "ready");
+  assert.equal(draftStarted.json.progress.done, 0);
+  assert.equal(draftStarted.json.progress.current_step_id, null);
+  assert.equal(draftStarted.json.state.steps.every((s: any) => s.status === "locked"), true);
+  assert.equal(draftStarted.json.state.steps.every((s: any) => s.attempts.length === 0), true);
+  assert.equal(draftStarted.json.state.events.some((e: any) => e.type === "SessionStarted"), false);
+  assert.equal(Object.values(draftStarted.json.state.domainStates).some((v: any) => v === true), false, "el borrador no aplica ningún efecto");
+
+  // Tampoco avanza un paso directamente.
+  const draftStep = draftCreated.json.state.plan.procedure.steps[0];
+  const draftAttempt = send(handler, draftCreated.json.session_id, actionFor(draftStep));
+  assert.equal(draftAttempt.status, 200);
+  assert.equal(draftAttempt.json.feedback.outcome, "rejected");
+  assert.equal(draftAttempt.json.feedback.code, "action_not_accepted");
+  assert.equal(draftAttempt.json.state.status, "ready");
+  assert.equal(draftAttempt.json.progress.done, 0);
+
+  // 2) Un id desconocido sigue siendo procedure_not_found (409).
+  const unknown = openSession(handler, GT86_ID, "brake.procedimiento_inexistente");
+  assert.equal(unknown.status, 409);
+  assert.equal(unknown.json.accepted, false);
+  assert.equal(unknown.json.rejection.code, "procedure_not_found");
+  assert.ok(String(unknown.json.rejection.how_to_fix).length > 0);
+
+  // 3) Una entrada de manifiesto sin Procedure estructurado también da procedure_not_found:
+  //    bundle manipulado en memoria sin el Procedure del borrador (el manifiesto lo conserva).
+  const entry = tampered((bundle) => {
+    bundle.procedures = bundle.procedures.filter((p: any) => p.id !== GT86_DRAFT_PROCEDURE);
+    assert.ok(bundle.manifest.procedures.some((p: any) => p.id === GT86_DRAFT_PROCEDURE), "la entrada de manifiesto sigue presente");
+  });
+  const orphanHandler = makeApi([entry]);
+  const orphan = openSession(orphanHandler, GT86_ID, GT86_DRAFT_PROCEDURE);
+  assert.equal(orphan.status, 409);
+  assert.equal(orphan.json.accepted, false);
+  assert.equal(orphan.json.rejection.code, "procedure_not_found");
+  assert.ok(String(orphan.json.rejection.how_to_fix).length > 0);
+  // El procedimiento ejecutable sigue funcionando con el bundle manipulado.
+  assert.equal(openSession(orphanHandler, GT86_ID, GT86_PROCEDURE).status, 201);
 });
 
 test("API (e2): un procedimiento no ejecutable no puede iniciar sesión y el estado no avanza", () => {
   const entry = tampered((bundle) => {
     bundle.status = "draft";
-    bundle.manifest.procedures[0].executable = false;
-    bundle.manifest.procedures[0].status = "draft";
-    bundle.procedures[0].status = "draft";
+    const manifestEntry = manifestEntryById(bundle, GT86_PROCEDURE);
+    manifestEntry.executable = false;
+    manifestEntry.status = "draft";
+    procedureById(bundle, GT86_PROCEDURE).status = "draft";
   });
   const handler = makeApi([entry]);
   const created = openSession(handler);
@@ -633,7 +713,7 @@ test("API: la UI estática es la vista única de juego y el módulo del visor se
 test("API (f): los cuatro gates auxiliares del paso 2 no se pueden saltar (bundles manipulados)", () => {
   for (const stateId of AUX_GATE_STATES) {
     const entry = tampered((bundle) => {
-      const steps = bundle.procedures[0].steps;
+      const steps = procedureById(bundle, GT86_PROCEDURE).steps;
       const prepare = steps[stepIndex(steps, STEP_PREPARE)];
       prepare.effects = prepare.effects.filter((effect: unknown) => effect !== stateId);
     });
@@ -876,7 +956,9 @@ const APPROX_ORPHAN_SPEC_ID = "engine.oil.fixture_orphan_part_number";
 const APPROX_CAUTION =
   "Aproximación no verificada: usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar.";
 const APPROX_BASIS = "Familia de piezas de la generación anterior; no hay catálogo oficial aplicable a la unidad.";
-const APPROX_REAL_PARTS = 4;
+// Aproximaciones de identificación del pack real GT86: 4 de aceite (ADR-0014) + 1 de frenos
+// (brakes.front_pad_part_number, GT-173) = 5.
+const APPROX_REAL_PARTS = 5;
 
 function withApproximation(): PackEntry {
   return tampered((bundle) => {
@@ -987,7 +1069,7 @@ test("API (h2): el export marca la aproximación con «Aprox.», su cautela, bas
   assert.equal(json3.text, json1.text, "misma sesión lógica → mismo JSON byte a byte");
 });
 
-test("API (h3): el pack real GT86 declara sus 4 aproximaciones de identificación en el export", () => {
+test("API (h3): el pack real GT86 declara sus 5 aproximaciones de identificación en el export", () => {
   const handler = makeApi();
   const created = openSession(handler);
   const steps = created.json.state.plan.procedure.steps;
@@ -1001,12 +1083,42 @@ test("API (h3): el pack real GT86 declara sus 4 aproximaciones de identificació
 
   const json = call(handler, "GET", "/api/session/" + created.json.session_id + "/report?format=json");
   const doc = JSON.parse(json.text);
-  assert.equal(doc.approximations.length, 4);
-  assert.equal(doc.approximation_checklist_reference.length, 4);
+  assert.equal(doc.approximations.length, 5);
+  assert.equal(doc.approximation_checklist_reference.length, 5);
   assert.equal(doc.approximation_checklist_reference.every((l: any) => l.is_purchase_instruction === false), true);
   assert.equal(doc.spec_traceability.length, 7);
   assert.equal(doc.spec_traceability.every((s: any) => s.status === "verified"), true);
   assert.equal(/^[0-9a-f]{64}$/.test(String(doc.state_digest)), true);
+
+  // Nueva aproximación de identificación de GT-173 (frenos): declarada, con «Aprox.», cautela y
+  // solo asociada a la pieza brakes.front_pads; nunca en el rastro de specs verificadas ni en @spec.
+  const pad = doc.approximations.find((a: any) => a.spec_id === "brakes.front_pad_part_number");
+  assert.ok(pad !== undefined, "brakes.front_pad_part_number declarada en el export");
+  assert.equal(pad.status, "unverified");
+  assert.equal(pad.scope, "identification");
+  assert.equal(pad.caution_declared, true);
+  assert.ok(pad.caution.includes("no usar en el taller real"));
+  assert.ok(pad.caution.includes("nunca en @spec de par o medición"));
+  assert.equal(pad.referenced_by.length, 1);
+  assert.equal(pad.referenced_by[0].kind, "pieza");
+  assert.equal(pad.referenced_by[0].item_id, "brakes.front_pads");
+  assert.ok(md.text.includes(BACKTICK + "brakes.front_pad_part_number" + BACKTICK + " · Aprox. · unverified"), "la entrada Markdown lleva el chip «Aprox.» y su estado");
+  assert.ok(md.text.includes("- Cautela: " + pad.caution), "la cautela declarada va en el anexo");
+  const padLine = doc.approximation_checklist_reference.find((l: any) => l.spec_id === "brakes.front_pad_part_number");
+  assert.ok(padLine !== undefined, "línea de checklist de referencia orientativa para la aproximación de frenos");
+  assert.equal(padLine.reference_label, "referencia orientativa");
+  assert.equal(padLine.item_id, "brakes.front_pads");
+  assert.equal(padLine.is_purchase_instruction, false);
+  assert.equal(doc.spec_traceability.some((s: any) => s.spec_id === "brakes.front_pad_part_number"), false, "no entra en el rastro de specs usadas (todas verified)");
+
+  // En el pack real solo la pieza brakes.front_pads referencia la aproximación y ningún paso la usa
+  // como @spec (ni de par ni de medición).
+  const gt86 = PACKS.find((p) => p.id === GT86_ID);
+  assert.ok(gt86 !== undefined && gt86.bundle !== null);
+  const referencingParts = gt86.bundle.parts.filter((p: any) => Array.isArray(p.spec_refs) && p.spec_refs.includes("brakes.front_pad_part_number")).map((p: any) => p.id);
+  assert.deepEqual(referencingParts, ["brakes.front_pads"]);
+  const allStepsJson = JSON.stringify(gt86.bundle.procedures.map((p: any) => p.steps));
+  assert.equal(allStepsJson.includes("@spec(brakes.front_pad_part_number)"), false, "ninguna acción usa la aproximación como @spec");
 });
 
 test("API (h4): una aproximación del catálogo sin pieza asociada también llega al anexo y a la checklist", () => {
@@ -1075,13 +1187,20 @@ test("API: el catálogo añade título, procedimientos estructurados y avisos de
   assert.equal(typeof catalog.json.title, "string");
   assert.ok(Array.isArray(catalog.json.procedures), "procedimientos estructurados en lectura");
   assert.ok(Array.isArray(catalog.json.compile_issues), "avisos del compilador");
-  assert.equal(catalog.json.specs.length, 25);
-  assert.equal(catalog.json.sources.length, 20);
+  assert.equal(catalog.json.compile_issues.length, 173, "avisos del compilador de los borradores GT-173");
+  assert.equal(catalog.json.compile_issues.every((i: any) => i.code === "E-SPEC-UNVERIFIED" && i.severity === "warning"), true, "todos son avisos E-SPEC-UNVERIFIED de specs unverified");
+  assert.equal(catalog.json.specs.length, 109);
+  assert.equal(catalog.json.sources.length, 21);
+  assert.equal(catalog.json.procedures.length, 5, "5 procedimientos estructurados: 1 validado y 4 borradores");
+  assert.deepEqual(catalog.json.procedures.filter((p: any) => p.status === "validated").map((p: any) => p.id), [GT86_PROCEDURE]);
+  assert.equal(catalog.json.procedures.filter((p: any) => p.status === "draft").length, 4);
+  assert.equal(catalog.json.manifest.procedures.length, 5);
 
   const packs = call(handler, "GET", "/api/packs");
   assert.equal(packs.status, 200);
   assert.equal(typeof packs.json.packs[0].title, "string");
   assert.equal(packs.json.packs[0].pack_id, PACKS[0].id);
+  assert.equal(packs.json.packs[0].procedures.length, 5);
 });
 
 test("API: el visor 3D se sirve desde el paquete del visor y el modelo fiel solo por su ruta", () => {

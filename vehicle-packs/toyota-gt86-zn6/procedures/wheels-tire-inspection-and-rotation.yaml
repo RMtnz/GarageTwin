@@ -1,0 +1,320 @@
+# GarageTwin · procedimiento estructurado (draft, executable: false) wheels.tire_inspection_and_rotation
+# Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
+# frenos Brembo delanteros y traseros (S-013) y neumáticos 215/45R17 87W sobre llanta 17×7,5J de aluminio.
+# Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
+# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas están unverified
+# (fuente acotada RM2098-ES S-021) hasta dictamen; wheels.nut_torque y wheels.tire_pressure_cold son verified (S-012).
+# Fuente principal: RM2098-ES (S-021), temas RM1000000011CFA, RM1000000011BSL, RM1000000011BPF,
+# RM1000000011BTR, RM1000000014FFU, RM1000000011CIN, RM1000000011CIL, RM1000000011CJL, RM1000000011CJU,
+# RM1000000011CE8/11CES/11CEP (aviso TPWS); elevación: S-020 (RM1000000011BNH) y OM18092S p. 394 (S-012).
+# Modelo v0.2: prepare_vehicle (verify, checks: [], safety_gate: false; seis auxiliares) ->
+# place_jack_stands (place_tool; estado protegido true; support_points verificados) -> pasos bajo el
+# vehículo (precondición del estado protegido y safety_gate true) -> lower_vehicle (mismo support_points;
+# estado protegido false) -> final_verification con safety_gate «vehicle.supported_on_jack_stands == false».
+# Sin abrir circuito hidráulico; sin cubos (H-28: la inspección de cubos va en las verticales de frenos);
+# sin umbral de profundidad de dibujo (H-25); sin check measurement numérico (H-4/H-32); patrón de rotación
+# como inferencia de la figura C224078 (H-33); equilibrado opcional y TPWS con GTS fuera de alcance (H-26).
+# Asset 2D propio del borrador: assets/gt86-brakes-2d.svg (obra original del proyecto; uso interno).
+
+id: "wheels.tire_inspection_and_rotation"
+title: "Inspección de neumáticos y llantas, presiones, rotación e inspección de mangueras/conductos y freno de estacionamiento (sin abrir circuito)"
+system: "wheels"
+risk: "medium"
+status: "draft"
+prerequisites: []
+tools: ["tool.jack","tool.jack_stands","tool.wheel_chocks","tool.torque_wrench","tool.wrench","tool.tire_pressure_gauge","tool.dial_indicator_magnetic_base","tool.wheel_balancer","tool.oil_resistant_gloves","tool.protective_clothing"]
+parts: ["lift.support_points","wheels.wheel","wheels.tire","wheels.tpws_valve","brakes.front_hose_no1","brakes.rear_hose","brakes.rigid_pipe","brakes.pb_lever"]
+consumables: []
+final_checks:
+  - type: "state"
+    state: "wheels.pressures_checked"
+    equals: true
+  - type: "state"
+    state: "wheels.tires_inspected"
+    equals: true
+  - type: "state"
+    state: "wheels.runout_checked"
+    equals: true
+  - type: "state"
+    state: "wheels.rotated"
+    equals: true
+  - type: "state"
+    state: "wheels.nuts_torqued"
+    equals: true
+  - type: "state"
+    state: "brakes.hoses_pipes_inspected"
+    equals: true
+  - type: "state"
+    state: "brakes.pb_lever_checked"
+    equals: true
+  - type: "safety_gate"
+    rule: "vehicle.parking_brake_set == true"
+  - type: "safety_gate"
+    rule: "vehicle.shift_in_park == true"
+  - type: "safety_gate"
+    rule: "vehicle.supported_on_jack_stands == false"
+steps:
+  - id: "wheels.tire_inspection_and_rotation.prepare_vehicle"
+    title: "Preparar el vehículo antes de elevar: vehículo sin carga, superficie, freno, palanca en P, motor apagado y calzos"
+    instruction: "Antes de elevar el vehículo, verifica y deja constancia de: vehículo sin carga (nunca elevar un vehículo cargado); vehículo sobre terreno nivelado y estable, superficie sólida, plana y nivelada; freno de estacionamiento firmemente accionado; palanca de cambios en P (6AT; en 6MT sería R, estado separado no habilitado para la unidad); motor apagado; calzos colocados en las ruedas que permanezcan en el suelo. No eleves ni trabajes bajo el vehículo si alguna de las seis condiciones no se cumple."
+    action_type: "verify"
+    target: "lift.support_points"
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects: ["vehicle.parking_brake_set","vehicle.shift_in_park","vehicle.engine_off","vehicle.level_hard_surface","vehicle.wheel_chocks_placed","vehicle.unloaded"]
+    checks: []
+    hints: ["Borrador GT-173 (2026-12-19): procedimiento draft / executable: false; uso interno de simulación; NO es una guía de taller real. Specs nuevas (S-021) unverified y pendientes de dictamen.","OM18092S p. 394 (S-012) y decisión QA de 2026-12-17: freno de estacionamiento firmemente accionado y palanca en P (6AT) / R (6MT) durante toda la elevación, con motor apagado y sobre terreno nivelado y estable.","Calzos obligatorios en las ruedas que permanezcan en el suelo (RM2098-ES RM1000000011BNH, bnh:64; S-020). Vehículo sin carga (bnh:39).","Las posiciones de gato y soportes están en la spec verificada lift.support_points.jack_stand_locations_rm2098 (S-020; ilustración D105260E01 sin reproducir; no se derivan distancias). El esquema 2D enlaza el punto de apoyo de contexto: no representa una ubicación real."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "wheels.tire_inspection_and_rotation.check_tire_pressures"
+    title: "Comprobar la presión en frío de los cuatro neumáticos (215/45R17 87W: 240 kPa delante y detrás)"
+    instruction: "Con el vehículo en el suelo y los neumáticos en frío, comprueba la presión de los cuatro neumáticos con el manómetro: 215/45R17 87W, 240 kPa (2,4 bar, 35 psi) delante y detrás. La tabla de presiones incluye otras medidas de referencia (205/55R16 91V: 240/240 kPa; T135/80D16 101M: 420/420 kPa) que no aplican a la unidad. No se usa check measurement numérico (H-4/H-32)."
+    action_type: "inspect"
+    target: "wheels.tire"
+    tool: "tool.tire_pressure_gauge"
+    parameters:
+      pressure: "@spec(wheels.tire_pressure_cold)"
+      pressure_table: "@spec(wheels.tire_pressure_table)"
+    preconditions: []
+    effects: ["wheels.pressures_checked"]
+    checks:
+      - type: "tool_required"
+        tool: "tool.tire_pressure_gauge"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: tabla de presiones en frío; 215/45R17 87W: 240 kPa (2,4 bar, 35 psi) delante y detrás. Spec verified wheels.tire_pressure_cold (S-012 p. 562) corroborada por el RM.","La fila 215/45R17 87W es la única aplicable a la unidad (S-013); las demás filas de la tabla (wheels.tire_pressure_table, candidata unverified) son referencia y no se usan.","H-26 (TPWS): tras ajustar la presión, el RM exige inicialización con el interruptor de reinicio (GTS para confirmar), fuera del alcance de la vertical: se registra como aviso en la verificación final.","Herramienta de preparación (11BPF; spec wheels.equipment): manómetro; el resto de equipamiento del tema está declarado en la spec."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "tire"
+  - id: "wheels.tire_inspection_and_rotation.inspect_tires_and_wheels"
+    title: "Inspeccionar visualmente neumáticos y llantas (desgaste, daños y estado)"
+    instruction: "Con el vehículo en el suelo, inspecciona visualmente los cuatro neumáticos y llantas: desgaste irregular, cortes, abultamientos, objetos clavados y estado de la llanta. El RM no da profundidad mínima de dibujo en los temas revisados y el OM18092S no está en la biblioteca del workspace (H-25): no se modela umbral de dibujo ni se inventa. Evita dañar la válvula/transmisor TPWS."
+    action_type: "inspect"
+    target: "wheels.tire"
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects: ["wheels.tires_inspected"]
+    checks: []
+    hints: ["RM2098-ES (S-021), tema RM1000000011CFA (neumático y rueda > inspección): presiones, descentramiento y rotación; no da un umbral de profundidad de dibujo. H-25: hueco declarado; pedir página del OM si se quiere cerrar.","TPWS (11CE8/11CES/11CEP; spec wheels.tpws_notes, candidata unverified): no dañar la válvula/transmisor con el talón al manipular la rueda; registrar ID con GTS solo si se sustituye válvula/transmisor o ECU/receptor (fuera de alcance, H-26).","Borrador GT-173: sin ramas; si el técnico observa un desgaste fuera de criterio, lo anota y decide (decisión del técnico)."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "tire"
+  - id: "wheels.tire_inspection_and_rotation.place_jack_stands"
+    title: "Colocar el gato y los soportes de gato en las posiciones especificadas (spec verificada)"
+    instruction: "Con el vehículo ya preparado, eleva con el gato hidráulico de taller (no el gato suministrado con el vehículo) y apoya el vehículo en los soportes de gato con protección de goma. Posiciones según RM2098-ES RM1000000011BNH e ilustración D105260E01 (spec verificada; sin escala, no se derivan distancias): gato delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras, y detrás en la zona del diferencial; soportes en cuatro posiciones de los faldones laterales, delanteras y traseras, una a cada lado. Aplica gato y soportes exactamente en las posiciones especificadas; nunca dejes ni trabajes con el vehículo sostenido solo por el gato."
+    action_type: "place_tool"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.parking_brake_set","vehicle.shift_in_park","vehicle.engine_off","vehicle.level_hard_surface","vehicle.wheel_chocks_placed","vehicle.unloaded"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: true
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+      - type: "safety_gate"
+        rule: "vehicle.unloaded == true"
+    hints: ["RM2098-ES RM1000000011BNH (S-020): superficie llana y calzos siempre (bnh:64); soportes con protecciones de goma (bnh:70); aplicar gato y soportes exactamente en las posiciones especificadas (bnh:92); nunca trabajar con el vehículo sostenido solo por el gato (bnh:95).","OM18092S p. 394 (S-012): no usar el gato suministrado con el vehículo; no colocar ninguna parte del cuerpo bajo el vehículo sostenido solo por el gato; no arrancar el motor con el vehículo sujeto por el gato; no levantar con nadie dentro.","Contrato v0.2 (ADR-0012): este paso activa el estado protegido vehicle.supported_on_jack_stands con parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) y tool_required de tool.jack_stands (safety_equipment: true). Borrador draft: no ejecutable en la app."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "wheels.tire_inspection_and_rotation.inspect_wheel_runout"
+    title: "Comprobar el descentramiento de las ruedas con indicador de cuadrante y base magnética"
+    instruction: "Con el vehículo sobre los soportes de gato, comprueba el descentramiento de las ruedas (vertical y lateral) con el indicador de cuadrante y la base magnética: máximo 1,0 mm (0,0394 in.) para llanta de aluminio. La fila de llanta de acero está en conflicto entre temas (H-18: 2,0 mm en 11CFA frente a 1,5 mm en 11BSL) y no aplica a la unidad (llanta de aluminio 17×7,5J, S-013): no se usa. No se usa check measurement numérico (H-4/H-32): compara con la spec textual."
+    action_type: "inspect"
+    target: "wheels.wheel"
+    tool: "tool.dial_indicator_magnetic_base"
+    parameters:
+      runout_max_aluminum: "@spec(wheels.runout_max_aluminum)"
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["wheels.runout_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.dial_indicator_magnetic_base"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: descentramiento máximo vertical y lateral de la llanta de aluminio 1,0 mm (0,0394 in.).","H-18: discrepancia en llanta de acero (2,0 mm en 11CFA; 1,5 mm en 11BSL); no aplica a la unidad y la spec wheels.runout_max_steel queda con applies_to_unit: false, sin uso.","No incluye la inspección de cubos (holgura/descentramiento 0,05/0,05 mm): por decisión de Mavis (H-22/H-28) va dentro de las verticales de frenos. La base magnética no se acerca al cubo ni al sensor de velocidad."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "wheels.tire_inspection_and_rotation.balance_wheels_optional"
+    title: "Equilibrar las ruedas fuera del vehículo (opcional): desequilibrio residual de 10,0 g o menos"
+    instruction: "Paso opcional: si se equilibran las ruedas fuera del vehículo con el equilibrador de ruedas, comprueba que el desequilibrio residual tras el ajuste es de 10,0 g (0,0220 lb) o menos. El equilibrado dentro del coche y el desmontaje/montaje de neumáticos y válvulas TPWS quedan fuera de las acciones disponibles."
+    action_type: "inspect"
+    target: "wheels.wheel"
+    tool: "tool.wheel_balancer"
+    parameters:
+      balance_max_residual: "@spec(wheels.balance_max_residual)"
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["wheels.balance_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wheel_balancer"
+    hints: ["RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: desequilibrio después del ajuste 10,0 g (0,0220 lb) o menos; falta máxima de equilibrado 10,0 g.","Equipamiento (11BPF; spec wheels.equipment): equilibrador de ruedas, manómetro, indicador de cuadrante con base magnética, llave dinamométrica.","Es paso opcional: no se exige en final_checks. El estado wheels.balance_checked se conserva solo si se realiza."]
+    safety_gate: true
+    optional: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "wheels.tire_inspection_and_rotation.rotate_tires"
+    title: "Rotar los neumáticos según el patrón documentado (lectura de figura: inferencia H-33)"
+    instruction: "Afloja las tuercas de las cuatro ruedas e intercámbialas según la operación de mantenimiento de rotación de los neumáticos (ilustración C224078). El texto de 11CFA no describe el patrón: la lectura de la figura es cruzada en X (delanteros al trasero del lado opuesto; traseros al delantero del mismo lado), registrada como inferencia a contrastar (H-33) y mostrada con aviso. Tras la rotación, las tuercas de las cuatro ruedas se aprietan a 120 N·m en el paso siguiente."
+    action_type: "install"
+    target: "wheels.wheel"
+    tool: "tool.wrench"
+    parameters:
+      rotation_maintenance: "@spec(wheels.rotation_maintenance)"
+      rotation_pattern: "@spec(wheels.rotation_pattern)"
+    preconditions: ["vehicle.supported_on_jack_stands","wheels.runout_checked"]
+    effects: ["wheels.rotated"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.wrench"
+    hints: ["RM2098-ES (S-021), temas RM1000000011BTR («REALICE LA ROTACIÓN DE LOS NEUMÁTICOS») y RM1000000011CFA (ilustración C224078; tabla 2): la operación de rotación es mantenimiento; el par de las tuercas es 120 N·m.","H-33: el texto no describe el patrón; solo la ilustración lo muestra. La lectura cruzada en X es una inferencia del Archivista y la spec wheels.rotation_pattern está declarada como inferencia a contrastar; no se declara verificado.","La rotación gira los neumáticos: la unidad tiene TPWS. Inicialización con el interruptor de reinicio tras ajustar la presión; registro con GTS fuera de alcance (H-26)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "wheels.tire_inspection_and_rotation.torque_wheel_nuts"
+    title: "Apretar las tuercas de las cuatro ruedas a 120 N·m"
+    instruction: "Con la llave dinamométrica, aprieta las tuercas de las cuatro ruedas, en cruz, a 120 N·m (1224 kgf·cm, 89 ft·lbf)."
+    action_type: "torque"
+    target: "wheels.wheel"
+    tool: "tool.torque_wrench"
+    parameters:
+      torque: "@spec(wheels.nut_torque)"
+    preconditions: ["vehicle.supported_on_jack_stands","wheels.rotated"]
+    effects: ["wheels.nuts_torqued"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: "tool_required"
+        tool: "tool.torque_wrench"
+    hints: ["Spec verified wheels.nut_torque (120 N·m; 1224 kgf·cm, 89 ft·lbf; S-012 p. 562); RM2098-ES lo corrobora en 11CFA (rotación con tuercas a 120 N·m), 11CJL, 11CBU y 11CC3 (H-30).","H-20: erratas de conversión en 14D0Q (86 ft·lbf) e 11CJI (88 ft·lbf); prevalece 120 N·m y 89 ft·lbf.","No consta tamaño de vaso de rueda en el RM: no se especifica."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "wheel"
+  - id: "wheels.tire_inspection_and_rotation.inspect_hoses_and_pipes"
+    title: "Inspeccionar mangueras flexibles y conductos de freno (ruedas giradas a tope, con espejo y buena luz)"
+    instruction: "Con el vehículo sobre los soportes de gato, inspecciona las mangueras flexibles y los conductos rígidos de freno con espejo, buena luz y las ruedas delanteras giradas a tope: daños, desgaste, deformación, grietas, pliegues, corrosión, fugas y torsiones; abrazaderas firmes; sin fugas en las conexiones; lejos de aristas, piezas móviles o el escape; los tubos deben pasar por el centro de los ojales. La sustitución de la tubería rígida no es modelable con las fuentes capturadas (H-29)."
+    action_type: "inspect"
+    target: "brakes.rigid_pipe"
+    tool: null
+    parameters:
+      criteria: "@spec(brakes.hose_inspection_criteria)"
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.hoses_pipes_inspected"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000014FFU (mantenimiento > frenos, 201703): inspección periódica de mangueras y conductos con espejo y buena luz, ruedas delanteras giradas a tope; daños, desgaste, deformación, grietas, pliegues, corrosión, fugas y torsiones; abrazaderas firmes; lejos de aristas, piezas móviles o el escape; tubos por el centro de los ojales.","Precauciones RM1000000011CIL: limpieza; tapar conexiones; no reutilizar clips ni abrazaderas de plástico; mangueras sin aceite/grasa.","H-29: no hay procedimiento ni par para la tubería rígida independiente (solo precauciones 11CIN y diagrama 11CIO): no se modela sustitución. Spec brakes.rigid_pipe_replacement candidata unverified."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "rigid_pipe"
+  - id: "wheels.tire_inspection_and_rotation.check_parking_brake_lever"
+    title: "Comprobar el recorrido de la palanca del freno de estacionamiento y el indicador de advertencia"
+    instruction: "Comprueba el recorrido de la palanca del freno de estacionamiento: de 7 a 8 muescas con una carga de 200 N (20 kgf, 45,0 lbf); el indicador de advertencia se ilumina al primer clic; cables sin deformar ni agarrotar. La tuerca de ajuste no tiene par especificado (H-24): no se inventa. Al terminar, deja la palanca en su posición aplicada para la bajada del vehículo."
+    action_type: "verify"
+    target: "brakes.pb_lever"
+    tool: null
+    parameters:
+      lever_travel: "@spec(brakes.pb_lever_travel)"
+      warning_lamp: "@spec(brakes.pb_warning_lamp)"
+    preconditions: ["vehicle.supported_on_jack_stands"]
+    effects: ["brakes.pb_lever_checked"]
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints: ["RM2098-ES (S-021), tema RM1000000011CJL: recorrido de la palanca 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf); indicador de advertencia al primer clic; tuerca de ajuste con «una llave o herramienta similar» (sin par); tema RM1000000011CJU: inspección del tambor y forros.","H-24: sin par para la tuerca de ajuste: no se inventa spec.","Este procedimiento no ajusta el freno de estacionamiento ni sustituye zapatas: eso se aborda en brake.rear_pads_and_discs (borrador)."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "pb_lever"
+  - id: "wheels.tire_inspection_and_rotation.lower_vehicle_and_remove_jack_stands"
+    title: "Bajar el vehículo al suelo y retirar los soportes de gato (mismos puntos)"
+    instruction: "Con las ruedas instaladas y las tuercas apretadas a 120 N·m, retira los soportes de gato de las mismas posiciones especificadas en que se colocaron y baja el vehículo al suelo con el gato hidráulico. Antes de bajar, coloca los calzos según las reglas del RM (bnh:123-134). No arranques el motor hasta que el vehículo esté en el suelo y sin soportes."
+    action_type: "lower_vehicle"
+    target: "lift.support_points"
+    tool: "tool.jack_stands"
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_rm2098)"
+    preconditions: ["vehicle.supported_on_jack_stands","wheels.rotated","wheels.nuts_torqued","brakes.hoses_pipes_inspected","brakes.pb_lever_checked"]
+    effects:
+      - state: "vehicle.supported_on_jack_stands"
+        value: false
+    checks:
+      - type: "tool_required"
+        tool: "tool.jack_stands"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+      - type: "safety_gate"
+        rule: "vehicle.engine_off == true"
+      - type: "safety_gate"
+        rule: "vehicle.level_hard_surface == true"
+      - type: "safety_gate"
+        rule: "vehicle.wheel_chocks_placed == true"
+    hints: ["Transición modelada del contrato v0.2 (ADR-0012): action_type lower_vehicle con efecto { state: vehicle.supported_on_jack_stands, value: false } y parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) (el mismo que la activación).","RM2098-ES RM1000000011BNH (S-020), reglas de calzado al bajar (bnh:123-134): si bajas primero las ruedas delanteras, calzos delante de las traseras; si bajas primero las traseras, calzos detrás de las delanteras.","OM18092S p. 394 (S-012): no arrancar el motor con el vehículo sujeto por el gato."]
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "lift_point"
+  - id: "wheels.tire_inspection_and_rotation.final_verification"
+    title: "Verificación final: presiones, tuercas apretadas, mangueras/conductos y freno de estacionamiento; aviso TPWS"
+    instruction: "Con el vehículo en el suelo y sin soportes de gato, repasa: presiones de los cuatro neumáticos a 240 kPa en frío; tuercas de las cuatro ruedas apretadas a 120 N·m; mangueras y conductos inspeccionados; recorrido de la palanca del freno de estacionamiento de 7 a 8 muescas a 200 N y testigo al primer clic. Aviso TPWS: tras ajustar la presión, inicializa el TPWS con el interruptor de reinicio (confirmación con GTS fuera de alcance); el registro de ID con GTS solo procede si se sustituyen válvulas/transmisores o la ECU/receptor, fuera de la vertical. Recoge herramientas y limpia la zona."
+    action_type: "verify"
+    target: "wheels.tire"
+    tool: null
+    parameters:
+      tpws_notes: "@spec(wheels.tpws_notes)"
+    preconditions: ["wheels.pressures_checked","wheels.tires_inspected","wheels.runout_checked","wheels.rotated","wheels.nuts_torqued","brakes.hoses_pipes_inspected","brakes.pb_lever_checked"]
+    effects: []
+    checks:
+      - type: "safety_gate"
+        rule: "vehicle.supported_on_jack_stands == false"
+      - type: "safety_gate"
+        rule: "vehicle.parking_brake_set == true"
+      - type: "safety_gate"
+        rule: "vehicle.shift_in_park == true"
+    hints: ["Borrador GT-173 (2026-12-19): uso interno de simulación; no es una guía de taller real.","RM2098-ES (S-021), temas RM1000000011CFA, RM1000000011BSL y RM1000000011CJL: presiones en frío, tuercas 120 N·m, recorrido de palanca 7–8 muescas a 200 N; TPWS (11CE8/11CES/11CEP) solo aviso textual (H-26).","Huecos declarados: H-18 (discrepancia en llanta de acero, no aplicable), H-25 (sin umbral de profundidad de dibujo), H-28 (cubos fuera de esta vertical), H-33 (patrón de rotación como inferencia de figura).","El equilibrado es opcional (no se exige en final_checks)."]
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-brakes-2d.svg"
+        node_id: "tpws_valve"

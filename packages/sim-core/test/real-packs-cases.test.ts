@@ -21,7 +21,7 @@ const PACKS_DIR = join(resolve(dirname(fileURLToPath(import.meta.url)), "..", ".
 // Hashes vigentes y recuento de pasos/opcionales esperado por pack (pinza de integridad).
 const EXPECTED_PACKS: Readonly<Record<string, { readonly steps: number; readonly optional: number }>> = {
   "37ce335257108b11792bb04075de33663da71ae7a7d90e61f6f60f8c01532190": { steps: 24, optional: 3 },
-  "db9c7a3a77823c501e691b0e8853b3d99c27b76923723d13dc02f1f19de04a28": { steps: 23, optional: 0 },
+  "5589f4760f19493289098238a94e73e95becf6548e07f7c649d84f4344a82d1f": { steps: 23, optional: 0 },
 };
 
 interface ExecutableProcedure {
@@ -354,6 +354,17 @@ test("packs reales: integridad pinneada (hash, esquema y recuento de pasos) y co
     assert.equal(pack.procedure.status, "validated");
     assert.ok(pack.procedure.steps.length > 0);
     assert.ok(pack.bundle.specs.length > 0);
+    // Los procedimientos no ejecutables del manifiesto (p. ej. borradores draft / executable: false)
+    // nunca deben descubrirse como ejecutables aunque el pack compile válido.
+    const discoveredIds = packs.filter((p) => p.bundle === pack.bundle).map((p) => p.procedure.id);
+    for (const entry of pack.bundle.manifest.procedures ?? []) {
+      const isExecutable = entry.status === "validated" && entry.executable === true;
+      if (isExecutable) {
+        assert.equal(discoveredIds.includes(entry.id), true, "todo procedimiento validated + executable del manifiesto debe descubrirse: " + entry.id);
+      } else {
+        assert.equal(discoveredIds.includes(entry.id), false, "un procedimiento no ejecutable del manifiesto no puede descubrirse como ejecutable: " + entry.id);
+      }
+    }
   }
 });
 
