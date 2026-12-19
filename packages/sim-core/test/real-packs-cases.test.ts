@@ -21,7 +21,7 @@ const PACKS_DIR = join(resolve(dirname(fileURLToPath(import.meta.url)), "..", ".
 // Hashes vigentes y recuento de pasos/opcionales esperado por pack (pinza de integridad).
 const EXPECTED_PACKS: Readonly<Record<string, { readonly steps: number; readonly optional: number }>> = {
   "37ce335257108b11792bb04075de33663da71ae7a7d90e61f6f60f8c01532190": { steps: 24, optional: 3 },
-  "5589f4760f19493289098238a94e73e95becf6548e07f7c649d84f4344a82d1f": { steps: 23, optional: 0 },
+  "9ffd428fb4f891200bba5b074bd1dcb359c6ebb06b14b5e933ba23fb2ef34e3f": { steps: 23, optional: 0 },
 };
 
 interface ExecutableProcedure {

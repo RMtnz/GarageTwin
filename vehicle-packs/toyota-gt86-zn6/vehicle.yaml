@@ -32,7 +32,7 @@ identity:
     - id: 6AT
       name: "Automática de 6 velocidades"
       source_refs: [S-003]
-  brakes_note: "Referencia Toyota GB (Reino Unido, gama 2017; S-004): discos ventilados delanteros de 294 mm. Es un dato de otro mercado/fuente; confirmar aplicabilidad a la unidad antes de usar en un procedimiento. La ficha de la unidad (S-013) confirma frenos Brembo delanteros y traseros; las dimensiones y datos de servicio de esos frenos siguen pendientes de revisión en el manual de servicio europeo aplicable (RM2098-ES, S-014, registrado el 2026-12-16; temas de frenos no revisados todavía). Actualización del borrador GT-173 (2026-12-19): revisados los temas de frenos delanteros y traseros (pinzas opuestas/Brembo), freno de estacionamiento en tambor dentro del disco trasero, mangueras/conductos, ruedas/neumáticos y cubos en RM2098-ES (fuente acotada S-021); los valores candidatos se registran como specs unverified en este archivo, pendientes de dictamen, y los procedimientos nuevos quedan draft/no ejecutables. La nota de prensa de 294 mm (S-004) sigue siendo de otro mercado y no se usa."
+  brakes_note: "Referencia Toyota GB (Reino Unido, gama 2017; S-004): discos ventilados delanteros de 294 mm. Es un dato de otro mercado/fuente; confirmar aplicabilidad a la unidad antes de usar en un procedimiento. La ficha de la unidad (S-013) confirma frenos Brembo delanteros y traseros. Segunda vertical GT-173 (2026-12-19): revisados los temas de frenos delanteros y traseros (pinzas opuestas/Brembo), freno de estacionamiento en tambor dentro del disco trasero, mangueras/conductos, ruedas/neumáticos y cubos en RM2098-ES (fuente acotada S-021) y las identificaciones de la NCF-ES (S-015, aplicabilidad acotada a NM1000000013U3Z y NM1000000013U40). Dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): de las 84 specs nuevas del borrador, 76 pasan a verified, 7 siguen unverified (referencias de pinzas flotantes no aplicables, H-24, H-29, H-33 y la aproximación ADR-0014 del n.º de pieza de la pastilla delantera H-9/H-10) y 1 queda en quarantine (wheels.runout_max_steel, conflicto H-18); los 4 procedimientos nuevos siguen draft/no ejecutables. La nota de prensa de 294 mm (S-004) sigue siendo de otro mercado y no se usa."
   model_years_note: "Gama europea comercializada desde 2012; rango exacto y cambios por año/modelo pendientes de concretar con la unidad. No asumir que todo ZN6 comparte cada especificación. La ficha Toyota Techdoc de la unidad (S-013) no indica fecha de producción: no se infiere un año distinto del declarado por el usuario (2019)."
   source_refs: [S-003, S-004]
 
@@ -137,7 +137,7 @@ unit_profile:
     habilita (la unidad es 6AT).
 
 # Especificaciones candidatas con estado verified|unverified|quarantine. Solo las verified se usan en simulación/examen; las aproximaciones de identificación (ADR-0014) son usables en simulación con aviso y nunca en taller real.
-# 19 specs están verified (2026-12-17): 9 de OM18092S (S-012) según el informe del Verificador de 2026-12-15 (docs/reviews/2026-12-15-g0-revision-om18092s.md; G0 = PARTIAL), con `conditions` y reserva de aplicabilidad P2-1, conservadas sin tocar; 8 nuevas de RM2098-ES (S-020; temas RM1000000011C43, RM100000001IGGK y RM1000000011BNH) promovidas por el dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-reevaluacion-g0-gt86-biblioteca-techdoc.md; condiciones C-01…C-07); lift.rm2098_lift_precautions reescrita sin la instrucción de freno/palanca y promovida por el dictamen de resolución de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md; C-01…C-06); y lift.support_points.jack_stand_locations_rm2098, promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable con condiciones CP-01…CP-06 (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md). Siguen 5 unverified: 4 aproximaciones de identificación de piezas OEM (ADR-0014; usables en simulación con aviso, no en taller real) y engine.oil.quality_sn_plus_rm2098 (variante 201903, no aplicable a la unidad). 0 quarantine y 1 deprecated: lift.parking_brake_rm2098_conflict (contradicción freno/palanca resuelta).
+# 95 specs están verified a 2026-12-19: 19 previas (9 de OM18092S S-012 según informe de 2026-12-15; 8 de RM2098-ES S-020 por dictamen QA 2026-12-17 con C-01…C-07; lift.rm2098_lift_precautions por dictamen de resolución de 2026-12-17; y lift.support_points.jack_stand_locations_rm2098 por re-auditoría de 2026-12-17 con CP-01…CP-06) y 76 de la segunda vertical (GT-173) promovidas a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md). Siguen 12 unverified: 4 aproximaciones de identificación de piezas OEM (ADR-0014; usables en simulación con aviso, no en taller real), engine.oil.quality_sn_plus_rm2098 (variante 201903, no aplicable) y 7 de la segunda vertical (brakes.bleed_screw_torque_floating, brakes.rear_floating_bracket_bolt_torque, brakes.rear_floating_caliper_to_bracket_torque, wheels.rotation_pattern, brakes.rigid_pipe_replacement, brakes.pb_adjuster_nut_torque y brakes.front_pad_part_number: no aplicables, huecos abiertos o aproximación ADR-0014). 1 quarantine: wheels.runout_max_steel (conflicto H-18 sin resolver, no aplica a la unidad). 1 deprecated: lift.parking_brake_rm2098_conflict (contradicción freno/palanca resuelta). Total: 109 specs.
 # `conditions` declara año/mercado/transmisión/motor aplicables (docs/03-arquitectura.md): año y mercado de la unidad declarada (España, 2019), gama europea ZN6 FA20, o condiciones del origen cuando la spec no aplica a la unidad.
 candidate_specs:
   - id: engine.oil.capacity_with_filter
@@ -579,12 +579,12 @@ candidate_specs:
       reservation: "Spec verified tras la re-auditoría de QA de 2026-12-17 (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md; veredicto favorable a la promoción con condiciones CP-01…CP-06): la descripción de posiciones procede de la lectura visual de la ilustración D105260E01 (sin escala; revisada el 2026-12-17) por el Archivista y del texto del tema RM1000000011BNH; la ilustración no se reproduce y no se extraen coordenadas. No se permite derivar distancias de la ilustración; el manual prevalece. Las coordenadas del modelo 3D del visor (hoy no vinculado al pack) son ilustrativas y no son dato del pack; si algún día se vincula, manda esta spec verificada. La regla de aplicabilidad por variante es inferida de los metadatos term-date-from/to (no documentada en el manual). Licencia de la fuente: uso personal, no redistribuible. La elevación sigue sujeta a los gates del procedimiento (vehículo sin carga, superficie llana, freno y palanca según OM18092S p. 394, calzos en las ruedas que permanezcan en el suelo, soportes con protección de goma exactamente en las posiciones especificadas y nunca trabajar con el vehículo sostenido solo por el gato) y el pack está validated / executable: true desde la promoción controlada de 2026-12-17 (veredicto separado favorable de QA)."
       note: "Registrada el 2026-12-17 con localizador de tema e ilustración, sin reproducirla, conforme a las condiciones residuales P2-03/P2-04 de G0-GT86; corregida el 2026-12-17 tras la auditoría QA (P1-01, P3-02, P3-03, C-01…C-04, C-07) y promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable (CP-01…CP-06). La descripción procede de una ilustración SIN ESCALA: el manual prevalece y no se permite derivar distancias de ella. Las coordenadas del modelo 3D del visor (hoy no vinculado al pack) son ilustrativas y no son dato del pack; si algún día se vincula, manda esta spec verificada. La elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada de 2026-12-17; los pasos bajo el vehículo exigen el estado protegido vehicle.supported_on_jack_stands."
     source_refs: [S-020]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_thickness_standard
     label: "Grosor estándar del forro de la pastilla delantera"
     value: 8.9
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013XHN (inspección del forro) y tema RM1000000014D0L (datos de servicio, pinzas opuestas): grosor estándar 8,9 mm (0,350 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -592,16 +592,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: umbral sin tolerancia; se modela como texto/inspección, sin check measurement."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_thickness_min
     label: "Grosor mínimo del forro de la pastilla delantera"
     value: 1.2
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHN y RM1000000014D0L: grosor mínimo 1,2 mm (0,0472 in.); si el forro está por debajo, sustituir (RM 13XHN)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -609,16 +608,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual (no measurement numérico)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_disc_thickness_standard
     label: "Grosor estándar del disco de freno delantero"
     value: 30
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHN y RM1000000014D0L: grosor estándar 30,0 mm (1,18 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -626,16 +624,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_disc_thickness_min
     label: "Grosor mínimo del disco de freno delantero"
     value: 28
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHN y RM1000000014D0L: grosor mínimo 28,0 mm (1,10 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -643,16 +640,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_disc_runout_max
     label: "Descentramiento máximo del disco de freno delantero"
     value: 0.075
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHN y RM1000000014D0L: descentramiento máximo del disco 0,075 mm (0,0030 in.) a 10 mm del borde exterior, con el disco apretado con las 5 tuercas a 120 N·m"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -660,16 +656,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Medido a 10 mm del borde exterior con indicador de cuadrante y base magnética en el amortiguador (lejos del cubo/cojinete y del sensor de velocidad); disco apretado con 5 tuercas a 120 N·m (spec verified wheels.nut_torque). Sin medición numérica H-4/H-32."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_hub_bearing_clearance_max
     label: "Holgura máxima del cojinete del cubo del eje delantero"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CBU (inspección en el vehículo): holgura máxima del cojinete 0,05 mm; rueda a 120 N·m"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -677,16 +672,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se comprueba dentro de la vertical de frenos (H-22/H-28); sin measurement numérico (H-4/H-32)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_hub_runout_max
     label: "Descentramiento máximo del cubo del eje delantero"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CBU (inspección en el vehículo): descentramiento máximo del cubo 0,05 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -694,16 +688,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se comprueba dentro de la vertical de frenos (H-22/H-28); sin measurement numérico (H-4/H-32)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_caliper_to_knuckle_torque
     label: "Par de apriete de los 2 pernos del conjunto del cilindro delantero al pivote de la dirección (pinzas opuestas)"
     value: 120
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013XHP: 120 N·m (1224 kgf·cm, 89 ft·lbf) para los 2 pernos del cilindro; tema RM1000000014D0K (fila rotulada «trasero», H-1)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -711,16 +704,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
-      note: "H-1: la tabla 14D0K, bajo FRENOS DELANTEROS, rotula la fila de 120/111,6 N·m como «Conjunto del cilindro del freno de disco trasero x Pivote de la dirección (para pinzas opuestas)»; el tema 13XHP da 120 N·m a los 2 pernos y 111,6 N·m con llave de 17 mm. Discrepancia a dictamen; prevalece 13XHP."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
+      note: "H-1 resuelta por dictamen de 2026-12-19: la fila de 120/111,6 N·m rotulada 'trasero' bajo FRENOS DELANTEROS en la tabla 14D0K es una errata de rótulo; prevalece el tema RM1000000013XHP: 120 N·m a los 2 pernos y 111,6 N·m con llave de unión de 17 mm."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_caliper_to_knuckle_torque_union_wrench
     label: "Par del perno superior del conjunto del cilindro delantero con llave de tuercas de unión de 17 mm y dinamométrica de 400 mm"
     value: 111.6
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013XHP y tema RM1000000014D0K: 111,6 N·m (1138 kgf·cm, 82 ft·lbf) con llave de tuercas de unión de 17 mm y llave dinamométrica de 400 mm; fórmula T' = (L2/(L1+L2)) × T del tema RM1000000011BNG"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -728,16 +720,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
-      note: "H-1 (misma fila rotulada «trasero» en 14D0K); herramienta SST 09017-1C130 (17 mm). Sin tolerance ni measurement."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
+      note: "H-1 resuelta por dictamen de 2026-12-19 (misma errata de rótulo de 14D0K; prevalece 13XHP); herramienta SST 09017-1C130 (17 mm). Sin tolerance ni measurement."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_hose_union_bolt_torque
     label: "Par del perno de unión de la manguera flexible delantera al cilindro"
     value: 26
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHP, RM1000000014D0K y RM1000000011CJ9: 26 N·m (265 kgf·cm, 19 ft·lbf) para el perno de unión de la manguera"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -745,16 +736,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Con 2 juntas nuevas y perno de unión nuevo; la manguera nueva se instala con clip nuevo (11CJ9)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_hose_to_brake_tube_torque
     label: "Par de la tuerca de unión del tubo del freno a la manguera flexible delantera"
     value: 15
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJ9 y RM1000000014D0K: 15 N·m (155 kgf·cm, 11 ft·lbf) al tubo del freno (solo si se sustituye la manguera)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -762,16 +752,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Condicional: solo en la sustitución de la manguera (brake.hose_replacement); con llave de tuercas de unión SST 09017-1C100 (10 mm) y fórmula de par T' = (L2/(L1+L2)) × T (11BNG)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_hose_to_damper_torque
     label: "Par del perno de fijación de la manguera flexible delantera al amortiguador"
     value: 33
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJ9 y RM1000000014D0K: 33 N·m (337 kgf·cm, 24 ft·lbf) al amortiguador delantero (solo si se sustituye la manguera)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -779,16 +768,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Condicional: solo en la sustitución de la manguera (brake.hose_replacement)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.bleed_screw_torque_opposed
     label: "Par de los tapones de purga en pinzas opuestas (delanteras y traseras)"
     value: 20
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YQY, RM1000000014D0Q y RM1000000014D94: «Para las pinzas opuestas 20 N·m (204 kgf·cm, 15 ft·lbf)»"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -796,11 +784,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Compartida delantero/trasero: la unidad monta pinzas opuestas Brembo en ambos ejes (S-013). La fila de pinzas flotantes (8,0 N·m) no aplica. H-7."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.bleed_screw_torque_floating
     label: "Par de los tapones de purga en pinzas flotantes (referencia no aplicable)"
     value: 8
@@ -815,14 +802,14 @@ candidate_specs:
       applies_to_unit: false
       reservation: "Referencia no aplicable a la unidad (documentada para pinzas flotantes u otro equipo); se conserva como contexto y no se usa en procedimientos (H-21/H-22)."
       note: "Referencia no aplicable a la unidad (pinzas opuestas/Brembo, S-013); no usar en @spec de torque."
-    reason_not_usable: "Referencia no aplicable a la unidad; no se usa en simulación/examen ni en taller real."
+    reason_not_usable: "Referencia no aplicable a la unidad (pinzas flotantes; la unidad monta pinzas opuestas Brembo, S-013): 8,0 N·m es el valor de pinzas flotantes; no se usa en simulación/examen ni en taller real (dictamen de 2026-12-19)."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.brake_line_bleed_order
     label: "Orden de purga del circuito de frenos y sentido en pinzas opuestas"
     value: "Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho; en pinzas opuestas, de dentro hacia fuera"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YQY: orden «Delantero derecho → Delantero izquierdo → Trasero izquierdo → Trasero derecho»; en pinzas opuestas, de dentro hacia fuera"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -830,16 +817,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-7 resuelto: purga FR→FL→TR→TD, de dentro hacia fuera y tapón 20 N·m en los cuatro (13YOL, 13YQY, 14D94). La purga con GTS (ABS/VSC) queda fuera de alcance (H-14)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.master_cylinder_tube_torque
     label: "Par del tubo del cilindro maestro (purga del cilindro maestro, condicional)"
     value: 19
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CIP y RM1000000014D0Q: 19 N·m (194 kgf·cm, 14 ft·lbf); condicional, purga de cilindro maestro"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -847,16 +833,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Condicional y fuera de la purga manual de ruedas del borrador; no se usa."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.service_fluid_precondition
     label: "Precondición de servicio del líquido de frenos"
     value: "Palanca en P y freno de estacionamiento aplicado (AT) antes de sustituir/purgar; nivel entre MIN y MAX durante la purga; no accionar el actuador del freno con aire en el sistema"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YQY y RM1000000011CIP: palanca en P y freno de estacionamiento aplicado (AT); nivel MIN–MAX durante la purga; no accionar el actuador con aire"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -864,16 +849,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Durante la purga manual sí se pisa el pedal; «no pisar el pedal» solo aplica a la comprobación VSC tras la purga del actuador con GTS (11CIP), fuera de la vertical (H-15)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.fluid_spec
     label: "Líquido de frenos admisible (una sola spec; lectura de S-012 y del RM)"
     value: "RM2098-ES: SAE J1703 o FMVSS N.º 116 DOT 3; OM18092S p. 561 (S-012): SAE J1703/FMVSS N.º 116 DOT 3 o SAE J1704/FMVSS N.º 116 DOT 4"
     unit: "SAE"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CIR, RM1000000013YQY y RM1000000011BPN: DOT 3; OM18092S p. 561 (S-012): DOT 3 o DOT 4 (SAE J1703/J1704)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -881,16 +865,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
-      note: "H-2 (decisión de Mavis 2026-12-19): una sola spec brakes.fluid_spec con la lectura de S-012 anotando que el RM solo cita DOT 3; dictamen pendiente. Las tres specs nuevas son unverified en este borrador."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
+      note: "H-2 cerrado por dictamen de 2026-12-19: una sola spec brakes.fluid_spec con la lectura de RM2098-ES (DOT 3) y de OM18092S p. 561 (DOT 3 o DOT 4; SAE J1703/J1704); verified con source_refs [S-021, S-012]."
     source_refs: [S-021, S-012]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.fluid_level_limits
     label: "Límites de nivel de líquido de frenos en el depósito (sin capacidad publicada)"
     value: "Nivel entre las líneas MIN y MAX; si está por debajo, buscar fugas e inspeccionar las pastillas; rellenar hasta MAX tras reparar (sin volumen publicado)"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CIR (inspección del líquido en el vehículo): nivel entre MIN y MAX; DOT 3; capacidad «—» en 11BPN"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -898,16 +881,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-3/H-23: capacidad no publicada; se modela como inspect/verify con esta spec textual y nunca con fill de volumen inventado."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_shim_orientation
     label: "Orientación de los calces antichirrido delanteros"
     value: "Calces antichirrido n.º 1 y n.º 2 en cada pastilla; el n.º 2 con la flecha hacia abajo (el trasero n.º 1 va hacia arriba)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHP y RM1000000013XHL: calces antichirrido n.º 1 y n.º 2 en cada pastilla; calce n.º 2 con la flecha hacia abajo"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -915,16 +897,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Comprobar la flecha del calce n.º 2 hacia abajo al instalar las pastillas delanteras."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_grease
     label: "Grasa para frenos de disco en pastilla y calce antichirrido n.º 1 (delantero)"
     value: "Grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1 (el RM no da marca ni cantidad)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013XHP: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -932,16 +913,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Sin marca ni cantidad en el RM; no se inventa."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pedal_height_at
     label: "Altura del pedal del freno con el motor en marcha (AT; referencia opcional)"
     value: 150
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BSO: 150 mm (AT; 145 mm en MT)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -949,16 +929,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Referencia opcional del borrador; no se usa en los procedimientos."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pedal_free_play
     label: "Juego libre del pedal del freno (referencia opcional)"
     value: "0,5 a 2,7"
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BSO: 0,5 a 2,7 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -966,16 +945,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Referencia opcional del borrador; no se usa en los procedimientos; sin tolerancia."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pedal_reserve_distance
     label: "Distancia de reserva del pedal del freno a 490 N (referencia opcional)"
     value: "Superior a 55 a 490 N"
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BSO: superior a 55 mm a 490 N"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -983,16 +961,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Referencia opcional del borrador; no se usa; sin tolerancia."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.vacuum_pump_vacuum_min
     label: "Vacío mínimo de la bomba de vacío al ralentí (referencia)"
     value: "Más de 93 al ralentí"
     unit: "kPa"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BSO: más de 93 kPa al ralentí"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1000,16 +977,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Referencia del borrador; no se usa."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_pad_thickness_standard
     label: "Grosor estándar del forro de la pastilla trasera"
     value: 9
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YOJ y tema RM1000000014D93 (tabla 2): grosor estándar 9,0 mm (0,354 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1017,16 +993,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_pad_thickness_min
     label: "Grosor mínimo del forro de la pastilla trasera"
     value: 1.2
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YOJ y RM1000000014D93: grosor mínimo 1,2 mm (0,0472 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1034,16 +1009,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_disc_thickness_standard
     label: "Grosor estándar del disco de freno trasero"
     value: 20
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YOJ y RM1000000014D93: grosor estándar 20,0 mm (0,787 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1051,16 +1025,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_disc_thickness_min
     label: "Grosor mínimo del disco de freno trasero"
     value: 18
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YOJ y RM1000000014D93: grosor mínimo 18,0 mm (0,709 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1068,33 +1041,31 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_disc_runout_max
     label: "Descentramiento máximo del disco de freno trasero"
     value: 0.07
     unit: "mm"
-    status: unverified
-    origin: "RM2098-ES (S-021), temas RM1000000013YOJ y RM1000000014D93: descentramiento máximo del disco 0,07 mm (0,0028 in.) a 10 mm del borde exterior, con el disco apretado con 5 tuercas a 120 N·m"
+    status: verified
+    origin: "RM2098-ES (S-021), tema RM1000000013YOJ (procedimiento: descentramiento máximo del disco 0,07 mm (0,0028 in.) a 10 mm del borde exterior; «Apriete el disco con las 5 tuercas. 120 N·m») y tema RM1000000014D93, tabla 2 «Para las pinzas opuestas» (descentramiento del disco, valor máximo 0,07 mm; no contiene el texto de las 5 tuercas ni el par de 120 N·m)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
       market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
-      note: "Medido a 10 mm del borde exterior con indicador de cuadrante y base magnética; disco apretado con 5 tuercas a 120 N·m (spec verified wheels.nut_torque). Sin measurement H-4/H-32."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
+      note: "Medido a 10 mm del borde exterior con indicador de cuadrante y base magnética; disco apretado con las 5 tuercas a 120 N·m solo en 13YOJ (14D93 no contiene ese texto; el valor 0,07 mm figura en 14D93 tabla 2 y en 13YOJ) (spec verified wheels.nut_torque). Sin measurement H-4/H-32."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_hub_bearing_clearance_max
     label: "Holgura máxima del cojinete del cubo del eje trasero"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CC3 (inspección en el vehículo): holgura máxima 0,05 mm (0,00196 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1102,16 +1073,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se comprueba dentro de la vertical de frenos traseros (H-22/H-28); sin measurement."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_hub_runout_max
     label: "Descentramiento máximo del cubo del eje trasero"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CC3: descentramiento máximo 0,05 mm (0,00196 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1119,16 +1089,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se comprueba dentro de la vertical de frenos traseros (H-22/H-28); sin measurement."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_caliper_to_carrier_torque
     label: "Par de apriete de los 2 pernos del conjunto del cilindro trasero al soporte"
     value: 73
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YOL, RM1000000014D94 y RM1000000013YNK: 73 N·m (744 kgf·cm, 54 ft·lbf) para los 2 pernos"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1136,16 +1105,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-21: las filas de 66/110 N·m y 26 N·m de 14D94 se refieren a pinzas flotantes; en opuestas rigen 73 N·m (13YOL/13YNK)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_hose_union_bolt_torque
     label: "Par del perno de unión de la manguera flexible trasera al cilindro"
     value: 26
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YOL y RM1000000014D94: 26 N·m (265 kgf·cm, 19 ft·lbf) con 2 juntas nuevas y perno de unión nuevo"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1153,16 +1121,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Con 2 juntas nuevas y perno de unión nuevo; la manguera nueva se instala con clip nuevo (11CJI)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_hose_to_bracket_torque
     label: "Par del perno de fijación de la manguera flexible trasera al soporte trasero"
     value: 33
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJI y RM1000000014D94: 33 N·m (337 kgf·cm, 24 ft·lbf) al soporte trasero (solo si se sustituye la manguera)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1170,16 +1137,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Condicional: solo en la sustitución de la manguera (brake.hose_replacement)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_hose_to_brake_tube_torque
     label: "Par de la tuerca de unión del tubo del freno a la manguera flexible trasera"
     value: 15
     unit: "N*m"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJI y RM1000000014D94: 15 N·m (155 kgf·cm, 11 ft·lbf) con llave de tuercas de unión y fórmula de par (11BNG)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1187,11 +1153,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Condicional: solo en la sustitución de la manguera; SST 09017-1C100 (10 mm) y fórmula T' = (L2/(L1+L2)) × T."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_floating_bracket_bolt_torque
     label: "Par de los pernos del soporte de la pinza trasera flotante al soporte del eje (referencia no aplicable)"
     value: "66 (tipo A, 14 mm) / 110 (tipo B, 17 mm)"
@@ -1205,10 +1170,10 @@ candidate_specs:
       engine: "FA20 (4U-GSE)"
       applies_to_unit: false
       reservation: "Referencia no aplicable a la unidad (documentada para pinzas flotantes u otro equipo); se conserva como contexto y no se usa en procedimientos (H-21/H-22)."
-      note: "Referencia no aplicable a la unidad (pinzas opuestas/Brembo); inferencia H-21 sin dictamen; no usar."
-    reason_not_usable: "Referencia no aplicable a la unidad; no se usa en simulación/examen ni en taller real."
+      note: "Referencia no aplicable a la unidad (pinzas opuestas/Brembo); H-21 resuelta por dictamen de 2026-12-19: 66/110 N·m son de pinzas flotantes; no usar."
+    reason_not_usable: "Referencia no aplicable a la unidad (pinzas flotantes; H-21 resuelta por dictamen de 2026-12-19: 66 N·m [tipo A, 14 mm] / 110 N·m [tipo B, 17 mm] corresponden a pinzas flotantes; la unidad monta pinzas opuestas Brembo, S-013). Se conserva como contexto; no se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_floating_caliper_to_bracket_torque
     label: "Par del conjunto del cilindro trasero flotante al soporte de la pinza (referencia no aplicable)"
     value: 26
@@ -1222,15 +1187,15 @@ candidate_specs:
       engine: "FA20 (4U-GSE)"
       applies_to_unit: false
       reservation: "Referencia no aplicable a la unidad (documentada para pinzas flotantes u otro equipo); se conserva como contexto y no se usa en procedimientos (H-21/H-22)."
-      note: "Referencia no aplicable a la unidad (pinzas opuestas/Brembo, usan 73 N·m); no usar."
-    reason_not_usable: "Referencia no aplicable a la unidad; no se usa en simulación/examen ni en taller real."
+      note: "Referencia no aplicable a la unidad (pinzas opuestas/Brembo, usan 73 N·m); H-21 resuelta por dictamen de 2026-12-19: 26 N·m es de pinzas flotantes; no usar."
+    reason_not_usable: "Referencia no aplicable a la unidad (pinzas flotantes; H-21 resuelta por dictamen de 2026-12-19: 26 N·m es de pinzas flotantes por contraste con los 73 N·m de las pinzas opuestas en 13YOL/13YNK/14D94; la unidad monta pinzas opuestas Brembo, S-013). Se conserva como contexto; no se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_pad_shim_orientation
     label: "Orientación del calce antichirrido trasero n.º 1"
     value: "Calce antichirrido trasero n.º 1 con la flecha hacia arriba (el delantero n.º 2 va hacia abajo)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YOL: calce antichirrido trasero n.º 1 con la flecha hacia arriba"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1238,16 +1203,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Aviso del manual: flecha del calce trasero n.º 1 hacia ARRIBA."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_pad_grease
     label: "Grasa para frenos de disco en pastilla y calce antichirrido n.º 1 (trasero)"
     value: "Grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1 (el RM no da marca ni cantidad)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YOL: grasa para frenos de disco en la pastilla y el calce antichirrido n.º 1"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1255,16 +1219,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Sin marca ni cantidad en el RM; no se inventa."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_cylinder_condition_check
     label: "Comprobación cualitativa de corrosión o rayaduras en cilindro y pistón traseros"
     value: "Comprobar que no hay corrosión ni rayaduras en el cilindro y el pistón (sin valor numérico de diámetro)"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YOJ: comprobar que el cilindro y el pistón no tengan corrosión ni rayaduras"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1272,16 +1235,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Cualitativa; no hay diámetro numérico en el tema. La reparación de la pinza (13YOI/13YOK) queda fuera de alcance (H-31)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_caliper_bolt_new
     label: "Matiz sobre los pernos del cilindro trasero (nuevos o no)"
     value: "13YNK dice «2 pernos nuevos» solo en pinzas flotantes; en opuestas: «con los 2 pernos» (sin «nuevos»)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YNK: el adjetivo «nuevos» aparece en el texto de pinzas flotantes; en opuestas, «con los 2 pernos»"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1289,50 +1251,47 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen de verificación."
+      reservation: "Variante 201703– «para pinzas opuestas» traseras (Brembo; equipamiento confirmado en la unidad por S-013) seleccionada por equipamiento y metadatos term-date-from 201703; regla inferida de los metadatos, no documentada en el manual; sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Matiz de identificación; no se deduce sustitución de pernos en la unidad."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_type
     label: "Tipo de freno de estacionamiento de la unidad"
     value: "Tambor dentro del disco trasero"
     unit: "adimensional"
-    status: unverified
-    origin: "NCF-ES (S-015), NM1000000013U40 (columna de 17 pulgadas/BREMBO): freno de estacionamiento de tambor dentro del disco trasero"
+    status: verified
+    origin: "NCF-ES (S-015), NM1000000013U40 (columna Disco ventilado de 17 inch (BREMBO): «Se utilizan frenos de disco macizo de tipo tambor y frenos de disco ventilado»; pinza OPZ (BREMBO)); RM2098-ES (S-021), temas RM1000000011CJU (conjunto del freno de estacionamiento: diámetro interior del disco medido con medidor de tambor del freno, 190/191 mm, y zapata del freno de estacionamiento), RM1000000011CJL (ajuste del sistema del freno de estacionamiento) y RM1000000013YNK (montaje del conjunto del freno de estacionamiento): freno de estacionamiento de tambor dentro del disco trasero"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
       market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
-      note: "Identificación de la NCF; no es dato de par."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
-    source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
+      note: "Identificación de la NCF-ES y del RM; no es dato de par."
+    source_refs: [S-015, S-021]
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_lever_travel
     label: "Recorrido de la palanca del freno de estacionamiento"
     value: "7 a 8 muescas a 200 N (20 kgf, 45,0 lbf)"
     unit: "adimensional"
-    status: unverified
-    origin: "RM2098-ES (S-021), temas RM1000000011CJL y RM1000000013YNK: recorrido de la palanca de 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf)"
+    status: verified
+    origin: "RM2098-ES (S-021), tema RM1000000011CJL: «Recorrido de la palanca del freno de estacionamiento 7 a 8 muescas a 200 N (20 kgf, 45,0 lbf.)» (comprobado en la biblioteca: el tema RM1000000013YNK no contiene la cifra)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
       market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Unidad de muescas/carga no admitida en el registro v0.2: se usa «adimensional» con el texto completo. Sin measurement H-4/H-32."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_adjuster_return_notches
     label: "Ajuste del freno de estacionamiento: retorno de muescas tras bloquear"
     value: "Expandir el ajuste hasta bloquear el disco y retornar 10 muescas"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJL y RM1000000013YNK: expandir hasta bloquear y retornar 10 muescas"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1340,16 +1299,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Tras el ajuste, comprobar que no roza; unidad adimensional con el texto completo. Sin measurement."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_drum_inner_diameter_standard
     label: "Diámetro interior estándar del tambor del freno de estacionamiento en el disco trasero"
     value: 190
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: diámetro interior estándar 190 mm (7,48 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1357,16 +1315,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_drum_inner_diameter_max
     label: "Diámetro interior máximo del tambor del freno de estacionamiento en el disco trasero"
     value: 191
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: máximo 191 mm (7,52 in.); si se supera, sustituir el disco trasero"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1374,16 +1331,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; si se supera, sustituir el disco trasero."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoe_lining_standard
     label: "Grosor estándar del forro de la zapata del freno de estacionamiento"
     value: 3.5
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: grosor de forro estándar 3,5 mm (0,1378 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1391,16 +1347,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoe_lining_min
     label: "Grosor mínimo del forro de la zapata del freno de estacionamiento"
     value: 1.5
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: grosor de forro mínimo 1,5 mm (0,0591 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1408,16 +1363,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-4/H-32: sin tolerancia; modelado textual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoes_replace_both_sides
     label: "Criterio de sustitución de zapatas del freno de estacionamiento"
     value: "Sustituir siempre ambas zapatas (izquierda y derecha) en la misma operación si el desgaste es desigual considerable"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: sustituir siempre ambas zapatas si el desgaste es desigual"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1425,16 +1379,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "La sustitución de zapatas (con SST 09921-00011 y 09718-00011 y piezas sin OEM) queda fuera del borrador; solo se documenta el criterio."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoe_contact_test
     label: "Prueba de tiza de contacto de la zapata en la superficie interna del disco"
     value: "Marca de tiza en la superficie interna del disco, deslizar la zapata y comprobar el ajuste; limpiar la tiza"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJU: prueba de tiza en la superficie interna del disco y limpieza posterior"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1442,16 +1395,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se usa tiza (tool.chalk / consumable.brake_chalk)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_warning_lamp
     label: "Comportamiento del indicador de advertencia del freno de estacionamiento"
     value: "El indicador de advertencia se ilumina al primer clic de la palanca"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CJL: el indicador de advertencia se ilumina al primer clic de la palanca"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1459,11 +1411,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Comprobación textual en la verificación final."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_adjuster_nut_torque
     label: "Par de la tuerca de ajuste del freno de estacionamiento (hueco H-24)"
     value: "Sin par especificado («con una llave o herramienta similar apriete la tuerca de ajuste»); hueco H-24"
@@ -1476,16 +1427,16 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
-      note: "Hueco H-24: no hay par; no se inventa ni se usa en @spec de torque."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Hueco H-24 abierto tras dictamen de 2026-12-19; no se inventa par; se mantiene la reserva de variante H-12."
+      note: "Hueco H-24 (dictamen de 2026-12-19): no hay par; no se inventa ni se promueve a verified; no se usa en @spec de torque."
+    reason_not_usable: "Hueco H-24 (dictamen de 2026-12-19): RM1000000011CJL no da par para la tuerca de ajuste («Con una llave o herramienta similar apriete la tuerca de ajuste»); no se inventa ni se promueve a verified. Sigue referenciada por el borrador brake.rear_pads_and_discs y bloquea su eventual promoción mientras siga unverified; no se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoe_new_washer
     label: "Arandela nueva de la zapata al montar (condicional)"
     value: "Arandela nueva de la zapata al montar (13YNK)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YNK: arandela nueva de la zapata al montar"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1493,16 +1444,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Solo si se sustituyen zapatas (fuera del borrador); contexto."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_shoe_sst
     label: "Herramientas SST de las zapatas del freno de estacionamiento (condicional)"
     value: "SST 09921-00011 (muelles de tensión) y 09718-00011 (muelle de retención); solo si se sustituyen zapatas (fuera del borrador)"
     unit: "P/N"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013YNH y RM1000000013YNK: SST 09921-00011 (muelles de tensión) y 09718-00011 (muelle de retención)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1510,16 +1460,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "No se declara herramienta en tools.yaml porque la sustitución de zapatas queda fuera del borrador; se conserva el dato de identificación."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.pb_adjuster_screw_direction
     label: "Sentido de los tornillos de ajuste del freno de estacionamiento"
     value: "El sentido del juego de tornillos de ajuste difiere entre el lado izquierdo y el derecho"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013YNK: el sentido del juego de tornillos de ajuste difiere entre izquierda y derecha"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1527,16 +1476,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Variante 201703– para freno de estacionamiento en tambor dentro del disco trasero (pinzas opuestas/Brembo; S-013) seleccionada por equipamiento y metadatos; regla inferida de los metadatos y sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Aviso de orientación; no se modela como pieza."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.hose_new_consumables
     label: "Consumibles nuevos obligatorios en la sustitución de la manguera flexible"
     value: "Clip nuevo; 2 juntas nuevas y perno de unión nuevo por conexión a la pinza; no reutilizar clips ni abrazaderas de plástico"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJ9, RM1000000011CJI, RM1000000011CIN y RM1000000011CIL: clip nuevo, 2 juntas nuevas, perno de unión nuevo; no reutilizar clips ni abrazaderas de plástico"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1544,16 +1492,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Aviso del manual: juntas nuevas y perno de unión nuevo; no reutilizar clips."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.hose_installation_cautions
     label: "Precauciones de instalación de la manguera flexible y del tubo rígido"
     value: "Sujetar con llave y usar llave de tuercas de unión sin deformar el tubo; no doblar ni dañar el tubo; evitar suciedad; sin torsiones ni retorceduras; mangueras exentas de aceite/grasa; sin interferencias; tubo por el centro de los ojales; girar ligeramente la manguera si no coincide con la ranura del soporte"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJB, RM1000000011CJ9, RM1000000011CJK, RM1000000011CJI y RM1000000011CIN: precauciones de conexión/desconexión de la manguera y del tubo rígido"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1561,16 +1508,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Texto resumido propio; no sustituye al manual."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.hose_union_nut_wrench_formula
     label: "Fórmula de par con herramienta adicional (llave de unión) para la tuerca del tubo del freno"
     value: "T' = (L2/(L1+L2)) × T (fórmula de par con herramienta adicional, tema RM1000000011BNG)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CJ9 y RM1000000011CJI, y tema RM1000000011BNG (introducción > precauciones): fórmula T' = (L2/(L1+L2)) × T"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1578,16 +1524,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Metodología; se aplica cuando se usa llave de tuercas de unión para el par de 15 N·m."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.hose_inspection_criteria
     label: "Criterios de inspección de mantenimiento de mangueras flexibles y conductos"
     value: "Inspección con espejo, buena luz y ruedas giradas a tope (delanteras): daños, desgaste, deformación, grietas, pliegues, corrosión, fugas y torsiones; abrazaderas firmes; sin fugas en conexiones; lejos de aristas, piezas móviles o escape; tubos por el centro de los ojales"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000014FFU (mantenimiento > frenos, 201703): inspección periódica de mangueras y conductos con espejo y buena luz; ruedas giradas a tope en las delanteras"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1595,11 +1540,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Se modela como insp/verify con esta spec textual, sin measurement ni umbral numérico; la sustitución del tubo rígido no es modelable (H-29)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rigid_pipe_replacement
     label: "Sustitución del tubo rígido del freno (hueco H-29: sin procedimiento, pares ni piezas en las fuentes capturadas)"
     value: "Sin procedimiento, pares ni piezas en las fuentes capturadas (solo precauciones del tema RM1000000011CIN y diagrama del tema RM1000000011CIO); hueco H-29"
@@ -1612,16 +1556,16 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Hueco H-29 abierto tras dictamen de 2026-12-19; no promovible a verified; se mantiene la reserva de variante H-12."
       note: "Hueco H-29: la sustitución del tubo rígido no se modela; solo su inspección (14FFU). No inventar pares ni piezas."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+    reason_not_usable: "Hueco H-29 (dictamen de 2026-12-19): sin procedimiento, par ni piezas de sustitución en los temas revisados (solo precauciones 11CIN y diagrama 11CIO); no promovible a verified; no se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.hose_sst_10mm
     label: "Código de la llave de tuercas de unión SST de 10 mm"
     value: "SST 09017-1C100, llave de tuercas de unión de 10 mm"
     unit: "P/N"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000014D21 y RM1000000011BPO: SST 09017-1C100 (10 mm)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1629,16 +1573,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Temas de mangueras flexibles y conductos (RM2098-ES 11CJA/11CJB/11CJ9, 11CJJ/11CJK/11CJI, 11CIN, 11CIL y 11BNG); aplicabilidad a la unidad por equipamiento (pinzas opuestas/Brembo, S-013) y metadatos; regla inferida, sin confirmación oficial de Toyota por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Dato de identificación de herramienta; declarada en tools.yaml como tool.sst_union_nut_wrench_10mm."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_caliper_bolt_tool
     label: "Herramientas SST de llave de tuercas de unión de la pinza delantera"
     value: "SST 09017-1C130 (llave de tuercas de unión de 17 mm) y 09017-1C100 (llave de tuercas de unión de 10 mm)"
     unit: "P/N"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000013XHP y RM1000000014D21: SST 09017-1C130 (17 mm) y SST 09017-1C100 (10 mm)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1646,16 +1589,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: undefined
+      reservation: "Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Dato de identificación de herramienta; declaradas en tools.yaml."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_equipment
     label: "Equipamiento de herramientas de la preparación de frenos delanteros"
     value: "Cinta de vinilo, regla, indicador de cuadrante con base magnética, micrómetro, llave dinamométrica y placa de madera"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BPM (preparación > frenos delanteros): cinta de vinilo, regla, indicador de cuadrante con base magnética, micrómetro, llave dinamométrica y placa de madera"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1663,16 +1605,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: undefined
+      reservation: "Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Dato de identificación/contexto; la cinta de vinilo y la placa de madera no se modelan como herramientas del borrador."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.tire_pressure_table
     label: "Tabla de presiones de neumáticos en frío (la fila 215/45R17 87W ya está verificada en wheels.tire_pressure_cold)"
     value: "205/55R16 91V: 240/240 kPa; 215/45R17 87W: 240/240 kPa; T135/80D16 101M: 420/420 kPa"
     unit: "kPa"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: tabla de presiones en frío (delante/detrás); la fila 215/45R17 87W de 240 kPa coincide con la spec verified wheels.tire_pressure_cold (S-012 p. 562)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1680,16 +1621,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "La fila 215/45R17 87W está verificada en wheels.tire_pressure_cold y se reutiliza; las otras filas son referencia no usada."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.runout_max_aluminum
     label: "Descentramiento máximo de la rueda de aluminio (vertical y lateral)"
     value: 1
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: descentramiento máximo de la llanta de aluminio 1,0 mm (0,0394 in.) vertical y lateral"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1697,16 +1637,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Aplica a la llanta de aluminio 17×7,5J de la unidad (S-013); sin measurement numérico (H-4/H-32)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec en cuarentena, sin tolerance.
   - id: wheels.runout_max_steel
     label: "Descentramiento máximo de la rueda de acero (conflicto H-18; no aplica a la unidad)"
     value: "2,0 (11CFA) / 1,5 (11BSL) — conflicto H-18"
     unit: "mm"
-    status: unverified
+    status: quarantine
     origin: "RM2098-ES (S-021), temas RM1000000011CFA (2,0 mm / 0,0787 in.) y RM1000000011BSL (1,5 mm / 0,0591 in.): discrepancia H-18"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1714,16 +1653,16 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: false
-      reservation: "No aplica a la unidad (llanta de aluminio 17×7,5J, S-013); conflicto H-18 entre 11CFA (2,0 mm) y 11BSL (1,5 mm): se registra como discrepancia y no se usa."
-      note: "Conflicto H-18 registrado; la unidad monta llanta de aluminio (S-013): no se usa la fila de acero."
-    reason_not_usable: "Referencia no aplicable a la unidad; no se usa en simulación/examen ni en taller real."
+      reservation: "Cuarentena por conflicto H-18 entre RM1000000011CFA (2,0 mm) y RM1000000011BSL (1,5 mm) (dictamen de 2026-12-19): discrepancia sin resolver; además no aplica a la unidad, que monta llanta de aluminio 17×7,5J (S-013). No se usa en simulación/examen ni en taller real."
+      note: "Cuarentena por conflicto H-18 entre RM1000000011CFA (2,0 mm) y RM1000000011BSL (1,5 mm) (dictamen de 2026-12-19): discrepancia sin resolver; además no aplica a la unidad, que monta llanta de aluminio 17×7,5J (S-013). No se usa en simulación/examen ni en taller real."
+    reason_not_usable: "Cuarentena por conflicto H-18 entre RM1000000011CFA (2,0 mm) y RM1000000011BSL (1,5 mm) (dictamen de 2026-12-19): discrepancia sin resolver; además no aplica a la unidad, que monta llanta de aluminio 17×7,5J (S-013). No se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.balance_max_residual
     label: "Falta máxima de equilibrado de la rueda (residual)"
     value: 10
     unit: "g"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CFA y RM1000000011BSL: desequilibrio después del ajuste 10,0 g (0,0220 lb) o menos"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1731,16 +1670,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Equilibrado fuera del vehículo (equilibrador de ruedas); paso opcional/condicional; sin measurement numérico."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.rotation_maintenance
     label: "Rótulo de la operación de mantenimiento de rotación de neumáticos (ilustración C224078)"
     value: "Operación de mantenimiento: realizar la rotación de los neumáticos según la ilustración C224078; después, tuercas a 120 N·m (spec verified wheels.nut_torque)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011BTR (mantenimiento > chasis: incluye la rotación de neumáticos) y RM1000000011CFA (neumático y rueda > inspección: rotación de neumáticos con ilustración C224078 y tuercas a 120 N·m)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1748,11 +1686,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "La figura C224078 no se reproduce; el texto no describe el patrón (H-33)."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.rotation_pattern
     label: "Patrón de rotación de neumáticos (lectura de la ilustración C224078; inferencia H-33)"
     value: "Patrón cruzado en X: los delanteros pasan al trasero del lado opuesto y los traseros al delantero del mismo lado (lectura de la figura C224078; el texto no describe el patrón)"
@@ -1765,16 +1702,16 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
-      note: "INFERENCIA H-33 a contrastar con el OM o revisión visual humana antes de usar el patrón en un paso ejecutable; no declararlo verificado."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Dictamen de 2026-12-19: no verificable sin confirmación de la ilustración; se mantiene la reserva de variante H-12."
+      note: "INFERENCIA H-33: dictamen de 2026-12-19, no verificable sin confirmación; no se usa en simulación/examen ni en taller real."
+    reason_not_usable: "H-33: el patrón de rotación es una inferencia de la ilustración C224078; el texto de RM1000000011CFA no describe el patrón («Gire los neumáticos como se indica en la ilustración»). Dictamen de 2026-12-19: no verificable sin confirmación; no se usa en simulación/examen ni en taller real."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.hub_front_clearance_max
     label: "Holgura máxima del cojinete del cubo delantero (alias de brakes.front_hub_bearing_clearance_max)"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CBU: holgura máxima del cojinete 0,05 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1782,16 +1719,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Mismo valor que brakes.front_hub_bearing_clearance_max (§4.1); los procedimientos usan brakes.front_hub_bearing_clearance_max."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.hub_front_runout_max
     label: "Descentramiento máximo del cubo delantero (alias de brakes.front_hub_runout_max)"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CBU: descentramiento máximo del cubo 0,05 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1799,16 +1735,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Mismo valor que brakes.front_hub_runout_max (§4.1); los procedimientos usan brakes.front_hub_runout_max."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.hub_rear_clearance_max
     label: "Holgura máxima del cojinete del cubo trasero (alias de brakes.rear_hub_bearing_clearance_max)"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CC3: holgura máxima 0,05 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1816,16 +1751,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Mismo valor que brakes.rear_hub_bearing_clearance_max (§4.2); los procedimientos usan brakes.rear_hub_bearing_clearance_max."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.hub_rear_runout_max
     label: "Descentramiento máximo del cubo trasero (alias de brakes.rear_hub_runout_max)"
     value: 0.05
     unit: "mm"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011CC3: descentramiento máximo 0,05 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1833,16 +1767,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Mismo valor que brakes.rear_hub_runout_max (§4.2); los procedimientos usan brakes.rear_hub_runout_max."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.equipment
     label: "Equipamiento de herramientas de neumáticos y ruedas"
     value: "Manómetro, indicador de cuadrante con base magnética, equilibrador de ruedas y llave dinamométrica"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000011BPF (preparación > neumáticos y ruedas > equipamiento): manómetro, indicador de cuadrante con base magnética, equilibrador de ruedas y llave dinamométrica"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1850,16 +1783,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Dato de identificación de herramientas; declaradas en tools.yaml."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: wheels.tpws_notes
     label: "Notas del sistema de aviso de presión de neumáticos (TPWS)"
     value: "Válvula/transmisor: no dañar con el talón; bajar el transmisor al desmontar; ojal, arandela y tuerca nuevos; registrar los ID con GTS si se sustituye válvula/transmisor o ECU/receptor; inicialización tras ajustar la presión con el interruptor de reinicio (GTS para confirmar); tapa especificada"
     unit: "condición de seguridad"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), temas RM1000000011CE8, RM1000000011CES y RM1000000011CEP (sistema de aviso de presión de neumáticos): válvula/transmisor, registro de ID con GTS e inicialización tras ajustar la presión con el interruptor de reinicio"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1867,16 +1799,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Candidato unverified pendiente de dictamen."
+      reservation: "Gama europea ZN6 con llanta de aluminio 17×7,5J y neumáticos 215/45R17 87W (S-013); variante de gama sin confirmación oficial por VIN (H-12). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-26: solo aviso textual; la inicialización con interruptor y el registro/confirmación con GTS están fuera de alcance."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_caliper_type
     label: "Tipo de pinza delantera de la unidad (NCF)"
     value: "OPZ (BREMBO), cilindro de rueda de 40,0 mm × 4"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U3Z (columna Disco ventilado de 17 inch (BREMBO)): pinza OPZ (BREMBO), cilindro de rueda 40,0 mm × 4"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1884,16 +1815,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF; la NCF 201703 para 17 pulgadas (BREMBO) es referencia; sin confirmación oficial por VIN."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_disc_dimensions
     label: "Dimensiones del disco delantero de la unidad (NCF)"
     value: "326,0 mm × 30,0 mm, ventilado de 17 pulgadas"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U3Z: disco ventilado de 17 inch (BREMBO), 326,0 × 30,0 mm"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1901,16 +1831,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF; coincide con 30,0/28,0 mm de 13XHN/14D0L."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_friction_material
     label: "Material de fricción de la pastilla delantera (NCF)"
     value: "JURID636; 75 cm²"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U3Z: pastilla JURID636, 75 cm²"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1918,16 +1847,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF; relación con el TSB CP-0020T-0215 no establecida (H-10): no se asume."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_caliper_type
     label: "Tipo de pinza trasera de la unidad (NCF)"
     value: "OPZ (BREMBO), 17 pulgadas, cilindro de rueda de 40,0 mm × 2"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U40 (columna de 17 pulgadas/BREMBO): pinza OPZ (BREMBO), cilindro de rueda 40,0 mm × 2"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1935,16 +1863,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF; las columnas de 15 y 16 pulgadas son referencia no aplicable."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_disc_dimensions
     label: "Dimensiones del disco trasero de la unidad (NCF)"
     value: "316,0 × 20,0 mm, 17 pulgadas"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U40: rotor 316,0 × 20,0 mm (12,441 × 0,787 in.)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1952,16 +1879,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF; coincide con estándar/mínimo 20,0/18,0 mm de 13YOJ/14D93."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.rear_pad_friction_material
     label: "Material de fricción de la pastilla trasera (NCF)"
     value: "JURID636; 32 cm²"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "NCF-ES (S-015), NM1000000013U40: pastilla JURID636, 32 cm² (4,96 in.²)"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1969,16 +1895,15 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Candidato unverified pendiente de dictamen."
+      reservation: "Identificación de la NCF-ES (S-015) para la columna de 17 pulgadas (BREMBO) de la unidad; aplicabilidad por equipamiento confirmada por S-013, sin confirmación oficial por VIN (H-12/H-13). Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "Identificación NCF."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-015]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec verified por dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.caliper_seal_grease
     label: "Grasa de glicol de jabón de litio para la reparación de la pinza (fuera de alcance)"
     value: "Grasa de glicol a base de jabón de litio (solo reparación de pinza; fuera del alcance del borrador)"
     unit: "adimensional"
-    status: unverified
+    status: verified
     origin: "RM2098-ES (S-021), tema RM1000000013XHO (montaje de la pinza): grasa de glicol a base de jabón de litio; también 13YOI/13YOK en la trasera"
     conditions:
       year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
@@ -1986,11 +1911,10 @@ candidate_specs:
       transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
       engine: "FA20 (4U-GSE)"
       applies_to_unit: true
-      reservation: undefined
+      reservation: "Promovida a verified por el dictamen de Mavis (tester) de 2026-12-19 (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); se mantiene la reserva de variante H-12."
       note: "H-31: la reparación de la pinza (aire comprimido, grasa de glicol, sellos nuevos) queda fuera de alcance; no se registra como consumible."
-    reason_not_usable: "Candidato unverified pendiente de dictamen de verificación (borrador GT-173, 2026-12-19); no usable en simulación/examen ni en taller real hasta su promoción."
     source_refs: [S-021]
-  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec candidata unverified, sin tolerance.
+  # --- Borrador de la segunda vertical (GT-173, 2026-12-19; S-021/S-015/S-019). Spec unverified tras dictamen de Mavis (tester) de 2026-12-19, sin tolerance.
   - id: brakes.front_pad_part_number
     label: "Número de pieza de la pastilla delantera (aproximación de identificación del TSB CP-0020T-0215)"
     value: "SU003-04678 (actual) / SU003-04324 (anterior)"
@@ -2004,8 +1928,8 @@ candidate_specs:
       engine: "FA20 (4U-GSE)"
       applies_to_unit: false
       reservation: "TSB CP-0020T-0215 (16/02/2015, Europa, GT86 ZN6): sin cambio en producción; aplicabilidad a la unidad 2019 pendiente (H-9). Solo aproximación de identificación (ADR-0014), nunca en @spec de par o medición."
-      note: "Aplicabilidad a la unidad 2019 pendiente (H-9); solo delantero; relación con la NCF 201703 (JURID636) no establecida (H-10); no usar en @spec de par o medición."
-    reason_not_usable: "Aproximación de identificación no verificada (TSB CP-0020T-0215, 2015; aplicabilidad a la unidad 2019 pendiente, H-9): usable en simulación con aviso; no usar en el taller real; confirmar con catálogo EPC oficial antes de comprar o instalar."
+      note: "No promovida en el dictamen de 2026-12-19: aplicabilidad a la unidad 2019 pendiente (H-9, abierto); solo delantero; relación con la NCF 201703 (JURID636) no establecida (H-10, abierto); no usar en @spec de par o medición."
+    reason_not_usable: "Aproximación de identificación ADR-0014 (TSB CP-0020T-0215, S-019, 16/02/2015): no promovible a verified en el dictamen de 2026-12-19 (aplicabilidad a la unidad 2019 pendiente, H-9; relación con la NCF 201703 no establecida, H-10). Usable en simulación con aviso «Aprox.»; no usar en taller real ni en @spec de par o medición; confirmar con catálogo EPC oficial."
     source_refs: [S-019]
     approximation:
       scope: identification
@@ -2044,7 +1968,9 @@ pending:
   - "Reserva declarada: números de pieza OEM del filtro, unión, tapón y junta: aproximaciones de identificación no verificadas (ADR-0014; S-010, 2012–2015 6MT EUR; filtro SU00300311, unión SU00300302, tapón SU00302194, junta SU00302159): usables en simulación con aviso «Aprox.» y no usables en el taller real; pendiente confirmar su fidelidad con catálogo EPC/FRT oficial del modelo 2019 6AT por VIN (el VIN nunca entra en el pack); sustituibles por dato oficial manual"
   - "Reserva declarada: licencia de publicación del asset 2D assets/gt86-lubrication-2d.svg pendiente de decisión del usuario (registro en assets/licenses.yaml: obra original del proyecto, uso interno/local, no redistribuir)"
   - "Limitación declarada P2-N1 (veredicto separado de QA 2026-12-17): una unidad 6MT puede abrir sesión y ejecutar el procedimiento de 6AT; el perfil 6MT no se habilita y la edición de perfil no se habilita hasta cerrar esta limitación (la unidad es 6AT)"
-  - "Datos de servicio de frenos Brembo (la unidad monta Brembo delanteros y traseros según S-013): no revisados en RM2098-ES"
+  - "Segunda vertical GT-173: dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): 76 specs nuevas pasan a verified (total 95 verified / 12 unverified / 1 quarantine / 1 deprecated) y S-015 aplica a la unidad solo en NM1000000013U3Z y NM1000000013U40; los 4 procedimientos (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation, brake.hose_replacement) siguen draft / executable: false pendientes de revisión de Mavis (tester) del procedimiento y promoción controlada; maint.oil_and_filter intacto (validated / executable: true)"
+  - "Huecos abiertos tras el dictamen de 2026-12-19: H-33 (wheels.rotation_pattern: patrón de rotación inferido de la ilustración C224078, no verificable sin confirmación humana; referencia en wheels.tire_inspection_and_rotation); H-24 (brakes.pb_adjuster_nut_torque: el tema RM1000000011CJL no da par para la tuerca de ajuste; referencia en brake.rear_pads_and_discs); H-29 (brakes.rigid_pipe_replacement: sin procedimiento, par ni piezas para el tubo rígido en los temas revisados; solo precauciones 11CIN y diagrama 11CIO); H-9/H-10 (brakes.front_pad_part_number: aproximación ADR-0014 del TSB CP-0020T-0215, aplicabilidad a la unidad 2019 y relación con la NCF 201703 pendientes; confirmar con catálogo EPC oficial); H-12/H-13 (aplicabilidad de variante por equipamiento y metadatos term-date-from, regla inferida, sin confirmación oficial de Toyota por VIN)"
+  - "H-17: revisión visual del asset 2D propio assets/gt86-brakes-2d.svg y licencia de publicación del asset 2D del borrador pendientes de decisión del usuario"
   - "Confirmar si la unidad tiene recordatorio de mantenimiento y cómo se reinicia (no consta en OM18092S)"
   - "Requisito legal local (España) de gestión de residuos, más allá de la instrucción del manual"
   - "Catálogo de piezas por VIN (consulta local; el VIN nunca entra en el pack)"

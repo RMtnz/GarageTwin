@@ -1,7 +1,7 @@
 # Sustitución de pastillas y discos de freno traseros (pinzas opuestas / Brembo), con inspección del tambor y ajuste del freno de estacionamiento, y purga · GT86 ZN6
 
-> **Estado:** `draft` · **`executable: false`** · procedimiento `brake.rear_pads_and_discs` · **Contrato v0.2** · Riesgo: alto (high) · **Borrador de la segunda vertical (ticket GT-173, 2026-12-19)** por el Archivista GT86. Las specs nuevas citadas están **`unverified`** (fuente acotada RM2098-ES **S-021**; identificaciones NCF **S-015** y TSB **S-019**; elevación S-020 y OM18092S p. 394, S-012) hasta dictamen de verificación y revisión de Mavis (tester). **Uso interno de simulación; no es una guía de taller real.**
-> **Reservas declaradas:** variante seleccionada por equipamiento y metadatos `term-date-from` (regla inferida, no documentada en el manual; sin confirmación oficial de Toyota por VIN; H-12); la sustitución de zapatas queda fuera del borrador (condicional, sin piezas OEM); la reparación de la pinza (13YOI/13YOK) queda fuera de alcance (H-31); piezas sin número OEM (H-8); discrepancias H-2, H-4, H-19, H-20, H-21, H-24 y H-32 pendientes de dictamen.
+> **Estado:** `draft` · **`executable: false`** · procedimiento `brake.rear_pads_and_discs` · **Contrato v0.2** · Riesgo: alto (high) · **Borrador de la segunda vertical (ticket GT-173, 2026-12-19)** por el Archivista GT86. Dictamen de Mavis (tester) de 2026-12-19 aplicado (`docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md`): de las 84 specs nuevas, 76 pasan a `verified`, 7 siguen `unverified` y 1 queda en `quarantine` (el procedimiento referencia `brakes.pb_adjuster_nut_torque`, que sigue `unverified` por el hueco H-24); el procedimiento sigue **`draft` / `executable: false`** a la espera de la revisión de Mavis (tester) y de la promoción controlada. **Uso interno de simulación; no es una guía de taller real.**
+> **Reservas declaradas:** variante seleccionada por equipamiento y metadatos `term-date-from` (regla inferida, no documentada en el manual; sin confirmación oficial de Toyota por VIN; H-12); la sustitución de zapatas queda fuera del borrador (condicional, sin piezas OEM); la reparación de la pinza (13YOI/13YOK) queda fuera de alcance (H-31); piezas sin número OEM (H-8); discrepancias H-2 y H-21 resueltas por el dictamen de 2026-12-19; H-19 anotada (prevalecen 13YOJ/14D93); H-24 sigue abierto (spec `brakes.pb_adjuster_nut_torque` unverified); H-4, H-20 y H-32 se mantienen como reservas de modelado.
 
 ## 1. Objetivo
 
@@ -77,7 +77,7 @@ Sustituir pastillas y discos de freno traseros en la unidad 2019 6AT/FA20 con pi
 
 ## 8. Criterios para pasar a `review`
 
-- [ ] Dictamen de verificación de las specs nuevas y del procedimiento (hoy todas `unverified`: el compilador emite avisos `E-SPEC-UNVERIFIED` esperados en borrador).
+- [x] Dictamen de verificación de las specs nuevas emitido el 2026-12-19 (76 `verified`, 7 `unverified`, 1 `quarantine`; docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md); pendiente el dictamen del procedimiento.
 - [ ] Revisión de Mavis (tester) con evidencia reproducible y promoción controlada posteriores; la promoción vigente del pack y de `maint.oil_and_filter` no se altera.
 - [ ] Cierre de los huecos y discrepancias H-* declarados y resolución de piezas sin número OEM (H-8).
 - [ ] Esquema 2D revisado/refinado por el Diseñador de Taller 3D si la vertical pasa a ejecutable.

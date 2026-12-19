@@ -470,14 +470,22 @@ sources:
     review_level: metadata_and_snippets
     full_text_reviewed: false
     status: located
-    applies_to_unit: pending
+    applies_to_unit: true
     notes: >-
       «Nuevas características del vehículo» de Toyota Europe en español,
       descargada de toyota-tech.eu el 2026-12-16 con la cuenta y suscripción
       personal del usuario. Uso personal; no publicar, no compartir, no
-      redistribuir; en el pack solo resúmenes y citas con localización. Contenido
-      técnico NO revisado todavía: no se ha extraído ningún dato para el pack.
-      Aplicabilidad a la unidad pendiente de dictamen QA. El enum sourceType del
+      redistribuir; en el pack solo resúmenes y citas con localización.
+      Aplicabilidad a la unidad (dictamen de Mavis (tester) de 2026-12-19,
+      docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md):
+      confirmada solo para los temas revisados NM1000000013U3Z y NM1000000013U40
+      (NCF-ES, frenos delanteros y traseros, columna 17" BREMBO, metadatos
+      term-date-from 201703), en coherencia con la unidad 2019 con frenos Brembo
+      confirmados por S-013 (sin VIN); el resto de la NCF no se ha revisado. De
+      esos dos temas se ha extraído el contenido técnico de identificación para
+      las specs de la segunda vertical (verified tras el dictamen); del resto de
+      la NCF no se ha extraído ningún dato. Se mantiene review_level:
+      metadata_and_snippets y full_text_reviewed: false. El enum sourceType del
       esquema v0.1 no tiene un valor específico para NCF; se registra como
       service_manual (valor más próximo) y se deja anotado para revisión de
       esquema por el Arquitecto.

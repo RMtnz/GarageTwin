@@ -10,12 +10,19 @@
 # 9 partes, 11 herramientas, 3 consumibles; 1 procedimiento estructurado validated / executable: true
 # (23 pasos, ninguno opcional);
 # 1 asset 2D con licencia registrada. El pack_hash vigente es el que reporta `npm run validate:packs`.
-# Borrador de la segunda vertical (GT-173, 2026-12-19, Archivista GT86): fuente acotada S-021; 84 specs nuevas
-# unverified (S-021, S-015, S-019 y la aproximación ADR-0014 brakes.front_pad_part_number); 92 estados nuevos;
+# Segunda vertical (GT-173, 2026-12-19, Archivista GT86): fuente acotada S-021; 84 specs nuevas incorporadas en el
+# borrador (S-021, S-015, S-019 y la aproximación ADR-0014 brakes.front_pad_part_number); 92 estados nuevos;
 # 12 herramientas, 29 piezas y 3 consumibles nuevos; asset 2D original propio assets/gt86-brakes-2d.svg
 # (licencia registrada en assets/licenses.yaml); 4 procedimientos draft / executable: false
 # (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation y
-# brake.hose_replacement), pendientes de dictamen de verificación y de revisión de Mavis (tester).
+# brake.hose_replacement). Dictamen de Mavis (tester) de 2026-12-19 aplicado el 2026-12-19
+# (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): de las 84 specs nuevas, 76 pasan a
+# verified, 7 siguen unverified (brakes.bleed_screw_torque_floating, brakes.rear_floating_bracket_bolt_torque,
+# brakes.rear_floating_caliper_to_bracket_torque, wheels.rotation_pattern, brakes.rigid_pipe_replacement,
+# brakes.pb_adjuster_nut_torque y brakes.front_pad_part_number) y 1 queda en quarantine (wheels.runout_max_steel);
+# total 109 specs = 95 verified / 12 unverified / 1 quarantine / 1 deprecated; S-015 pasa a applies_to_unit: true
+# solo para NM1000000013U3Z y NM1000000013U40. Los 4 procedimientos siguen draft / executable: false,
+# pendientes de revisión de Mavis (tester) del procedimiento y de promoción controlada.
 # La promoción vigente del pack (validated) y de maint.oil_and_filter (executable: true) no se altera.
 schema: garage-twin/vehicle-pack@0.2
 id: toyota-gt86-zn6
@@ -132,11 +139,21 @@ description: >-
   lower_vehicle_and_remove_jack_stands lo desactiva con los mismos support_points,
   y los pasos 19-23 y final_checks llevan safety_gate
   «vehicle.supported_on_jack_stands == false»; el paso start_engine exige además
-  parking_brake_set, shift_in_park y engine_off == true). Recuento: 25 specs
-  (19 verified, 5 unverified, 0 quarantine,
-  1 deprecated). Promovido a status: validated y executable: true el
-  2026-12-17 (veredicto separado favorable de QA y promoción controlada;
-  prepare_vehicle con checks: [] y safety_gate: false corrigiendo P1-N1).
+  parking_brake_set, shift_in_park y engine_off == true). Recuento tras el
+  borrador de la segunda vertical (GT-173, 2026-12-19) y el dictamen de Mavis
+  (tester) de 2026-12-19
+  (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md):
+  109 specs (95 verified, 12 unverified, 1 quarantine y 1 deprecated); 21
+  fuentes (S-021 acotada a RM2098-ES; S-015 con applies_to_unit: true solo
+  para NM1000000013U3Z y NM1000000013U40). Cuatro procedimientos nuevos
+  (brake.front_pads_and_discs, brake.rear_pads_and_discs,
+  wheels.tire_inspection_and_rotation y brake.hose_replacement) siguen draft /
+  executable: false pendientes de revisión de Mavis (tester) del procedimiento
+  y de promoción controlada; maint.oil_and_filter sigue validated /
+  executable: true sin cambios. Promovido a status: validated y
+  executable: true el 2026-12-17 (veredicto separado favorable de QA y
+  promoción controlada; prepare_vehicle con checks: [] y safety_gate: false
+  corrigiendo P1-N1).
 vehicle_ref: vehicle.yaml
 sources_ref: sources.yaml
 
@@ -179,32 +196,32 @@ procedures:
     executable: false
     risk: high
     document: "procedures/brake-pads-and-discs.yaml"
-    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021, S-015, S-019) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
-    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 44 pasos, draft / executable: false. Fuentes: RM2098-ES (S-021, temas de frenos delanteros para pinzas opuestas), NCF (S-015) y TSB (S-019) solo para identificación; elevación S-020 y OM18092S p. 394 (S-012). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-pads-and-discs.md. Uso interno de simulación; no es guía de taller real. La promoción vigente del pack y de maint.oil_and_filter no se altera."
+    blocked_by: ["Revisión de Mavis (tester) del procedimiento y promoción controlada pendientes (dictamen de specs de 2026-12-19 aplicado; este borrador no referencia specs no verificadas)"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 44 pasos, draft / executable: false. Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): las specs que referencia el procedimiento pasan a verified; siguen pendientes la revisión de Mavis (tester) del procedimiento y la promoción controlada. Fuentes: RM2098-ES (S-021, temas de frenos delanteros para pinzas opuestas), NCF (S-015) y TSB (S-019) solo para identificación; elevación S-020 y OM18092S p. 394 (S-012). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-pads-and-discs.md. Uso interno de simulación; no es guía de taller real. La promoción vigente del pack y de maint.oil_and_filter no se altera."
   - id: brake.rear_pads_and_discs
     title: "Sustitución de pastillas y discos de freno traseros (pinzas opuestas / Brembo), con inspección del tambor y ajuste del freno de estacionamiento, y purga"
     status: draft
     executable: false
     risk: high
     document: "procedures/brake-rear-pads-and-discs.yaml"
-    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021, S-015, S-019) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
-    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 50 pasos, draft / executable: false. Incluye inspección del tambor y de las zapatas (sin sustitución de zapatas: condicional, fuera del borrador) y ajuste del freno de estacionamiento con retorno de 10 muescas; errata H-19 anotada. Fuentes: RM2098-ES (S-021, temas de frenos traseros para pinzas opuestas y freno de estacionamiento). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-rear-pads-and-discs.md. Uso interno de simulación; no es guía de taller real."
+    blocked_by: ["Revisión de Mavis (tester) del procedimiento y promoción controlada pendientes", "Spec brakes.pb_adjuster_nut_torque sigue unverified (hueco H-24, el RM no da par; dictamen 2026-12-19) y bloquea la promoción mientras el procedimiento la referencie"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 50 pasos, draft / executable: false. Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): las specs nuevas pasan a verified salvo brakes.pb_adjuster_nut_torque, que sigue unverified (H-24) y bloquea la promoción mientras el procedimiento la referencie; el procedimiento sigue pendiente de revisión y promoción. Incluye inspección del tambor y de las zapatas (sin sustitución de zapatas: condicional, fuera del borrador) y ajuste del freno de estacionamiento con retorno de 10 muescas; errata H-19 anotada. Fuentes: RM2098-ES (S-021, temas de frenos traseros para pinzas opuestas y freno de estacionamiento). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-rear-pads-and-discs.md. Uso interno de simulación; no es guía de taller real."
   - id: wheels.tire_inspection_and_rotation
     title: "Inspección de neumáticos y llantas, presiones, rotación e inspección de mangueras/conductos y freno de estacionamiento (sin abrir circuito)"
     status: draft
     executable: false
     risk: medium
     document: "procedures/wheels-tire-inspection-and-rotation.yaml"
-    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
-    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 12 pasos, draft / executable: false; riesgo medium; equilibrado en posiciones opcionales (optional: true); patrón de rotación como inferencia de la figura C224078 (H-33); cubos fuera de esta vertical (H-28); TPWS solo aviso (H-26). Fuentes: RM2098-ES (S-021, temas de neumático y rueda, mantenimiento de chasis y frenos). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/wheels-tire-inspection-and-rotation.md. Uso interno de simulación; no es guía de taller real."
+    blocked_by: ["Revisión de Mavis (tester) del procedimiento y promoción controlada pendientes", "Spec wheels.rotation_pattern sigue unverified (H-33, inferencia de la figura C224078 no verificable; dictamen 2026-12-19) y bloquea la promoción mientras el procedimiento la referencie"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 12 pasos, draft / executable: false. Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): las specs nuevas pasan a verified salvo wheels.rotation_pattern, que sigue unverified (H-33) y bloquea la promoción mientras el procedimiento la referencie; wheels.runout_max_steel queda en quarantine (H-18); el procedimiento sigue pendiente de revisión y promoción; riesgo medium; equilibrado en posiciones opcionales (optional: true); patrón de rotación como inferencia de la figura C224078 (H-33); cubos fuera de esta vertical (H-28); TPWS solo aviso (H-26). Fuentes: RM2098-ES (S-021, temas de neumático y rueda, mantenimiento de chasis y frenos). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/wheels-tire-inspection-and-rotation.md. Uso interno de simulación; no es guía de taller real."
   - id: brake.hose_replacement
     title: "Sustitución de mangueras flexibles de freno (delanteras y traseras), con clip, juntas y perno de unión nuevos, y purga"
     status: draft
     executable: false
     risk: high
     document: "procedures/brake-hose-replacement.yaml"
-    blocked_by: ["Dictamen de verificación de las specs nuevas unverified (S-021) y del procedimiento (docs/frenos-ruedas-y-neumaticos-gt86.md, §6.8)", "Revisión de Mavis (tester) y promoción controlada posteriores"]
-    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 53 pasos, draft / executable: false; cuatro esquinas desplegadas (delantera izquierda y derecha, trasera izquierda y derecha) con purga por esquina; par de la tuerca de unión al tubo 15 N·m, fijación 33 N·m y perno de unión nuevo 26 N·m; la sustitución del tubo rígido no se modela (H-29). Fuentes: RM2098-ES (S-021, temas de manguera flexible delantera y trasera, tubo rígido, precauciones, fórmula de par, líquido y purga). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-hose-replacement.md. Uso interno de simulación; no es guía de taller real."
+    blocked_by: ["Revisión de Mavis (tester) del procedimiento y promoción controlada pendientes (dictamen de specs de 2026-12-19 aplicado; este borrador no referencia specs no verificadas; H-29 sigue abierto para la sustitución del tubo rígido)"]
+    note: "Borrador de la segunda vertical (ticket GT-173, 2026-12-19; Archivista GT86): 53 pasos, draft / executable: false. Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): las specs que referencia el procedimiento pasan a verified; siguen pendientes la revisión de Mavis (tester) del procedimiento y la promoción controlada; cuatro esquinas desplegadas (delantera izquierda y derecha, trasera izquierda y derecha) con purga por esquina; par de la tuerca de unión al tubo 15 N·m, fijación 33 N·m y perno de unión nuevo 26 N·m; la sustitución del tubo rígido no se modela (H-29). Fuentes: RM2098-ES (S-021, temas de manguera flexible delantera y trasera, tubo rígido, precauciones, fórmula de par, líquido y purga). Asset 2D propio assets/gt86-brakes-2d.svg. Guía narrativa en procedures/brake-hose-replacement.md. Uso interno de simulación; no es guía de taller real."
 
 diagnostics:
   - id: diag.p0301_misfire_cylinder_1
@@ -219,8 +236,9 @@ diagnostics:
 quality:
   source_policy: "Cada spec crítica requiere source_id, edición, mercado y localización."
   review_required_by: qa-safety-verifier
-  last_reviewed: "2026-12-17"
-  # Revisión vigente: veredicto separado de QA para validated / executable: true del pack GT86 (2026-12-17; FAVORABLE CONDICIONADO con CP-A…CP-H; P1-N1 bloqueante corregible en la promoción, P2-N1 6MT, P3-N3/P3-N4; veredicto global de la auditoría PARTIAL). SHA-256 del informe: b8cf93d38f8d1294bfea54a96a5e679eb9589f000c27dbd60198e38d477ead4b. Sustituye como revisión vigente a la verificación final de cierre de G0-GT86 (2026-12-17; G0-GT86 CERRADO (PASS), SHA-256 443e2f33485b881940cf79b8310a9f1302f61b25ecd5f212b4343d4923635a25), que sigue vigente como cierre de G0, y cita la re-auditoría de corrección de la vertical y de la spec de soportes (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md) y el dictamen de resolución de la contradicción freno/palanca (2026-12-17). Verificación de cierre de QA de la promoción emitida el 2026-12-17 (docs/reviews/2026-12-17-verificacion-cierre-promocion-gt86.md, SHA-256 9cccafc0fd378b0224659114eb6c73508618892edfb79fefcab1c2641c9d44e0): PASS técnico y de seguridad, PARTIAL documental (P2-N2, P3-N5 y P3-N6 corregidos en la pasada editorial CP-I); se registra como referencia y no sustituye como last_review_report al veredicto separado.
+  last_reviewed: "2026-12-19"
+  # Revisión más reciente: dictamen de Mavis (tester) de 2026-12-19 sobre las 84 specs nuevas de la segunda vertical (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): 76 nuevas verified, 7 unverified y 1 quarantine; aplicado el 2026-12-19 sin alterar status: validated del pack, maint.oil_and_filter (validated / executable: true) ni los 4 procedimientos draft / executable: false. last_review_report sigue siendo el veredicto separado de 2026-12-17 de la promoción.
+  # Revisión vigente de la promoción: veredicto separado de QA para validated / executable: true del pack GT86 (2026-12-17; FAVORABLE CONDICIONADO con CP-A…CP-H; P1-N1 bloqueante corregible en la promoción, P2-N1 6MT, P3-N3/P3-N4; veredicto global de la auditoría PARTIAL). SHA-256 del informe: b8cf93d38f8d1294bfea54a96a5e679eb9589f000c27dbd60198e38d477ead4b. Sustituye como revisión vigente a la verificación final de cierre de G0-GT86 (2026-12-17; G0-GT86 CERRADO (PASS), SHA-256 443e2f33485b881940cf79b8310a9f1302f61b25ecd5f212b4343d4923635a25), que sigue vigente como cierre de G0, y cita la re-auditoría de corrección de la vertical y de la spec de soportes (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md) y el dictamen de resolución de la contradicción freno/palanca (2026-12-17). Verificación de cierre de QA de la promoción emitida el 2026-12-17 (docs/reviews/2026-12-17-verificacion-cierre-promocion-gt86.md, SHA-256 9cccafc0fd378b0224659114eb6c73508618892edfb79fefcab1c2641c9d44e0): PASS técnico y de seguridad, PARTIAL documental (P2-N2, P3-N5 y P3-N6 corregidos en la pasada editorial CP-I); se registra como referencia y no sustituye como last_review_report al veredicto separado.
   last_review_report: "docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md"
   open_blockers:
     - "Reserva declarada (decisión del propietario, 2026-12-17): perfil de unidad parcial y declarado (status: incomplete; year 2019, market España, transmission 6AT por S-013, engine_code FA20 tomado de la identidad de gama FA20, S-003/S-012, usado para la aplicabilidad por token). La confirmación del código de motor en la etiqueta/placa de la unidad (sin VIN) queda pendiente como verificación posterior, no bloqueante para la simulación; pendientes para la unidad real y no fabricados: mes de primera matriculación, acabado, kilometraje, modificaciones, historial de mantenimiento y adaptador OBD (no bloquean executable: true para simulación; unit_profile.status no pasa a complete)"
@@ -229,7 +247,7 @@ quality:
     - "Reserva declarada: fidelidad de los cuatro números de pieza OEM con catálogo EPC/FRT oficial (2019 6AT, por VIN, nunca en el pack); son aproximaciones de identificación unverified ADR-0014, usables en simulación con aviso «Aprox.» y nunca en taller real, sustituibles por dato oficial manual"
     - "Reserva declarada: licencia de publicación del asset 2D assets/gt86-lubrication-2d.svg pendiente de decisión del usuario (registro en assets/licenses.yaml: obra original del proyecto, uso interno/local, no redistribuir)"
     - "Limitación declarada P2-N1 (veredicto separado de QA 2026-12-17): una unidad 6MT puede abrir sesión y ejecutar el procedimiento de 6AT; el perfil 6MT no se habilita y la edición de perfil no se habilita hasta cerrar esta limitación (la unidad es 6AT). Las 8 specs de RM2098-ES declaran «6AT y 6MT (tema común de gama; no consta transmisión en el tema)»; no se extrapola a 6MT nada específico de 6AT"
-    - "Procedimiento de frenos aún no redactado (la unidad monta frenos Brembo delanteros y traseros según S-013; faltan datos de servicio)"
+    - "Frenos y ruedas (unidad con frenos Brembo delanteros y traseros, S-013): la reserva previa queda cubierta por el borrador de la segunda vertical GT-173 (cuatro procedimientos draft / executable: false) con el dictamen de specs de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md): 76 specs nuevas verified, 7 unverified y 1 quarantine; S-015 aplica solo a NM1000000013U3Z y NM1000000013U40; sin promoción hasta la revisión de Mavis (tester) del procedimiento y la promoción controlada. Huecos abiertos: H-33 (wheels.rotation_pattern), H-24 (brakes.pb_adjuster_nut_torque), H-29 (tubo rígido), H-9/H-10 (n.º de pieza de la pastilla delantera, confirmar con EPC oficial), H-17 (revisión visual y licencia de publicación de assets/gt86-brakes-2d.svg) y H-12/H-13 (variante por equipamiento y metadatos, sin confirmación oficial por VIN)"
     - "Caso P0301 sin causa oculta ni pruebas definidas"
-    - "Borrador de la segunda vertical (ticket GT-173, 2026-12-19): cuatro procedimientos draft / executable: false (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation y brake.hose_replacement) con 84 specs nuevas unverified y un asset 2D propio; pendientes de dictamen de verificación de las specs (S-021/S-015/S-019) y de revisión de Mavis (tester) antes de cualquier promoción (ver docs/frenos-ruedas-y-neumaticos-gt86.md §6 y §7). La reserva previa sobre frenos queda cubierta por el borrador, sin promoción hasta dictamen"
+    - "Segunda vertical (ticket GT-173, 2026-12-19): cuatro procedimientos draft / executable: false (brake.front_pads_and_discs, brake.rear_pads_and_discs, wheels.tire_inspection_and_rotation y brake.hose_replacement) con 84 specs nuevas, de las que el dictamen de Mavis (tester) de 2026-12-19 promueve 76 a verified, deja 7 unverified y 1 en quarantine (wheels.runout_max_steel, H-18), y un asset 2D propio (revisión visual y licencia de publicación pendientes, H-17); pendientes de revisión de Mavis (tester) del procedimiento y de promoción controlada (ver docs/frenos-ruedas-y-neumaticos-gt86.md §6 y §7). La reserva previa sobre frenos queda cubierta por el borrador; maint.oil_and_filter (validated / executable: true) no se altera"
   # Pendiente no bloqueante (ADR-0014): confirmar la fidelidad de los 4 números de pieza OEM aproximados con catálogo EPC/FRT oficial (2019 6AT, por VIN); sustituibles por dato oficial manual.

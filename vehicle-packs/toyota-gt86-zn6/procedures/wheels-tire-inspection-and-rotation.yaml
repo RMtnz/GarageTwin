@@ -2,8 +2,14 @@
 # Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
 # frenos Brembo delanteros y traseros (S-013) y neumáticos 215/45R17 87W sobre llanta 17×7,5J de aluminio.
 # Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
-# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas están unverified
-# (fuente acotada RM2098-ES S-021) hasta dictamen; wheels.nut_torque y wheels.tire_pressure_cold son verified (S-012).
+# Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md):
+# de las 84 specs nuevas, 76 pasan a verified, 7 siguen unverified y 1 queda en quarantine; este procedimiento
+# referencia wheels.rotation_pattern, que sigue unverified (hueco H-33) y bloquea la promoción mientras la
+# referencie; wheels.runout_max_steel queda en quarantine (conflicto H-18, no aplica a la unidad); wheels.nut_torque
+# y wheels.tire_pressure_cold son verified (S-012). Sigue draft / executable: false a la espera de la revisión
+# de Mavis (tester) y de la promoción controlada.
+# Uso interno de simulación; NO es una guía de taller real.
+# Los hints de los pasos conservan la redacción del borrador previa al dictamen (se actualizarán en la revisión del procedimiento).
 # Fuente principal: RM2098-ES (S-021), temas RM1000000011CFA, RM1000000011BSL, RM1000000011BPF,
 # RM1000000011BTR, RM1000000014FFU, RM1000000011CIN, RM1000000011CIL, RM1000000011CJL, RM1000000011CJU,
 # RM1000000011CE8/11CES/11CEP (aviso TPWS); elevación: S-020 (RM1000000011BNH) y OM18092S p. 394 (S-012).

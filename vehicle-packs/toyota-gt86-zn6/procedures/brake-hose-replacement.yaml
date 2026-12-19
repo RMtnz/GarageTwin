@@ -2,8 +2,12 @@
 # Pack toyota-gt86-zn6 · Toyota GT86 (ZN6), gama europea, unidad del usuario 2019 6AT/FA20 con
 # frenos Brembo delanteros y traseros (S-013).
 # Estado: draft / executable: false (segunda vertical, ticket GT-173, borrador del 2026-12-19).
-# Uso interno de simulación; NO es una guía de taller real. Todas las specs nuevas están unverified
-# (fuente acotada RM2098-ES S-021; elevación S-020 y OM18092S S-012; wheels.nut_torque verified S-012).
+# Dictamen de Mavis (tester) de 2026-12-19 aplicado (docs/reviews/2026-12-19-dictamen-specs-nuevas-segunda-vertical-gt86.md):
+# de las 84 specs nuevas, 76 pasan a verified, 7 siguen unverified y 1 queda en quarantine; las specs que
+# referencia este procedimiento están verified (H-29 sigue abierto para la sustitución del tubo rígido). Sigue
+# draft / executable: false a la espera de la revisión de Mavis (tester) y de la promoción controlada.
+# Uso interno de simulación; NO es una guía de taller real; wheels.nut_torque y wheels.tire_pressure_cold son verified (S-012).
+# Los hints de los pasos conservan la redacción del borrador previa al dictamen (se actualizarán en la revisión del procedimiento).
 # Fuente principal: RM2098-ES (S-021), temas de manguera flexible delantera (RM1000000011CJA, RM1000000011CJB,
 # RM1000000011CJ9) y trasera (RM1000000011CJJ, RM1000000011CJK, RM1000000011CJI), tubo rígido (RM1000000011CIN,
 # RM1000000011CIO), precauciones del sistema de frenos (RM1000000011CIL), fórmula de par (RM1000000011BNG),

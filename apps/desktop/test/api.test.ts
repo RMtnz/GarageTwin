@@ -36,7 +36,7 @@ const PUBLIC_DIR = join(ROOT, "apps", "desktop", "public");
 const VIEWER_MODULE = join(ROOT, "packages", "viewer-2d", "src", "viewer-2d.js");
 const GT86_ID = "toyota-gt86-zn6";
 const GT86_PROCEDURE = "maint.oil_and_filter";
-const GT86_HASH = "5589f4760f19493289098238a94e73e95becf6548e07f7c649d84f4344a82d1f";
+const GT86_HASH = "9ffd428fb4f891200bba5b074bd1dcb359c6ebb06b14b5e933ba23fb2ef34e3f";
 const BRZ_ID = "subaru-brz-zc6-2020";
 const GT86_DRAFT_PROCEDURE = "brake.front_pads_and_discs";
 const SVG_ASSET = "assets/gt86-lubrication-2d.svg";
@@ -1187,8 +1187,27 @@ test("API: el catálogo añade título, procedimientos estructurados y avisos de
   assert.equal(typeof catalog.json.title, "string");
   assert.ok(Array.isArray(catalog.json.procedures), "procedimientos estructurados en lectura");
   assert.ok(Array.isArray(catalog.json.compile_issues), "avisos del compilador");
-  assert.equal(catalog.json.compile_issues.length, 173, "avisos del compilador de los borradores GT-173");
+  assert.equal(catalog.json.compile_issues.length, 3, "3 avisos E-SPEC-UNVERIFIED de los borradores tras el dictamen de specs de 2026-12-19");
   assert.equal(catalog.json.compile_issues.every((i: any) => i.code === "E-SPEC-UNVERIFIED" && i.severity === "warning"), true, "todos son avisos E-SPEC-UNVERIFIED de specs unverified");
+  // Los 3 avisos corresponden a las dos specs no verificadas que referencian los borradores:
+  // brakes.pb_adjuster_nut_torque (adjust_pb_left y adjust_pb_right) y wheels.rotation_pattern (rotate_tires).
+  const pbIssues = catalog.json.compile_issues.filter((i: any) => String(i.message).includes("'brakes.pb_adjuster_nut_torque'"));
+  assert.equal(pbIssues.length, 2, "dos avisos de brakes.pb_adjuster_nut_torque");
+  assert.equal(pbIssues.every((i: any) => i.file === "procedures/brake-rear-pads-and-discs.yaml"), true, "ambos en brake-rear-pads-and-discs.yaml");
+  assert.ok(pbIssues.some((i: any) => String(i.message).includes("brake.rear_pads_and_discs.adjust_pb_left")), "aviso de adjust_pb_left");
+  assert.ok(pbIssues.some((i: any) => String(i.message).includes("brake.rear_pads_and_discs.adjust_pb_right")), "aviso de adjust_pb_right");
+  const rotationIssues = catalog.json.compile_issues.filter((i: any) => String(i.message).includes("'wheels.rotation_pattern'"));
+  assert.equal(rotationIssues.length, 1, "un aviso de wheels.rotation_pattern");
+  assert.equal(rotationIssues[0].file, "procedures/wheels-tire-inspection-and-rotation.yaml");
+  assert.ok(String(rotationIssues[0].message).includes("wheels.tire_inspection_and_rotation.rotate_tires"), "aviso de rotate_tires");
+  assert.equal(pbIssues.length + rotationIssues.length, catalog.json.compile_issues.length, "los 3 avisos son de esas dos specs");
+  const warningSpecs = new Set([...pbIssues, ...rotationIssues].map((i: any) => /\bspec '([^']+)'/.exec(String(i.message))?.[1]));
+  assert.deepEqual([...warningSpecs].sort(), ["brakes.pb_adjuster_nut_torque", "wheels.rotation_pattern"]);
+  const specStatusById = new Map(catalog.json.specs.map((s: any) => [s.id, s.status]));
+  assert.equal(specStatusById.get("brakes.pb_adjuster_nut_torque"), "unverified");
+  assert.equal(specStatusById.get("wheels.rotation_pattern"), "unverified");
+  const statusCounts = catalog.json.specs.reduce((acc: Record<string, number>, s: any) => { acc[s.status] = (acc[s.status] ?? 0) + 1; return acc; }, {});
+  assert.deepEqual(statusCounts, { verified: 95, unverified: 12, quarantine: 1, deprecated: 1 });
   assert.equal(catalog.json.specs.length, 109);
   assert.equal(catalog.json.sources.length, 21);
   assert.equal(catalog.json.procedures.length, 5, "5 procedimientos estructurados: 1 validado y 4 borradores");
