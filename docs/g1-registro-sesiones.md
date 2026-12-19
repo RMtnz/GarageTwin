@@ -1,5 +1,7 @@
 # G1 · Registro de las sesiones internas de prueba (criterios humanos 1 y 5)
 
+> **Cierre de G1 (2026-12-19, ~16:00 CET):** el propietario declaró el 2026-12-19 (~15:48 CET) que los criterios humanos 1 y 5 están **realizados por humanos** y que las pruebas han sido **satisfactorias**; no notificó errores críticos de seguridad no advertidos. Con ello **G1 queda cerrada**: el resto de criterios técnicos ya estaban cubiertos y verificados (`docs/04-hoja-de-ruta.md` §4 y §10; `docs/08-backlog-mvp.md` GT-066). Las filas de sesiones, las fricciones y los exports privados quedan en poder del propietario y no se reproducen en el repositorio; la evidencia de cierre registrada aquí es la declaración expresa del propietario.
+
 Plantilla y criterios para documentar las **sesiones internas** que cierran la puerta **G1 · Primera vertical slice** del modo guiado de cambio de aceite y filtro. Es la evidencia que falta: los criterios técnicos están cubiertos y verificados por QA (informe de verificación independiente en navegador con Playwright, 2026-12-18, PASS con reserva, 0 P0/P1/P2), y de G1 solo quedan abiertos los criterios humanos.
 
 ## Qué exige G1 (criterios humanos)

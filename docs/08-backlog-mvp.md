@@ -114,7 +114,7 @@
 | GT-063 | Instalador Windows MSI/NSIS + prueba en máquina limpia | P1 | SQ + MV | Instala y arranca offline en Windows 11 limpio; dependencias declaradas |
 | GT-064 | Validación en el GT86 real con checklist exportada | P1 | MV + usuario | Checklist usada en el coche; desviaciones registradas y resueltas o documentadas |
 | GT-065 | Notas de versión v0.1, créditos, aviso de seguridad y guía de usuario | P1 | MV | Documentos completos; sin datos personales ni activos sin licencia |
-| GT-066 | Sesiones internas de usabilidad (3–5) y corrección de fricciones | P1 | UX + QA | Se registran errores críticos y de procedimiento; bloqueantes corregidos. **Estado (2026-12-18):** pendiente; plantilla y criterios de registro en `docs/g1-registro-sesiones.md` (criterios humanos 1 y 5 de G1). |
+| GT-066 | Sesiones internas de usabilidad (3–5) y corrección de fricciones | P1 | UX + QA | Se registran errores críticos y de procedimiento; bloqueantes corregidos. **Estado (2026-12-19 ~16:00 CET): CERRADO** — el propietario declaró realizados por humanos los criterios 1 y 5 con pruebas satisfactorias y sin errores críticos de seguridad no advertidos (2026-12-19 ~15:48 CET; `docs/g1-registro-sesiones.md`); G1 cerrada también en `docs/04-hoja-de-ruta.md` §4 y §10. Las filas de las sesiones y los exports privados quedan en poder del propietario (no se reproducen en el repositorio). |
 
 ## E9 · Simulación de taller 3D: nave, elevador y herramientas (idea registrada 2026-12-17; posterior a la fidelidad 3D)
 
