@@ -1,0 +1,3 @@
+# Mantener los bytes exactos de cada archivo en cualquier clon y sistema operativo:
+# sin conversiones automaticas de fin de linea (varios packs registran hashes de sus assets).
+* -text
