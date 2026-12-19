@@ -1,0 +1,1039 @@
+/* apps/desktop/public/juego.css
+   Modo juego (capa de presentación, sin dependencias): es la vista única de la aplicación
+   (GT-157). La escena 3D ocupa la ventana dentro de #juego y el HUD es mínimo. La escena es
+   una proyección: el procedimiento manda y ninguna regla de dominio vive aquí. */
+
+body[data-modo="juego"] {
+  overflow: hidden;
+  /* Controles nativos (p. ej. barras de desplazamiento) en tema oscuro. */
+  color-scheme: dark;
+}
+
+/* La escena 3D vive dentro de #juego como primera capa (z-index 0) y el HUD queda por encima. */
+#juego {
+  isolation: isolate;
+  background: #0b0f14;
+}
+#juego #viewer3d-card {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #0b0f14;
+  pointer-events: auto;
+}
+#juego #viewer3d-card[hidden] {
+  display: none !important;
+}
+#juego #viewer3d-card > :not(#viewer3d) {
+  display: none !important;
+}
+#juego #viewer3d {
+  position: absolute;
+  inset: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+#juego #viewer3d .gtv3d {
+  height: 100%;
+  gap: 0;
+}
+#juego #viewer3d .gtv3d-stage {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+#juego #viewer3d .gtv3d-status,
+#juego #viewer3d .gtv3d-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.juego[hidden],
+.juego-menu[hidden],
+.juego-camara-menu[hidden],
+.juego-cargando[hidden],
+.juego-panel-lateral[hidden] {
+  display: none !important;
+}
+
+.juego {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  /* Alto reservado a la barra superior del HUD: la columna inferior nunca sube por encima de
+     ella. 0 de forma general (comportamiento histórico); las ventanas bajas lo ajustan. */
+  --juego-hud-alto: 0rem;
+  pointer-events: none;
+  color: #f3f6fa;
+  font-family: var(--sans);
+}
+.juego > * {
+  pointer-events: auto;
+}
+
+/* --- Velo de carga: tapa la escena hasta que el modelo fiel está listo ------------------- */
+.juego-cargando {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(36, 46, 60, 0.96), rgba(11, 15, 20, 0.98) 62%),
+    #0b0f14;
+  color: #f3f6fa;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.juego-cargando-texto {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.8);
+}
+.juego-cargando-texto::before {
+  content: "";
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.55rem;
+  border: 2px solid rgba(255, 178, 36, 0.35);
+  border-top-color: #ffb224;
+  border-radius: 50%;
+  vertical-align: -0.12rem;
+  animation: juego-giro 0.9s linear infinite;
+}
+@keyframes juego-giro {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .juego-cargando-texto::before { animation: none; }
+}
+
+/* --- HUD superior ------------------------------------------------------------------------- */
+.juego-top {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  /* Por encima de la columna inferior: si alguna vez coincidieran, los controles del HUD
+     (☰, ?, Cámara, Capó) siguen visibles y pulsables. */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.juego-top-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.78);
+  backdrop-filter: blur(4px);
+}
+.juego-pack {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3b0bf;
+}
+.juego-pill {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: #ffb224;
+  color: #17130a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.juego-paso-titulo {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34vw;
+}
+.juego-progress {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.juego-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #5fd4b1;
+  transition: width 0.25s ease;
+}
+.juego-top-right {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+}
+.juego-btn {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.55rem;
+  background: rgba(11, 15, 20, 0.82);
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.juego-btn:hover {
+  border-color: #ffb224;
+}
+.juego-btn:focus-visible,
+.juego-seguridad-link:focus-visible,
+.juego-menu-item:focus-visible,
+.juego-tool:focus-visible,
+.juego-cond:focus-visible,
+.juego-accion:focus-visible,
+.juego-accion-sec:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+.juego-btn-icon {
+  width: 2.4rem;
+  padding: 0;
+  font-size: 1.05rem;
+}
+.juego-btn[aria-pressed="true"],
+.juego-btn[aria-expanded="true"] {
+  border-color: #ffb224;
+  background: #3a2c10;
+  color: #ffb224;
+}
+
+/* --- Menú discreto de cámara ------------------------------------------------------------- */
+.juego-camara-menu {
+  position: absolute;
+  top: 3.6rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 12rem;
+  padding: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.6rem;
+  background: rgba(11, 15, 20, 0.96);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 25;
+}
+.juego-camara-item[aria-pressed="true"] {
+  background: #3a2c10;
+  color: #ffd166;
+  font-weight: 700;
+}
+.juego-camara-item[aria-pressed="true"]::after {
+  content: " ✓";
+}
+
+/* --- Menú discreto (☰) ------------------------------------------------------------------- */
+/* El menú arranca por debajo de la barra superior real (--juego-menu-top: app.js lo mide al
+   abrir/redimensionar; las consultas de abajo dan un respaldo CSS cuando la barra envuelve a
+   2–3 filas). Su alto nunca supera el espacio que queda hasta el borde inferior: si las
+   opciones no caben, se recorren por dentro (rueda, teclado o barra) sin tapar la barra ni el
+   botón ☰. En una fila (1280×720) el valor por defecto sigue siendo 3.6rem y el menú cabe
+   entero, sin barra de scroll ni cambio visual. */
+.juego-menu {
+  position: absolute;
+  top: var(--juego-menu-top, 3.6rem);
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 16rem;
+  max-width: calc(100vw - 1.5rem);
+  box-sizing: border-box;
+  max-height: calc(100vh - var(--juego-menu-top, 3.6rem) - 0.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5a6e rgba(255, 255, 255, 0.06);
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.6rem;
+  background: rgba(11, 15, 20, 0.96);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 25;
+}
+/* Los hijos no se comprimen dentro del contenedor con scroll: conservan su alto y el exceso
+   se recorre desplazando el menú. */
+.juego-menu > * {
+  flex: 0 0 auto;
+}
+/* Respaldo CSS para cuando la barra superior envuelve (app.js afina con la medida real). El
+   orden importa: las consultas más estrechas van después para imponerse a las de ventana baja. */
+@media (max-height: 520px) and (max-width: 880px) {
+  .juego { --juego-menu-top: 7rem; }     /* barra en 2 filas hasta 880 px de ancho */
+}
+@media (max-width: 720px) {
+  .juego { --juego-menu-top: 6.75rem; }  /* barra en 2 filas: 8 px + 88–100 px + hueco */
+}
+@media (max-width: 480px) {
+  .juego { --juego-menu-top: 10rem; }    /* barra en 3 filas: 8 px + 143 px + hueco */
+}
+.juego-menu-label {
+  padding: 0.1rem 0.65rem 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3b0bf;
+}
+.juego-menu-select {
+  margin: 0 0 0.35rem 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.4rem;
+  background: #141a22;
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.juego-menu-item {
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.juego-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Panel inferior: paso, pista, acciones y cinturón ------------------------------------ */
+/* La tarjeta de paso es compacta y va en la esquina inferior izquierda (máx. 480 px) para no
+   tapar el coche; el cinturón de herramientas ocupa todo el ancho justo debajo. */
+.juego-bottom {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-height: calc(100vh - var(--juego-hud-alto) - 1.2rem);
+  box-sizing: border-box;
+  /* La columna ocupa todo el ancho y sube según su contenido: sus zonas transparentes (a la
+     derecha del panel, sobre la escena) no deben capturar el puntero. Los hijos interactivos
+     recuperan los eventos con pointer-events: auto (heredan none si no se declara). */
+  pointer-events: none;
+}
+.juego-panel {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: min(480px, 100%);
+  max-width: min(480px, calc(100vw - 1.5rem));
+  /* Si la columna inferior llega a su tope (ventanas bajas), la tarjeta encoge y se recorre por
+     dentro (rueda, teclado o barra): el cinturón y la línea de seguridad no se comprimen ni
+     salen del viewport. */
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5a6e rgba(255, 255, 255, 0.06);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.7rem;
+  background: rgba(11, 15, 20, 0.86);
+  backdrop-filter: blur(5px);
+}
+.juego-pista {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 0.3rem 0;
+  padding: 0 0 0.3rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #8ecbff;
+}
+.juego-pista::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-0.05rem);
+}
+.juego-pista:empty {
+  display: none;
+}
+.juego-pista[data-kind="ok"] { color: #5fd4b1; }
+.juego-pista[data-kind="warn"] { color: #ffd166; }
+.juego-pista[data-kind="error"] { color: #ff9c9c; }
+.juego-titulo {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.22;
+}
+.juego-instruccion {
+  margin: 0.12rem 0 0 0;
+  color: #d7dfe8;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+/* Par de apriete guiado (GT-135): valor, unidad y fuente de la spec verificada del paso. */
+.juego-spec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0 0;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(95, 212, 177, 0.55);
+  border-radius: 0.5rem;
+  background: rgba(18, 51, 43, 0.78);
+  color: #b9f3e1;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.juego-spec[hidden] { display: none; }
+.juego-spec-valor { font-weight: 700; }
+.juego-spec-detalle { color: #9fd8c6; font-size: 0.82rem; }
+.juego-spec-tol { color: #b9f3e1; font-size: 0.86rem; }
+/* Botón «Ver fuente» del chip: abre la ayuda con la ficha y la fuente completa (teclado y táctil). */
+.juego-spec-mas {
+  min-height: 1.9rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid rgba(185, 243, 225, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf7f2;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.juego-spec-mas:hover { background: rgba(255, 255, 255, 0.16); }
+.juego-spec-mas:focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; }
+.juego-spec[data-kind="unverified"] .juego-spec-tol { color: #ffd0d0; }
+.juego-spec[data-kind="unverified"] {
+  border-color: rgba(255, 156, 156, 0.6);
+  background: rgba(61, 22, 22, 0.8);
+  color: #ffd0d0;
+}
+.juego-tool-lectura {
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(185, 243, 225, 0.16);
+  color: #b9f3e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.juego-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+.juego-acciones:empty {
+  display: none;
+}
+.juego-accion {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #ffb224;
+  border-radius: 0.55rem;
+  background: #ffb224;
+  color: #17130a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.juego-accion-sec {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f6fa;
+  font: inherit;
+  cursor: pointer;
+}
+.juego-cond {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.3rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.juego-cond[aria-pressed="true"] {
+  border-color: #5fd4b1;
+  background: #12332b;
+  color: #b9f3e1;
+}
+.juego-cond[aria-pressed="false"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #a3b0bf;
+  border-radius: 0.2rem;
+}
+.juego-cond[aria-pressed="true"]::before {
+  content: "✓";
+  display: inline-block;
+  width: 0.8rem;
+  font-weight: 700;
+}
+.juego-nota {
+  flex-basis: 100%;
+  margin: 0.1rem 0 0 0;
+  color: #a3b0bf;
+  font-size: 0.84rem;
+}
+.juego-cinturon-wrap {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.7rem;
+  background: rgba(11, 15, 20, 0.86);
+  /* El cinturón se desplaza dentro de su propio carril: el contenedor nunca desborda. */
+  overflow: hidden;
+}
+.juego-cinturon-label {
+  flex: 0 0 auto;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3b0bf;
+  white-space: nowrap;
+}
+.juego-cinturon {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 1px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5a6e rgba(255, 255, 255, 0.06);
+  overscroll-behavior-x: contain;
+}
+/* Barra de desplazamiento fina y oscura (Chromium/WebKit); en el resto, scrollbar-color. */
+.juego-cinturon::-webkit-scrollbar {
+  height: 7px;
+}
+.juego-cinturon::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.juego-cinturon::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #4a5a6e;
+}
+.juego-cinturon::-webkit-scrollbar-thumb:hover {
+  background: #6b7f96;
+}
+/* Botones de desplazamiento del cinturón (accesibles por teclado). Solo se muestran cuando
+   hay herramientas fuera de la vista (los conmuta app.js). */
+.juego-cinturon-scroll {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  min-height: 2.3rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.juego-cinturon-scroll[hidden] {
+  display: none !important;
+}
+.juego-cinturon-scroll:hover:not(:disabled) {
+  border-color: #ffb224;
+  color: #ffd166;
+}
+.juego-cinturon-scroll:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.juego-cinturon-scroll:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+.juego-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.3rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.juego-tool[aria-pressed="true"] {
+  border-color: #ffb224;
+  background: #3a2c10;
+  color: #ffd166;
+  font-weight: 700;
+}
+.juego-tool-need {
+  border-style: dashed;
+  border-color: rgba(255, 178, 36, 0.7);
+}
+
+/* --- Línea de seguridad: fila propia con fondo oscuro ------------------------------------ */
+/* Vive dentro de la columna inferior (debajo del cinturón), nunca en posición absoluta: así no
+   se solapa con el cinturón ni pinta texto suelto sobre la escena 3D. */
+.juego-seguridad {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  background: rgba(11, 15, 20, 0.86);
+}
+.juego-seguridad-link {
+  min-height: 1.6rem;
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: #c7d2de;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: underline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.juego-seguridad-link:hover {
+  color: #f3f6fa;
+}
+
+/* --- Paneles laterales: Información y Ayuda ---------------------------------------------- */
+.juego-panel-lateral {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: min(34rem, calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.7rem;
+  background: rgba(11, 15, 20, 0.97);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  z-index: 30;
+}
+.juego-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.juego-panel-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.juego-panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.75rem 0.9rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.juego-panel-body h3 {
+  margin: 0.9rem 0 0.3rem 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #a3b0bf;
+}
+.juego-panel-body h4 {
+  margin: 0.7rem 0 0.25rem 0;
+  font-size: 0.95rem;
+}
+.juego-panel-body p {
+  margin: 0.25rem 0;
+}
+.juego-panel-body ul {
+  margin: 0.25rem 0;
+  padding-left: 1.1rem;
+}
+.juego-panel-body .notice-list {
+  padding-left: 1.1rem;
+}
+.juego-panel-body a {
+  color: #8ecbff;
+}
+.juego-panel-body code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+.juego-info-datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+}
+.juego-info-datos dt {
+  color: #a3b0bf;
+}
+.juego-info-datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* En pantallas estrechas el panel ocupa todo el ancho disponible y el título se acorta. */
+@media (max-width: 720px) {
+  .juego-paso-titulo { max-width: 42vw; }
+  .juego-bottom { right: 0.5rem; left: 0.5rem; bottom: 0.5rem; }
+  .juego-top { top: 0.5rem; left: 0.5rem; right: 0.5rem; }
+  .juego-panel { width: 100%; max-width: 100%; padding: 0.5rem 0.65rem; }
+  .juego-titulo { font-size: 1rem; }
+  .juego-accion, .juego-accion-sec { min-height: 2.3rem; }
+}
+@media (max-height: 640px) {
+  .juego-panel { padding: 0.45rem 0.7rem 0.5rem; }
+  .juego-instruccion { font-size: 0.88rem; }
+}
+/* Ventanas bajas (p. ej. 640×360 = zoom 200 % sobre 1280×720): la columna inferior reserva el
+   alto real de la barra superior del HUD según cuántas filas ocupe a ese ancho, de modo que
+   nunca la invade; la tarjeta de paso se recorre por dentro y el cinturón y la línea de
+   seguridad quedan siempre dentro del viewport. Los tamaños de referencia (1280×720, 640×720,
+   375×667) quedan fuera de estas consultas y no cambian. */
+@media (max-height: 520px) {
+  .juego { --juego-hud-alto: 3.5rem; }   /* barra en 1 fila: 12 px + 38 px → 56 px */
+}
+@media (max-height: 520px) and (max-width: 880px) {
+  .juego { --juego-hud-alto: 6.5rem; }   /* barra en 2 filas: 12 px + 88 px → 104 px */
+}
+@media (max-height: 560px) and (max-width: 720px) {
+  .juego { --juego-hud-alto: 6rem; }     /* barra en 2 filas: 8 px + 88 px → 96 px */
+}
+@media (max-height: 640px) and (max-width: 480px) {
+  .juego { --juego-hud-alto: 9rem; }     /* barra en 3 filas: 8 px + 135 px → 144 px */
+}
+/* GT-155 (P3-06): en ventanas muy bajas con la barra del HUD en dos filas (p. ej. 640×360, zoom
+   200 % de 1280×720) la tarjeta de paso ocupa solo la zona izquierda para no tapar los hotspots
+   del lado derecho (paso 2: apoyo_tras_der [298,170] y apoyo_del_der [339,218]). Conserva su
+   scroll interno y el cinturón y la línea de seguridad quedan dentro del viewport. 375×667,
+   640×720 y 1280×720 quedan fuera de esta consulta. */
+@media (max-height: 420px) and (min-width: 481px) and (max-width: 720px) {
+  .juego-panel { width: min(286px, 44vw); max-width: min(286px, 44vw); }
+}
+/* GT-156 (P3-01, borde ≤480×420): en ventanas aún más estrechas y bajas (p. ej. 480×360,
+   400×360, 375×360, 320×360, 240×320) la consulta anterior no aplica (exige min-width: 481px) y
+   la tarjeta volvía a tapar los hotspots del paso 2. Se estrecha a min(180px, 36vw): con left
+   8 px el borde derecho queda en ≈ 181 px a 480, 152 px a 400, 143 px a 375, 123 px a 320 y
+   94 px a 240, siempre antes de apoyo_tras_der (x ≈ 220 / 181 / 168 / 142 / 103). Conserva su
+   scroll interno y no altera flex, alto, cinturón, línea de seguridad ni barra superior;
+   375×667, 640×720 y 1280×720 quedan fuera (alto > 420). */
+@media (max-height: 420px) and (max-width: 480px) {
+  .juego-panel { width: min(180px, 36vw); max-width: min(180px, 36vw); }
+}
+
+
+/* --- Celebración sobria al completar (A · presentación) ---------------------------------- */
+/* Barra al 100 %, marca de verificación, tarjeta con borde de éxito y microanimación de
+   acierto al avanzar de paso. Todo se desactiva con prefers-reduced-motion. */
+.juego-progress[data-completo="true"] .juego-progress-fill {
+  background: #5fd4b1;
+}
+.juego-progress-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #5fd4b1;
+  color: #0b1a15;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  animation: juego-check-pop 360ms ease-out;
+}
+.juego-progress-check[hidden] {
+  display: none !important;
+}
+@keyframes juego-check-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+#juego[data-estado="completed"] .juego-panel {
+  border-color: rgba(95, 212, 177, 0.6);
+  box-shadow: 0 0 0 1px rgba(95, 212, 177, 0.25);
+}
+.juego-panel-avance {
+  animation: juego-panel-avance 360ms ease-out;
+}
+@keyframes juego-panel-avance {
+  0% { transform: translateY(5px); border-color: rgba(95, 212, 177, 0.95); box-shadow: 0 0 0 3px rgba(95, 212, 177, 0.35); }
+  100% { transform: none; box-shadow: none; }
+}
+
+/* --- Resumen de resultados y logros (solo presentación; no es nota oficial) -------------- */
+.juego-resumen {
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.juego-resumen[hidden] {
+  display: none !important;
+}
+.juego-resumen-titulo {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #b9f3e1;
+}
+.juego-resumen-datos {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #d7dfe8;
+}
+.juego-medallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+.juego-medalla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid rgba(95, 212, 177, 0.6);
+  border-radius: 999px;
+  background: rgba(18, 51, 43, 0.82);
+  color: #b9f3e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.juego-medalla::before {
+  content: "✓";
+  font-weight: 800;
+}
+.juego-resumen-nota {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #a3b0bf;
+}
+.juego-resumen-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+/* --- Llave de contacto en el habitáculo (solo pasos de arrancar/parar motor) -------------- */
+/* Botón flotante sobre la escena, con el mismo patrón accesible que el HUD: foco visible,
+   etiqueta textual del estado del motor (no depende del color) y giro ilustrativo de llave. */
+.juego-contacto {
+  position: absolute;
+  /* Por encima de la columna inferior (que no captura el puntero en sus zonas transparentes). */
+  z-index: 2;
+  right: clamp(1rem, 14vw, 16rem);
+  bottom: clamp(11.5rem, 24vh, 15.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0.8rem;
+  background: rgba(11, 15, 20, 0.88);
+  color: #f3f6fa;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+}
+.juego-contacto[hidden] {
+  display: none !important;
+}
+.juego-contacto:hover {
+  border-color: #ffb224;
+}
+.juego-contacto:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+.juego-contacto[data-motor="running"] {
+  border-color: rgba(95, 212, 177, 0.8);
+  background: rgba(14, 36, 31, 0.9);
+}
+.juego-contacto-llave {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a4452, #141a22 70%);
+  transform-origin: 50% 50%;
+}
+/* Paletón de la llave (dos trazos claros) dentro del bombín. */
+.juego-contacto-llave::before,
+.juego-contacto-llave::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 0.72rem;
+  border-radius: 2px;
+  background: #ffd166;
+  transform-origin: 50% 0;
+  transform: translate(-50%, 0) rotate(18deg);
+}
+.juego-contacto-llave::after {
+  height: 0.45rem;
+  transform: translate(-50%, 0) rotate(54deg);
+}
+.juego-contacto[data-motor="running"] .juego-contacto-llave::before,
+.juego-contacto[data-motor="running"] .juego-contacto-llave::after {
+  background: #5fd4b1;
+}
+.juego-contacto-giro .juego-contacto-llave {
+  animation: juego-llave-giro 420ms ease-in-out;
+}
+@keyframes juego-llave-giro {
+  0% { transform: rotate(0deg); }
+  55% { transform: rotate(-58deg); }
+  100% { transform: rotate(0deg); }
+}
+.juego-contacto-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.juego-contacto-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.juego-contacto-motor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: #c7d2de;
+}
+.juego-contacto-motor::before {
+  content: "○";
+  font-weight: 700;
+}
+.juego-contacto[data-motor="running"] .juego-contacto-motor {
+  color: #b9f3e1;
+  font-weight: 700;
+}
+.juego-contacto[data-motor="running"] .juego-contacto-motor::before {
+  content: "●";
+}
+
+@media (max-width: 720px) {
+  .juego-contacto {
+    right: 0.75rem;
+    bottom: clamp(12.5rem, 30vh, 16rem);
+    padding: 0.4rem 0.65rem 0.4rem 0.45rem;
+  }
+}
+
+/* Movimiento reducido: sin animaciones de celebración, acierto, check ni giro de llave. */
+@media (prefers-reduced-motion: reduce) {
+  .juego-progress-check,
+  .juego-panel-avance,
+  .juego-contacto-giro .juego-contacto-llave {
+    animation: none !important;
+  }
+  .juego-progress-fill {
+    transition: none;
+  }
+}

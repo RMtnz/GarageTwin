@@ -1,0 +1,125 @@
+schema: garage-twin/vehicle@0.1
+id: example-demo
+pack_ref: pack.yaml
+
+identity:
+  make: "Marca Ejemplo"
+  model: "Modelo Base"
+  chassis_code: EX1
+  generation: primera
+  market_scope: "Mercado Ejemplo"
+  body: "Carrocería de ejemplo"
+  engine:
+    code: EX20
+    type: "Motor de ejemplo de cuatro cilindros"
+    displacement_cc: 2000
+    bore_mm: 86.0
+    stroke_mm: 86.0
+    source_refs: [S-001]
+  drivetrain: "Tracción de ejemplo"
+  transmissions:
+    - id: 6AT
+      name: "Transmisión automática de ejemplo"
+      source_refs: [S-001]
+  source_refs: [S-001]
+
+unit_profile:
+  status: complete
+  year: 2030
+  first_registration: null
+  market: "Mercado Ejemplo"
+  trim: null
+  transmission: 6AT
+  engine_code: EX20
+  mileage_km: null
+  modifications: []
+  tire_size: null
+  wheel_size: null
+  owner_manual_edition: null
+  maintenance_history_available: null
+  obd_adapter: null
+  private_vin_ref: null
+  notes: "Unidad de ejemplo para pruebas del compilador y del motor; sin datos personales."
+
+candidate_specs:
+  - id: lift.support_points.front
+    label: "Puntos de apoyo delanteros de ejemplo para soportes de gato"
+    value: "Punto de apoyo delantero de ejemplo en el larguero reforzado"
+    unit: "condición de seguridad"
+    status: verified
+    origin: "Ejemplo sintético (S-002 §1)"
+    conditions:
+      year: "2030"
+      market: "Mercado Ejemplo"
+      transmission: "6AT"
+      engine: "EX20"
+      applies_to_unit: true
+    source_refs: [S-002]
+  - id: example.axle.torque
+    label: "Par de apriete de ejemplo del tapón de vaciado"
+    value: 25
+    unit: "N*m"
+    tolerance:
+      kind: symmetric
+      value: 2.5
+    status: verified
+    origin: "Ejemplo sintético (S-001 §2)"
+    conditions:
+      year: "2030"
+      market: "Mercado Ejemplo"
+      transmission: "6AT"
+      engine: "EX20"
+      applies_to_unit: true
+    source_refs: [S-001]
+  - id: example.case.volume
+    label: "Volumen de ejemplo del cárter"
+    value: 4.5
+    unit: L
+    tolerance:
+      kind: range
+      min: 4.4
+      max: 4.6
+    status: verified
+    origin: "Ejemplo sintético (S-001 §3)"
+    conditions:
+      year: "2030"
+      market: "Mercado Ejemplo"
+      transmission: "6AT"
+      engine: "EX20"
+      applies_to_unit: true
+    source_refs: [S-001]
+  - id: example.fluid.grade
+    label: "Grado del fluido de ejemplo"
+    value: "SAE 5W-30 de ejemplo"
+    unit: SAE
+    status: verified
+    origin: "Ejemplo sintético (S-001 §4)"
+    conditions:
+      year: "2030"
+      market: "Mercado Ejemplo"
+      transmission: "6AT"
+      engine: "EX20"
+      applies_to_unit: true
+    source_refs: [S-001]
+  - id: example.fluid.quality
+    label: "Calidad del fluido de ejemplo"
+    value: "Calidad de ejemplo API/ILSAC"
+    unit: "API/ILSAC"
+    status: verified
+    origin: "Ejemplo sintético (S-001 §5)"
+    conditions:
+      year: "2030"
+      market: "Mercado Ejemplo"
+      transmission: "6AT"
+      engine: "EX20"
+      applies_to_unit: true
+    source_refs: [S-001]
+
+maintenance_context:
+  europe_schedule_ref: null
+  europe_schedule_note: "Plan de mantenimiento de ejemplo no verificado."
+  us_schedule_note: "No aplica en el ejemplo."
+  status: pending
+
+pending:
+  - "Datos de ejemplo adicionales pendientes de verificación ficticia."

@@ -1,0 +1,5 @@
+consumables:
+  - id: consumable.engine_oil
+    name: "Aceite de motor SAE 0W-20 sintético (API SN/SN PLUS «Resource Conserving» o ILSAC GF-5)"
+    system: engine
+    spec_refs: [engine.oil.viscosity, engine.oil.quality, engine.oil.capacity_with_filter]

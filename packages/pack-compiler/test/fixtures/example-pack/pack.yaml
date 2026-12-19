@@ -1,0 +1,58 @@
+schema: garage-twin/vehicle-pack@0.1
+id: example-demo
+version: 0.1.0
+status: validated
+language: es-ES
+title: "Pack de ejemplo para pruebas del compilador"
+description: >-
+  Pack sintético de ejemplo con datos ficticios del namespace example.*.
+  Sirve para probar el compilador, el motor y el replay sin datos de vehículos
+  reales.
+vehicle_ref: vehicle.yaml
+sources_ref: sources.yaml
+
+applies_to:
+  make: "Marca Ejemplo"
+  model: "Modelo Base"
+  chassis_code: EX1
+  generation: primera
+  market: "Mercado Ejemplo"
+  years: "2030"
+  engines: [EX20]
+  transmissions: [6AT]
+
+scope:
+  stem: "Servicio de ejemplo con soporte elevado"
+  risk_policy:
+    fail_closed: true
+    simulation_requires_verified_specs: true
+    require_unit_profile_for_critical_conditions: true
+    require_visual_2d_binding: true
+    visual_3d_optional: true
+    personal_data_in_pack: false
+    full_manuals_in_pack: false
+
+procedures:
+  - id: example.support_service
+    title: "Servicio de ejemplo con soporte elevado"
+    status: validated
+    executable: true
+    risk: high
+    document: "procedures/example-support.yaml"
+
+diagnostics:
+  - id: diag.example_bench_check
+    title: "Caso de ejemplo de comprobación sintética"
+    status: draft
+    executable: false
+    synthetic: true
+    risk: low
+    document: "diagnostics/example-case.md"
+    note: "Caso sintético de ejemplo para validar el compilador."
+
+quality:
+  source_policy: "Cada spec crítica del ejemplo requiere source_id local, edición, mercado y localización ficticias."
+  review_required_by: qa-safety-verifier
+  last_reviewed: "2030-01-15"
+  last_review_report: null
+  open_blockers: []

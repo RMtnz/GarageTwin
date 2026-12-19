@@ -1,0 +1,101 @@
+# ARCHIVO ILUSTRATIVO · NO es contenido del Vehicle Pack ni datos del GT86.
+# Ejemplo mínimo del futuro procedimiento estructurado (v0.1). Los IDs, textos, estados,
+# especificaciones y assets son ficticios y no existen en el pack real.
+# Valida contra #/$defs/Procedure de vehicle-pack.v0.1.schema.json.
+# En un pack real: los estados example.* deben declararse en states.yaml, las specs
+# referenciadas con @spec(...) deben existir en verified y los assets deben existir
+# con licencia registrada.
+id: example.bracket_service
+title: "Ejemplo ilustrativo: servicio de un soporte genérico (sin datos del GT86)"
+system: example_system
+risk: medium
+status: draft
+prerequisites:
+  - example.vehicle_secured
+tools:
+  - tool.example_stand
+  - tool.example_torque_wrench
+parts:
+  - example.cover
+consumables:
+  - example.thread_lubricant
+final_checks:
+  - type: state
+    state: example.cover.installed
+    equals: true
+  - type: measurement
+    spec: "@spec(example.cover.fastener_torque)"
+steps:
+  - id: example.support.place_stands
+    title: "Colocar los soportes de ejemplo"
+    instruction: "Paso ficticio: colocar el soporte y declarar el efecto explícito de soporte."
+    action_type: place_tool
+    target: example.support_points
+    tool: tool.example_stand
+    parameters: {}
+    preconditions:
+      - example.vehicle_secured
+    effects:
+      - example.vehicle_supported
+    checks:
+      - type: tool_required
+        tool: tool.example_stand
+    hints:
+      - "Ejemplo sin valores reales del GT86."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_stand"
+      model_3d:
+        asset: "assets/example-support.glb"
+        node_id: "EXAMPLE_SupportStand"
+        clip: "place"
+        illustrative: true
+
+  - id: example.cover.install
+    title: "Instalar la tapa de ejemplo"
+    instruction: "Paso ficticio: instalar la pieza; el apriete se modela en un paso separado de tipo torque."
+    action_type: install
+    target: example.cover
+    tool: null
+    parameters: {}
+    preconditions:
+      - example.vehicle_supported
+    effects:
+      - example.cover.installed
+    checks: []
+    hints:
+      - "Los pasos compuestos se separan en acciones genéricas (install y torque)."
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-cover.svg"
+        node_id: "example_cover"
+
+  - id: example.cover.fastener_torque
+    title: "Apretar la fijación de ejemplo con torquímetro"
+    instruction: "Paso ficticio: aplicar el par de la especificación verificada con torquímetro."
+    action_type: torque
+    target: example.cover
+    tool: tool.example_torque_wrench
+    parameters:
+      torque: "@spec(example.cover.fastener_torque)"
+    preconditions:
+      - example.cover.installed
+    effects:
+      - example.cover.torqued
+    checks:
+      - type: safety_gate
+        rule: "example.vehicle_supported == true"
+      - type: tool_required
+        tool: tool.example_torque_wrench
+      - type: measurement
+        spec: "@spec(example.cover.fastener_torque)"
+    hints:
+      - "La spec ficticia debe declarar tolerancia explícita; sin tolerancia la medición se bloquea."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-cover.svg"
+        node_id: "example_cover"

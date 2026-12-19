@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarageTwin · GT86 en 3D (modelo fiel CC BY 4.0)</title>
+  <link rel="stylesheet" href="../src/viewer-3d.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="demo-top">
+    <div>
+      <h1>GarageTwin · Toyota GT86</h1>
+      <p class="demo-sub">Cambio de aceite y filtro · modelo fiel de terceros (CC BY 4.0) · ilustrativo, sin escala</p>
+    </div>
+    <nav class="demo-links" aria-label="Alternativas discretas">
+      <a href="?fallback=1">Modelo técnico (fallback)</a>
+      <a href="?modo=2d">Modo 2D</a>
+    </nav>
+  </header>
+
+  <main id="stage" class="demo-stage" data-model="cargando">
+    <div id="viewer" class="demo-viewer-box"></div>
+
+    <div id="loading" class="demo-loading" role="status" aria-live="polite">
+      <p id="loading-text">Cargando el modelo fiel…</p>
+      <progress id="loading-bar" max="100" value="0"></progress>
+    </div>
+
+    <section id="hotspot-panel" class="demo-panel" hidden aria-live="polite">
+      <p id="panel-kind" class="demo-panel-kind"></p>
+      <h2 id="panel-title"></h2>
+      <p id="panel-state" class="demo-panel-state" data-state="idle"></p>
+      <p id="panel-note" class="demo-muted"></p>
+      <p id="panel-node" class="demo-muted"></p>
+      <button type="button" id="panel-close">Cerrar</button>
+    </section>
+
+    <nav id="preset-list" class="demo-presets" aria-label="Vistas"></nav>
+    <nav id="scene-list" class="demo-presets" aria-label="Escena"></nav>
+    <div id="paint-list" class="demo-paints" role="group" aria-label="Color de la carrocería"></div>
+  </main>
+
+  <footer class="demo-foot">
+    <p id="mode-info" class="demo-muted"></p>
+    <p id="faithful-progress" class="demo-muted" role="status" aria-live="polite"></p>
+    <details id="faithful-attribution" class="demo-attribution">
+      <summary>Atribución del modelo (CC BY 4.0)</summary>
+      <p>
+        «Toyota GT86 3D Model (Free)» de <a href="https://sketchfab.com/mpgs.studio">Mpgs.studio3DModels</a> ·
+        licencia <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> ·
+        <a href="https://sketchfab.com/3d-models/toyota-gt86-3d-model-free-ec05296ddf2f4c22a570512245d1fba0">ficha en Sketchfab</a>.
+      </p>
+      <p>
+        Obra de terceros: no es CAD oficial ni una referencia de taller, y no tiene zonas ni marcadores del proyecto.
+        Las posiciones de los hotspots son aproximadas (proceden del modelo técnico ilustrativo) y no están verificadas.
+      </p>
+    </details>
+  </footer>
+
+  <script src="viewer-3d.bundle.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

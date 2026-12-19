@@ -1,0 +1,89 @@
+{
+  "schema": "garagetwin/local-comparison@0.1",
+  "pack": "toyota-gt86-zn6",
+  "fotos": [
+    {
+      "foto": "sintetica-frontal",
+      "encuadre": {
+        "preset": "juego_motor",
+        "aspect": 1.5,
+        "encaje": "encaje"
+      },
+      "puntos": [
+        {
+          "id": "p1",
+          "label": "Punto sintético A",
+          "render": [
+            0.5,
+            0.5
+          ],
+          "photo": [
+            0.52,
+            0.5
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Punto sintético B",
+          "render": [
+            0.25,
+            0.25
+          ],
+          "photo": [
+            0.25,
+            0.27
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Punto sintético C",
+          "render": [
+            0.75,
+            0.7
+          ],
+          "photo": [
+            0.75,
+            0.7
+          ]
+        }
+      ],
+      "nota": "Fixture sintético; puntos ficticios de presentación."
+    },
+    {
+      "foto": "sintetica-lateral-01.jpg",
+      "encuadre": {
+        "preset": "comparacion",
+        "camara": {
+          "target": [
+            1.3,
+            0.5,
+            -0.1
+          ],
+          "yawDeg": 26,
+          "pitchDeg": 42,
+          "distance": 2.4,
+          "fovYDeg": 40,
+          "shiftX": 0,
+          "shiftY": 0
+        },
+        "aspect": 1.3333333333333333,
+        "encaje": "recorte"
+      },
+      "puntos": [
+        {
+          "id": "p1",
+          "label": "Punto sintético",
+          "render": [
+            0.4,
+            0.6
+          ],
+          "photo": [
+            0.42,
+            0.58
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Ficha sintética para pruebas: sin fotos reales ni datos personales; los puntos son ficticios."
+}

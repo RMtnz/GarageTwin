@@ -1,0 +1,617 @@
+# Identidad de gama y perfil de unidad
+schema: garage-twin/vehicle@0.2
+id: toyota-gt86-zn6
+pack_ref: pack.yaml
+
+identity:
+  make: Toyota
+  model: GT86
+  chassis_code: ZN6
+  generation: primera
+  market_scope: Europa
+  body: "Cupé 2+2, 2 puertas (gama GT86)"
+  engine:
+    code: FA20
+    toyota_engine_code: 4U-GSE
+    type: "4 cilindros bóxer, gasolina, atmosférico, 16V DOHC, inyección D-4S"
+    displacement_cc: 1998
+    bore_mm: 86.0
+    stroke_mm: 86.0
+    compression_ratio: 12.5
+    max_power_kw: 147
+    max_power_din_hp: 200
+    max_power_rpm: 7000
+    max_torque_nm: 205
+    max_torque_rpm: "6400-6600"
+    source_refs: [S-003]
+  drivetrain: "Motor delantero, tracción trasera"
+  transmissions:
+    - id: 6MT
+      name: "Manual de 6 velocidades"
+      source_refs: [S-003]
+    - id: 6AT
+      name: "Automática de 6 velocidades"
+      source_refs: [S-003]
+  brakes_note: "Referencia Toyota GB (Reino Unido, gama 2017; S-004): discos ventilados delanteros de 294 mm. Es un dato de otro mercado/fuente; confirmar aplicabilidad a la unidad antes de usar en un procedimiento. La ficha de la unidad (S-013) confirma frenos Brembo delanteros y traseros; las dimensiones y datos de servicio de esos frenos siguen pendientes de revisión en el manual de servicio europeo aplicable (RM2098-ES, S-014, registrado el 2026-12-16; temas de frenos no revisados todavía)."
+  model_years_note: "Gama europea comercializada desde 2012; rango exacto y cambios por año/modelo pendientes de concretar con la unidad. No asumir que todo ZN6 comparte cada especificación. La ficha Toyota Techdoc de la unidad (S-013) no indica fecha de producción: no se infiere un año distinto del declarado por el usuario (2019)."
+  source_refs: [S-003, S-004]
+
+# Perfil local de la unidad del usuario. Completar sin incluir VIN ni matrícula en el repositorio.
+unit_profile:
+  status: incomplete            # el motor/compilador solo exige year, market, transmission y engine_code (poblados); el resto (mes de primera matriculación, acabado, kilometraje, modificaciones, historial de mantenimiento, adaptador OBD) son datos pendientes para la unidad real, asumidos como reserva declarada por decisión del propietario (2026-12-17) y no bloqueantes para el perfil 6AT de simulación; no aplicados como bloqueo automático de sesión en el contrato actual (QA 2026-12-17, P2-02) y unit_profile.status no pasa a complete
+  year: 2019                    # año declarado por el usuario (2026-12-15); confirmar si es año de modelo o de matriculación; mes pendiente
+  first_registration: null
+  market: "España"
+  trim: null
+  transmission: 6AT             # confirmado por la ficha Toyota Techdoc Vehicle Summary (S-013)
+  engine_code: FA20             # identidad de la gama FA20 (S-003/S-012; source_refs [S-003] de identity.engine); OM18092S (S-012) y RM2098-ES (S-014) aplican a FA20; se usa para la aplicabilidad por token. La ficha TechDoc de la unidad (S-013) no muestra el código de motor: la confirmación en la etiqueta/placa de la unidad (sin VIN) queda pendiente como reserva declarada por el propietario (2026-12-17), no bloqueante para la simulación (QA 2026-12-17, P2-01)
+  mileage_km: null
+  modifications: []
+  tire_size: "215/45 R17 87W, verano (S-013; índice 87W confirmado en OM18092S p. 562)"
+  wheel_size: "17×7.5J, aluminio (S-013)"
+  owner_manual_edition: "OM18092S (S-012)"
+  maintenance_history_available: null
+  obd_adapter: null
+  private_vin_ref: null         # referencia a almacén local privado; NUNCA el VIN en este archivo
+  notes: >-
+    Datos aportados por el usuario (2026-12-15): mercado España; año 2019
+    (declarado por el usuario; confirmar si es año de modelo o de matriculación;
+    mes de primera matriculación pendiente). Manual del propietario aplicable
+    localizado: OM18092S, oficial de Toyota Europe en español (S-012; 584 pág.;
+    metadatos del PDF 2017-11-24; «edición española desde 10/2017» según pista
+    de catálogo de terceros, sin confirmación oficial de aplicabilidad al
+    MY2019), revisado a texto completo y aplicable a la unidad como mejor
+    edición oficial localizada (applies_to_unit: true; reserva de aplicabilidad
+    P2-1 del informe QA de 2026-12-15, visible en cada spec verified). La ficha
+    de la unidad indica «Owner's manual: Without» (S-013 pág. 3): no consta
+    manual del propietario a bordo, por lo que la confirmación de la edición
+    debe buscarse por vía alternativa (Toyota España, portal del propietario o
+    documentación de entrega), no en el manual físico. El OM18075S aportado
+    antes (S-009; edición 2016–2017) queda como referencia histórica de la
+    edición anterior, no aplicable a la unidad.
+
+    Ficha Toyota Techdoc Vehicle Summary de la unidad (S-013; documento local
+    privado, no copiado al repositorio, sin VIN en el pack; consulta
+    2026-12-15): confirma transmisión automática de 6 velocidades (6AT), frenos
+    Brembo delanteros y traseros, neumáticos 215/45R17 87W de verano sobre
+    llanta de aluminio 17×7,5J, LSD, VSC, ABS, HAC, TPWS, Euro 6d-TEMP con OBD,
+    smart entry con arranque por botón, faros LED, luz diurna LED, antiniebla
+    delanteros, spoiler trasero (sin spoiler delantero), A/C automático de 2
+    zonas, pantalla TFT de 4,2", control de crucero, levas en el volante,
+    asientos de tela sin calefacción, asiento trasero abatible, ISOFIX +
+    anclaje superior, sin rueda de repuesto (kit de reparación), ajuste de faros
+    para LHD, depósito de lavaparabrisas de 4,5 L y velocímetro en km/h. La
+    ficha no indica fecha de producción: no se infiere un año distinto del
+    declarado (2019). Datos literales de la ficha que no se interpretan:
+    «Destination package Germany, italy» (no se infiere mercado de
+    matriculación) y «Headunitless 6sp w/cover» (equipo de audio).
+
+    Biblioteca Toyota TechDoc descargada el 2026-12-16 (biblioteca-privada/GT86/;
+    uso personal, no redistribuible; los HTML/PDF/SVG no se copian al pack):
+    RM2098-ES (manual de reparación en español, S-014), NCF-ES (S-015),
+    EWD-EM2098 (S-016), BRM-ES (S-017), SDS-ES (S-018) y BL-TSB (S-019). De
+    RM2098-ES se han revisado los temas del cambio de aceite y filtro
+    (RM1000000011C43, variante 201203–201903, y RM100000001IGGK, variante
+    201903) y el de puntos de elevación y sujeción (RM1000000011BNH). La
+    decodificación del VIN en Toyota TechDoc (2026-12-16, cuenta del usuario,
+    sin suscripción; dato en docs/06-documentacion-gt86.md, el VIN no se
+    escribe) indica producción 9-ene-2019, anterior al límite 2019-03. La regla
+    de aplicabilidad por rango de fechas es una regla inferida de los metadatos
+    term-date-from/to de los temas; no está documentada en el manual capturado
+    (el tema de introducción «CÓMO USAR ESTE MANUAL» no contiene regla de fechas
+    ni de VIN; revisión QA 2026-12-17, F-14). No es una confirmación de Toyota
+    por VIN y la fecha de producción no es verificable por QA. Dictamen QA de
+    2026-12-17 (docs/reviews/2026-12-17-reevaluacion-g0-gt86-biblioteca-techdoc.md):
+    variante aceptada con reserva P3; 8 specs nuevas del cambio de aceite y
+    filtro promovidas a verified con condiciones C-01…C-07; siguen unverified
+    engine.oil.quality_sn_plus_rm2098 (variante 201903, no aplicable) y
+    lift.rm2098_lift_precautions y lift.parking_brake_rm2098_conflict; dictamen de resolución de 2026-12-17: contradicción freno/palanca resuelta (rige OM18092S p. 394 con calzos obligatorios; no se adopta la instrucción del RM; lift.rm2098_lift_precautions reescrita y verified; lift.parking_brake_rm2098_conflict deprecated).
+
+    Los datasets PartsList 2012–2015 6MT EUR (S-010) y manual de servicio del
+    Subaru BRZ 2020 (S-011) siguen localizados pero NO aplicables a la unidad,
+    solo pistas; y se consultó como pista no oficial la copia espejo del manual
+    de servicio de EE. UU. Toyota 86 2017 (RM2760U), que cubre MY 2017–2019
+    desde 06/2016 pero es de EE. UU. y no oficial; no se registra ni se enlaza
+    en el pack y solo genera valores candidatos unverified. La indicación de
+    RM2760U XF8S (soltar el freno de estacionamiento y palanca en N al elevar)
+    no aplica a la unidad europea y se descarta: la edición aplicable OM18092S
+    p. 394 exige freno de estacionamiento firmemente accionado y palanca en P
+    (6AT) o R (6MT). Petición expresa: habilitar también los procedimientos para
+    6MT solo con pasos/especificaciones comunes verificados; ninguna
+    especificación específica de 6AT se extrapola a 6MT.
+
+    Perfil de unidad (verificación QA de 2026-12-17, P2-01/P2-02): engine_code
+    FA20 es identidad de la gama FA20 (S-003/S-012), usada para la aplicabilidad
+    por token; la ficha TechDoc de la unidad (S-013) no muestra el código de
+    motor y su confirmación en la etiqueta/placa de la unidad (sin VIN) queda
+    pendiente como reserva declarada por el propietario (2026-12-17), no
+    bloqueante para la simulación. El motor/compilador solo exige los cuatro campos
+    críticos year, market, transmission y engine_code (poblados); el resto de
+    campos pendientes (mes de primera matriculación, acabado, kilometraje,
+    modificaciones, historial de mantenimiento y adaptador OBD) son datos
+    pendientes para la unidad real, asumidos como reserva declarada por decisión
+    del propietario (2026-12-17) y no bloqueantes para la simulación, sin bloqueo
+    automático de sesión en el contrato actual. El pack está validated /
+    executable: true desde la promoción controlada del 2026-12-17 (veredicto
+    separado favorable de QA); limitación declarada P2-N1: el perfil 6MT no se
+    habilita (la unidad es 6AT).
+
+# Especificaciones candidatas con estado verified|unverified|quarantine. Solo las verified se usan en simulación/examen; las aproximaciones de identificación (ADR-0014) son usables en simulación con aviso y nunca en taller real.
+# 19 specs están verified (2026-12-17): 9 de OM18092S (S-012) según el informe del Verificador de 2026-12-15 (docs/reviews/2026-12-15-g0-revision-om18092s.md; G0 = PARTIAL), con `conditions` y reserva de aplicabilidad P2-1, conservadas sin tocar; 8 nuevas de RM2098-ES (S-020; temas RM1000000011C43, RM100000001IGGK y RM1000000011BNH) promovidas por el dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-reevaluacion-g0-gt86-biblioteca-techdoc.md; condiciones C-01…C-07); lift.rm2098_lift_precautions reescrita sin la instrucción de freno/palanca y promovida por el dictamen de resolución de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md; C-01…C-06); y lift.support_points.jack_stand_locations_rm2098, promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable con condiciones CP-01…CP-06 (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md). Siguen 5 unverified: 4 aproximaciones de identificación de piezas OEM (ADR-0014; usables en simulación con aviso, no en taller real) y engine.oil.quality_sn_plus_rm2098 (variante 201903, no aplicable a la unidad). 0 quarantine y 1 deprecated: lift.parking_brake_rm2098_conflict (contradicción freno/palanca resuelta).
+# `conditions` declara año/mercado/transmisión/motor aplicables (docs/03-arquitectura.md): año y mercado de la unidad declarada (España, 2019), gama europea ZN6 FA20, o condiciones del origen cuando la spec no aplica a la unidad.
+candidate_specs:
+  - id: engine.oil.capacity_with_filter
+    label: "Capacidad de aceite con cambio de filtro"
+    value: 5.4
+    unit: L
+    status: verified
+    origin: "OM18092S p. 554 y p. 584 (S-012; capacidad de referencia de purga y llenado)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.capacity_without_filter
+    label: "Capacidad de aceite sin cambio de filtro"
+    value: 5.2
+    unit: L
+    status: verified
+    origin: "OM18092S p. 554 y p. 584 (S-012; capacidad de referencia de purga y llenado)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.capacity_dry
+    label: "Capacidad en seco (solo llenado en seco con motor vacío; no es la cantidad de relleno del cambio)"
+    value: 6.3
+    unit: L
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», tabla «Capacidad estándar»: llenado en seco 6,3 litros (6,7 US qts, 5,5 Imp. qts). Traza anterior: pista no oficial RM2760U (Toyota 86 2017, EE. UU.) XFN4/XF9T (6,3 L), mismo valor, no aplicable a la unidad europea."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "SOLO llenado en seco (motor vacío): no es la cantidad de relleno de un cambio de aceite; el relleno es 5,4 L con filtro / 5,2 L sin filtro (engine.oil.capacity_with_filter / engine.oil.capacity_without_filter). Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (valor idéntico en ambas). Promovida a verified por dictamen QA de 2026-12-17 (C-05); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.viscosity
+    label: "Viscosidad del aceite de motor"
+    value: "0W-20 (de fábrica/preferido) / 5W-30 (alternativa si no hay 0W-20; volver a 0W-20 en el siguiente cambio)"
+    unit: SAE
+    status: verified
+    origin: "OM18092S pp. 554–555 (S-012)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.quality
+    label: "Calidad del aceite de motor (válida para 0W-20 y 5W-30)"
+    value: "API SL «Energy-Conserving», API SM «Energy-Conserving», API SN «Resource-Conserving» o ILSAC multigrado"
+    unit: "API/ILSAC"
+    status: verified
+    origin: "OM18092S p. 554 (S-012)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.level_check_wait
+    label: "Espera mínima para comprobar el nivel de aceite (motor a temperatura de funcionamiento y apagado, vehículo en terreno nivelado)"
+    value: "> 5"
+    unit: min
+    status: verified
+    origin: "OM18092S pp. 396 y 554 (S-012)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.level_add_low_to_full
+    label: "Cantidad de aceite para pasar de Low a Full en la varilla (añadir aceite del mismo tipo que contiene el motor)"
+    value: 1.0
+    unit: L
+    status: verified
+    origin: "OM18092S p. 397 (S-012)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: engine.oil.drain_plug_torque
+    label: "Par de apriete del tapón de drenaje del cárter de aceite (con junta nueva)"
+    value: 42
+    unit: "N*m"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», paso «VACÍE EL ACEITE DE MOTOR»: limpiar e instalar el tapón de drenaje del cárter con nueva junta; 42 N*m (425 kgf*cm, 31 ft.*lbf). Valor idéntico en ambas variantes. Traza anterior: pista no oficial RM2760U (Toyota 86 2017, EE. UU.) XFN4/XFD4 (42 N·m; mismo valor), no aplicable a la unidad europea y sustituida como referencia por RM2098-ES."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.filter_torque
+    label: "Par de apriete del subconjunto del filtro de aceite (con SST 09228-22020, tras apretar a mano)"
+    value: 14
+    unit: "N*m"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», paso «INSTALE EL SUBCONJUNTO DEL FILTRO DE ACEITE»: limpiar el interior de la superficie de instalación, aplicar una fina capa de aceite de motor a la goma de sellado del filtro nuevo, apretar con la mano (sin dañar la goma) y apretar con SST 09228-22020 a 14 N*m (143 kgf*cm, 10 ft.*lbf). Valor idéntico en ambas variantes. Traza anterior: pista no oficial RM2760U (EE. UU.) XFN4/XFD4 (mismo valor), no aplicable a la unidad europea y sustituida como referencia por RM2098-ES."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.filter_union_torque
+    label: "Par de apriete de la unión del filtro de aceite"
+    value: 45
+    unit: "N*m"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», pasos «EXTRAIGA LA UNIÓN DEL FILTRO DE ACEITE» / «INSTALE LA UNIÓN DEL FILTRO DE ACEITE»: 45 N*m (459 kgf*cm, 33 ft.*lbf). Valor idéntico en ambas variantes. Traza anterior: pista no oficial RM2760U (EE. UU.) XFN4/XFD4 (mismo valor; con vaso profundo de 24 mm), no aplicable a la unidad europea y sustituida como referencia por RM2098-ES."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.filter_part_number
+    label: "Número de pieza del filtro de aceite (aproximación de identificación)"
+    value: "SU00300311"
+    unit: "P/N"
+    status: unverified
+    origin: "Aproximación no verificada (usable en simulación con aviso, no en taller real) basada en la familia de piezas de la generación anterior: PartsList EUR 2012–2015 6MT (S-010) p. 363: 15601 FILTER SUB-ASSY, OIL. RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC/FRT oficial del modelo 2019 6AT para confirmar. No se inventan números nuevos."
+    conditions:
+      year: "2012–2015"
+      market: "Europa (EUR, LHD)"
+      transmission: "6MT (6F)"
+      engine: "FA20 (título del catálogo: ALE8 FA20 HI MTM 6F LHD EUR)"
+      applies_to_unit: false
+      note: "Aproximación de identificación: la fuente (S-010, 2012–2015 6MT EUR) no es aplicable a la unidad 2019 6AT; pendiente de confirmar la fidelidad en catálogo EPC oficial del modelo 2019 6AT (por VIN; el VIN nunca entra en el pack)."
+    reason_not_usable: "Aproximación de identificación no verificada (S-010, 2012–2015 6MT EUR, no aplicable a la unidad): usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar."
+    source_refs: [S-010]
+    approximation:
+      scope: identification
+      basis: "Aproximación basada en la familia de piezas de la generación anterior: Parts List S-010 (2012–2015, 6MT, EUR), p. 363: 15601 FILTER SUB-ASSY, OIL. RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC oficial del modelo 2019 6AT. No se inventan números nuevos."
+      caution: "Aproximación no verificada: usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar"
+      declared_on: "2026-12-17"
+      declared_by: "usuario (propietario del proyecto)"
+  - id: engine.oil.filter_union_part_number
+    label: "Número de pieza de la unión del filtro de aceite (aproximación de identificación)"
+    value: "SU00300302"
+    unit: "P/N"
+    status: unverified
+    origin: "Aproximación no verificada (usable en simulación con aviso, no en taller real) basada en la familia de piezas de la generación anterior: S-010 p. 364: 15600A UNION(FOR OIL FILTER). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC/FRT oficial del modelo 2019 6AT para confirmar. No se inventan números nuevos."
+    conditions:
+      year: "2012–2015"
+      market: "Europa (EUR, LHD)"
+      transmission: "6MT (6F)"
+      engine: "FA20 (título del catálogo: ALE8 FA20 HI MTM 6F LHD EUR)"
+      applies_to_unit: false
+      note: "Aproximación de identificación: la fuente (S-010, 2012–2015 6MT EUR) no es aplicable a la unidad 2019 6AT; pendiente de confirmar la fidelidad en catálogo EPC oficial del modelo 2019 6AT (por VIN; el VIN nunca entra en el pack)."
+    reason_not_usable: "Aproximación de identificación no verificada (S-010, 2012–2015 6MT EUR, no aplicable a la unidad): usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar."
+    source_refs: [S-010]
+    approximation:
+      scope: identification
+      basis: "Aproximación basada en la familia de piezas de la generación anterior: Parts List S-010 (2012–2015, 6MT, EUR), p. 364: 15600A UNION(FOR OIL FILTER). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC oficial del modelo 2019 6AT. No se inventan números nuevos."
+      caution: "Aproximación no verificada: usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar"
+      declared_on: "2026-12-17"
+      declared_by: "usuario (propietario del proyecto)"
+  - id: engine.oil.drain_plug_part_number
+    label: "Número de pieza del tapón de drenaje del cárter de aceite (aproximación de identificación)"
+    value: "SU00302194"
+    unit: "P/N"
+    status: unverified
+    origin: "Aproximación no verificada (usable en simulación con aviso, no en taller real) basada en la familia de piezas de la generación anterior: S-010 p. 334: 12101A PLUG(FOR OIL PAN DRAIN). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC/FRT oficial del modelo 2019 6AT para confirmar. No se inventan números nuevos."
+    conditions:
+      year: "2012–2015"
+      market: "Europa (EUR, LHD)"
+      transmission: "6MT (6F)"
+      engine: "FA20 (título del catálogo: ALE8 FA20 HI MTM 6F LHD EUR)"
+      applies_to_unit: false
+      note: "Aproximación de identificación: la fuente (S-010, 2012–2015 6MT EUR) no es aplicable a la unidad 2019 6AT; pendiente de confirmar la fidelidad en catálogo EPC oficial del modelo 2019 6AT (por VIN; el VIN nunca entra en el pack)."
+    reason_not_usable: "Aproximación de identificación no verificada (S-010, 2012–2015 6MT EUR, no aplicable a la unidad): usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar."
+    source_refs: [S-010]
+    approximation:
+      scope: identification
+      basis: "Aproximación basada en la familia de piezas de la generación anterior: Parts List S-010 (2012–2015, 6MT, EUR), p. 334: 12101A PLUG(FOR OIL PAN DRAIN). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC oficial del modelo 2019 6AT. No se inventan números nuevos."
+      caution: "Aproximación no verificada: usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar"
+      declared_on: "2026-12-17"
+      declared_by: "usuario (propietario del proyecto)"
+  - id: engine.oil.drain_plug_gasket_part_number
+    label: "Número de pieza de la junta del tapón de drenaje del cárter (aproximación de identificación)"
+    value: "SU00302159"
+    unit: "P/N"
+    status: unverified
+    origin: "Aproximación no verificada (usable en simulación con aviso, no en taller real) basada en la familia de piezas de la generación anterior: S-010 p. 334: 12101B GASKET(FOR OIL PAN DRAIN PLUG). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC/FRT oficial del modelo 2019 6AT para confirmar. No se inventan números nuevos."
+    conditions:
+      year: "2012–2015"
+      market: "Europa (EUR, LHD)"
+      transmission: "6MT (6F)"
+      engine: "FA20 (título del catálogo: ALE8 FA20 HI MTM 6F LHD EUR)"
+      applies_to_unit: false
+      note: "Aproximación de identificación: la fuente (S-010, 2012–2015 6MT EUR) no es aplicable a la unidad 2019 6AT; pendiente de confirmar la fidelidad en catálogo EPC oficial del modelo 2019 6AT (por VIN; el VIN nunca entra en el pack)."
+    reason_not_usable: "Aproximación de identificación no verificada (S-010, 2012–2015 6MT EUR, no aplicable a la unidad): usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar."
+    source_refs: [S-010]
+    approximation:
+      scope: identification
+      basis: "Aproximación basada en la familia de piezas de la generación anterior: Parts List S-010 (2012–2015, 6MT, EUR), p. 334: 12101B GASKET(FOR OIL PAN DRAIN PLUG). RM2098-ES (S-014) no da el número de pieza en los temas revisados; falta catálogo EPC oficial del modelo 2019 6AT. No se inventan números nuevos."
+      caution: "Aproximación no verificada: usable en simulación con aviso; no usar en el taller real; confirmar con catálogo oficial antes de comprar o instalar"
+      declared_on: "2026-12-17"
+      declared_by: "usuario (propietario del proyecto)"
+  - id: wheels.nut_torque
+    label: "Par de apriete de las tuercas de rueda"
+    value: 120
+    unit: "N*m"
+    status: verified
+    origin: "OM18092S p. 562 (S-012; cita principal, apartado «Neumáticos y ruedas», carácter general); p. 518 solo como corroboración de la variante con neumático de repuesto (la unidad es Spareless + repair kit según S-013; P3-4)"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: wheels.tire_pressure_cold
+    label: "Presión de neumáticos en frío para 215/45R17 87W (equipo de la unidad según S-013; recambio compacto: 420 kPa)"
+    value: 240
+    unit: kPa
+    status: verified
+    origin: "OM18092S p. 562 (S-012): 240 kPa (2,4 bar, 35 psi); recambio compacto 420 kPa"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (dato común OM18092S; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      tire: "215/45R17 87W de verano (equipo de la unidad según S-013)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+    source_refs: [S-012]
+  - id: lift.jack_precondition
+    label: "Precondición de elevación con gato (OM18092S p. 394): terreno nivelado y estable; freno de estacionamiento firmemente accionado; palanca en P (6AT) o R (6MT); gato en el punto designado; no usar el gato suministrado con el vehículo; nunca poner el cuerpo bajo el vehículo sostenido solo por el gato; gato y/o soportes de gato en superficie sólida, plana y nivelada; no arrancar el motor con el vehículo sujeto por el gato; nadie dentro del vehículo; nada encima ni debajo del gato; espacio suficiente alrededor"
+    value: "terreno nivelado y estable; freno de estacionamiento firmemente accionado; palanca en P (6AT) o R (6MT); gato en el punto designado; gato y/o soportes de gato en superficie sólida, plana y nivelada"
+    unit: "condición de seguridad"
+    status: verified
+    origin: "OM18092S p. 394 (S-012); coincide con OM18075S p. 367 (S-009, referencia histórica). La pista no oficial RM2760U XF8S (soltar el freno de estacionamiento y palanca en N) no es aplicable a la unidad europea y se descarta"
+    conditions:
+      year: "2019 (unidad declarada; confirmar año de modelo o de matriculación)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT (palanca en P) o 6MT (palanca en R); unidad 6AT"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: >-
+        P2-1: aplicabilidad de OM18092S a la unidad 2019 sin confirmación oficial
+        de Toyota; reverificar si aparece una edición española posterior o una
+        fuente oficial que contradiga la aplicabilidad (informe QA 2026-12-15).
+        Los puntos de soporte con soportes de gato no constan en OM18092S y
+        siguen pendientes del manual de servicio europeo (A-08).
+    source_refs: [S-012]
+
+  # --- Especificaciones nuevas de RM2098-ES (S-014), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN»
+  # (temas RM1000000011C43, variante 201203–201903, y RM100000001IGGK, variante 201903).
+  # Dictámenes QA de 2026-12-17: las 8 specs del cambio de aceite y filtro y lift.rm2098_lift_precautions están verificadas (citan S-020); lift.parking_brake_rm2098_conflict queda deprecated; sigue unverified engine.oil.quality_sn_plus_rm2098 (referencia de la variante 201903, no aplicable).
+  - id: engine.oil.filter_sst
+    label: "Código de la herramienta especial SST para extraer y apretar el subconjunto del filtro de aceite (FA20)"
+    value: "09228-22020"
+    unit: "P/N"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN»: SST 09228-22020 en «EXTRAIGA EL SUBCONJUNTO DEL FILTRO DE ACEITE» y en «INSTALE EL SUBCONJUNTO DEL FILTRO DE ACEITE». Traza anterior: pista no oficial RM2760U (EE. UU.) XFN4/XFD4 (misma SST), sustituida como referencia por RM2098-ES."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.drain_plug_gasket
+    label: "Junta del tapón de drenaje del cárter: instalar el tapón con junta nueva (número de pieza no consta en RM2098-ES)"
+    value: "Junta nueva (sustituir; el número de pieza no consta en RM2098-ES)"
+    unit: "adimensional"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», paso «VACÍE EL ACEITE DE MOTOR»: «Limpie e instale el tapón de drenaje del cárter de aceite con una nueva junta del tapón de drenaje del cárter de aceite». El tema no indica número de pieza de la junta. Traza anterior: pista no oficial RM2760U (EE. UU.) XFN4 (junta nueva); catálogo S-010 p. 334 (candidato SU00302159, no aplicable a la unidad, spec engine.oil.drain_plug_gasket_part_number)."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.filter_seal_lubrication
+    label: "Montaje del filtro de aceite nuevo: limpiar el interior de la superficie de instalación, lubricar con aceite de motor la goma de sellado y apretar primero a mano"
+    value: "Limpiar el interior de la superficie de instalación; aplicar una fina capa de aceite de motor a la goma de sellado del filtro nuevo; apretar con la mano (sin dañar la goma de sellado) y después con SST 09228-22020 a 14 N*m"
+    unit: "adimensional"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», paso «INSTALE EL SUBCONJUNTO DEL FILTRO DE ACEITE»: (a) eliminar partículas extrañas y limpiar el interior de la superficie de instalación del motor; (b) aplicar una fina capa de aceite de motor a la goma de sellado de un nuevo subconjunto del filtro de aceite; (c) apretar con la mano el subconjunto del filtro (nota: no dañar la goma de sellado); (d) utilizar la SST 09228-22020 para apretar; par 14 N*m (143 kgf*cm, 10 ft.*lbf) (spec engine.oil.filter_torque)."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia (solo difiere la nota SN PLUS, no aplicable a la unidad). Promovida a verified por dictamen QA de 2026-12-17 (condiciones C-01…C-07); regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.change_sequence
+    label: "Secuencia del cambio de aceite y filtro según RM2098-ES (variantes 201203–201903 y 201903)"
+    value: "1) Vaciar el aceite: extraer el tapón de llenado, sacar el tapón de drenaje del cárter y vaciar en un recipiente, limpiar e instalar el tapón con junta nueva (42 N*m). 2) Extraer el subconjunto del filtro de aceite: eliminar partículas extrañas, limpiar la superficie de instalación y extraer con SST 09228-22020. 3) Extraer la unión del filtro de aceite. 4) Instalar la unión del filtro de aceite (45 N*m). 5) Instalar el subconjunto del filtro de aceite nuevo: limpiar el interior de la superficie de instalación, lubricar la goma de sellado con aceite de motor, apretar a mano y con SST 09228-22020 (14 N*m). 6) Añadir aceite de motor nuevo y colocar el tapón de llenado (grado y capacidades en las tablas del tema). 7) Verificar fugas: arrancar el motor y asegurarse de que no haya fugas en el punto de conexión del conjunto del filtro de aceite. 8) Comprobar el nivel de aceite del motor (el tema remite a otro tema)."
+    unit: "adimensional"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011C43 (variante 201203–201903; topics/rm1000000011c43.html) y tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», encabezados de paso: VACÍE EL ACEITE DE MOTOR; EXTRAIGA EL SUBCONJUNTO DEL FILTRO DE ACEITE; EXTRAIGA LA UNIÓN DEL FILTRO DE ACEITE; INSTALE LA UNIÓN DEL FILTRO DE ACEITE; INSTALE EL SUBCONJUNTO DEL FILTRO DE ACEITE; AÑADA ACEITE DE MOTOR; VERIFIQUE SI HAY FUGAS DE ACEITE DE MOTOR; COMPRUEBE EL NIVEL DE ACEITE DEL MOTOR. Orden y pasos idénticos en ambas variantes (solo cambian detalles de redacción). Traza anterior: pista no oficial RM2760U (EE. UU.) XFN4/XFN3, sustituida como referencia por RM2098-ES."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06, sin VIN)"
+      market: "España (gama europea ZN6; edición española de Toyota TechDoc, RM2098-ES)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Variante seleccionada por metadatos term-date-from/to; regla no documentada en el manual; fecha de producción de la unidad no verificable por QA."
+      note: "Variante aplicable (201203–201903) = tema RM1000000011C43, seleccionada por los metadatos term-date-from/to; la variante (201903) = RM100000001IGGK queda como referencia. Promovida a verified por dictamen QA de 2026-12-17 (C-06). El tema NO indica si el vehículo debe bajarse al suelo antes de arrancar: al migrar a v0.2, el paso «arrancar el motor» exige vehículo en el suelo (lower_vehicle) y el gate de arranque en el suelo de ADR-0012, visible en la checklist; no se asume el orden entre bajar el vehículo, arrancar y comprobar el nivel. Regla de rangos del manual, no confirmación de Toyota por VIN."
+    source_refs: [S-020]
+  - id: engine.oil.quality_sn_plus_rm2098
+    label: "Calidad de aceite añadida en la variante 201903 del tema: API SN PLUS «resource-conserving» (disponible según el destino), además de SL/SM/SN o ILSAC"
+    value: "API SN PLUS «resource-conserving»* (además de API SL «energy-conserving», SM «energy-conserving», SN «resource-conserving» o multigrado ILSAC); * disponible según el destino"
+    unit: "API/ILSAC"
+    status: unverified
+    origin: "RM2098-ES (S-014), tema RM100000001IGGK (variante 201903; topics/rm100000001iggk.html), «AÑADA ACEITE DE MOTOR», tabla «Grado estándar del aceite»: API de grado SL «energy-conserving», SM «energy-conserving», SN «resource-conserving» o SN PLUS «resource-conserving»* o multigrado ILSAC; 0W-20 / 5W-30; nota «*: Disponible según el destino». La variante 201203–201903 (tema RM1000000011C43) no incluye SN PLUS. No modifica la spec verified engine.oil.quality (S-012), que se conserva sin tocar."
+    conditions:
+      year: "201903 en adelante (variante 201903 = tema RM100000001IGGK, producción desde 2019-03; la unidad es producción 2019-01-09, anterior al límite 2019-03 → NO aplica a la unidad; se conserva como referencia de la variante siguiente)"
+      market: "Europa (edición española de Toyota TechDoc; RM2098-ES); la nota del tema dice «disponible según el destino»"
+      transmission: "No consta en el tema (FA20; unidad 6AT)"
+      engine: "FA20"
+      note: "Referencia de la variante 201903 (tema RM100000001IGGK): la unidad (producción 9-ene-2019, anterior a 2019-03) se rige por la variante 201203–201903 (RM1000000011C43), que NO incluye SN PLUS. Dictamen QA de 2026-12-17: sigue unverified, no aplicable a la unidad; se conserva como referencia y no se usa en simulación/examen. Regla de rangos del manual, no confirmación de Toyota por VIN."
+    reason_not_usable: "Sigue unverified por dictamen QA de 2026-12-17: pertenece a la variante 201903, no aplicable a la unidad; se conserva como referencia y no se usa en simulación/examen."
+    source_refs: [S-014]
+  # --- Elevación y sujeción: RM2098-ES, tema RM1000000011BNH (variante term-date-from 201203, sin term-date-to)
+  # «INSTRUCCIONES DE REPARACIÓN > PUNTOS DE ELEVACIÓN Y DE SUJECIÓN DEL VEHÍCULO». El tema NO da por texto
+  # las posiciones concretas de gato ni de soportes: remite a las ilustraciones, localizadas y revisadas
+  # visualmente el 2026-12-17 (sin reproducirlas en el pack; uso interno). Registradas en
+  # lift.support_points.jack_stand_locations_rm2098, promovida a verified el 2026-12-17 tras la
+  # re-auditoría de QA favorable (condiciones CP-01…CP-06). La elevación sigue sujeta a los gates del
+  # procedimiento; el pack está validated / executable: true desde la promoción controlada del 2026-12-17.
+  - id: lift.rm2098_lift_precautions
+    label: "Precauciones de elevación y sujeción según RM2098-ES RM1000000011BNH (vehículo sin carga; calzos siempre; soportes de seguridad con protección de goma en las posiciones especificadas; nunca trabajar bajo el vehículo sostenido solo por el gato)"
+    value: "Vehículo sin carga antes de elevarlo (nunca elevar un vehículo cargado); al extraer piezas pesadas usar contrapeso o gato de transmisión; superficie llana y calzos siempre; elevación a 4 puntos según el manual del elevador, sin dañar neumáticos ni ruedas, con calzos; con gato y soportes: superficie llana, calzos siempre, soportes de seguridad con protecciones de goma, aplicar gato y soportes exactamente en las posiciones especificadas del vehículo (ilustración), nunca dejar o trabajar con el vehículo sostenido solo por el gato, apoyar en soportes de seguridad; reglas de calzado al elevar y al bajar según qué ruedas se eleven (delanteras primero: calzos detrás de las traseras; traseras primero: calzos delante de las delanteras; solo un eje: calzos delante y detrás del eje que queda en el suelo); en brazo oscilante: protecciones de goma, centro de gravedad centrado sobre el elevador, bloquear brazos, elevar hasta despegar las ruedas y comprobar estabilidad; en plataforma: bloques de goma en la posición A de la ilustración"
+    unit: "condición de seguridad"
+    status: verified
+    origin: "RM2098-ES (S-020; temas revisados de S-014), tema RM1000000011BNH (topics/rm1000000011bnh.html; term-date-from 201203, sin term-date-to; pub-id del HTML RM2090S), «INSTRUCCIONES DE REPARACIÓN > PUNTOS DE ELEVACIÓN Y DE SUJECIÓN DEL VEHÍCULO», líneas de evidencia bnh:36-57 (vehículo sin carga; contrapeso o gato de transmisión), bnh:64 (superficie llana y calzos siempre), bnh:70/92/95 (soportes de seguridad con protecciones de goma; posiciones especificadas; nunca trabajar con el vehículo sostenido solo por el gato), bnh:101-134 (reglas de calzado al elevar y al bajar) y bnh:138-221 (elevador de 4 puntos, brazo oscilante y plataforma). Precauciones compatibles promovidas a verified por dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md). Las posiciones concretas de gato y de soportes de seguridad no se describen por texto: el tema remite a las ilustraciones («como puede verse en la ilustración», «posiciones especificadas del vehículo»), localizadas y revisadas visualmente el 2026-12-17 (sin reproducirlas en el pack; uso interno); las posiciones están registradas en la spec lift.support_points.jack_stand_locations_rm2098, verified tras la re-auditoría de QA de 2026-12-17 (condiciones CP-01…CP-06); la elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada del 2026-12-17; no se extraen ni se inventan puntos."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Reserva QA 2026-12-17: precautions textuales de RM2098-ES RM1000000011BNH; NO incluyen la instrucción de soltar el freno de estacionamiento y poner la palanca en N (bnh:98), que no se adopta en el simulador. Las posiciones concretas de gato y de soportes solo constan en las ilustraciones del tema, localizadas y revisadas visualmente el 2026-12-17 (sin reproducirlas en el pack; uso interno); están registradas en la spec lift.support_points.jack_stand_locations_rm2098, verified tras la re-auditoría de QA de 2026-12-17 (condiciones CP-01…CP-06): la elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada del 2026-12-17 (veredicto separado favorable de QA, docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md); la ilustración no está en el pack y esta spec no habilita por sí sola ningún paso bajo el vehículo ni sustituye a la spec de puntos de soporte del namespace reservado lift.support_points.*. Licencia de la fuente: uso personal, no redistribuible."
+      note: "Precauciones compatibles de elevación y sujeción promovidas a verified por dictamen QA de 2026-12-17 (C-01…C-06); no contienen ni habilitan posiciones de gato ni de soportes (solo ilustración, localizada y revisada visualmente el 2026-12-17 sin reproducirla; posiciones registradas en la spec lift.support_points.jack_stand_locations_rm2098, verified tras la re-auditoría de QA de 2026-12-17) y no habilitan por sí solas ningún paso bajo el vehículo: la elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada del 2026-12-17."
+    source_refs: [S-020]
+  - id: lift.parking_brake_rm2098_conflict
+    label: "Contradicción resuelta (2026-12-17): freno de estacionamiento y palanca al elevar con gato — rige OM18092S p. 394; no se adopta la instrucción de RM2098-ES RM1000000011BNH"
+    value: "RM2098-ES RM1000000011BNH: «Antes de elevar el vehículo con un gato, en primer lugar suelte el freno de estacionamiento y coloque la palanca de cambios en la posición N». OM18092S p. 394 (S-012, verified): freno de estacionamiento firmemente accionado y palanca en P (6AT) o R (6MT). Resuelto por dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md): en el simulador rige OM18092S p. 394 (freno de estacionamiento firmemente accionado; palanca en P en 6AT o R en 6MT) con calzos obligatorios; la instrucción de RM2098-ES RM1000000011BNH (soltar el freno y palanca en N) NO se adopta. No usar en simulación/examen."
+    unit: "condición de seguridad"
+    status: deprecated
+    origin: "RM2098-ES (S-014), tema RM1000000011BNH (topics/rm1000000011bnh.html), apartado «OBSERVACIONES ACERCA DEL USO DEL GATO Y DEL SOPORTE DE SEGURIDAD», línea 98 (instrucción no adoptada), con bnh:64 (calzos siempre) y bnh:95 (nunca trabajar con el vehículo sostenido solo por el gato), frente a OM18092S p. 394 (S-012), «Colocación del gato hidráulico» / advertencias de elevación. Registro de la discrepancia entre dos fuentes oficiales; resuelto por dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md)."
+    conditions:
+      year: "RM2098-ES: tema desde 201203 sin term-date-to; OM18092S: edición de 2017 (reserva P2-1) — unidad 2019"
+      market: "Europa (ambas fuentes son de Toyota Europe; RM2098-ES en español y OM18092S en español)"
+      transmission: "6AT (unidad) y 6MT: OM18092S exige P (6AT) o R (6MT); RM2098-ES dice N"
+      engine: "FA20"
+      note: "Resuelto por dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md): en el simulador rige OM18092S p. 394 (freno de estacionamiento firmemente accionado; palanca en P en 6AT o R en 6MT) con calzos obligatorios, y las precauciones compatibles de RM2098-ES RM1000000011BNH (lift.rm2098_lift_precautions, verified). La instrucción de RM2098-ES (soltar el freno y palanca en N) corresponde a un contexto de taller con elevador, calzos obligatorios y soportes de seguridad (bnh:64, bnh:95), donde el RM sí la exige; queda fuera del alcance del simulador, que cubre el escenario del propietario con gato y soportes de gato. La precondición lift.jack_precondition (OM18092S p. 394) sigue verified sin cambios."
+    reason_not_usable: "Resuelto por dictamen QA de 2026-12-17: no se usa en simulación/examen; la instrucción de RM2098-ES no se adopta en el escenario del simulador. Se conserva como rastro de la discrepancia entre dos fuentes oficiales."
+    source_refs: [S-014, S-012]
+
+  # --- Puntos de soporte con soportes de gato: spec VERIFIED (2026-12-17) registrada el 2026-12-17 a partir de
+  # RM2098-ES (S-020), tema RM1000000011BNH, e ilustración D105260E01 revisada visualmente el 2026-12-17
+  # sin reproducirla (biblioteca-privada/GT86/_assets/RM/D105260E01.png). Corregida el 2026-12-17 tras la
+  # auditoría QA de 2026-12-17 (P1-01, P3-02, P3-03, C-01…C-04, C-07) y promovida a verified el 2026-12-17
+  # tras la re-auditoría de QA favorable con condiciones CP-01…CP-06
+  # (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md; condiciones
+  # residuales P2-03/P2-04 de G0-GT86 cubiertas por ese veredicto). No contiene coordenadas; la
+  # ilustración no se reproduce. La elevación sigue sujeta a los gates del procedimiento; el pack está
+  # validated / executable: true desde la promoción controlada del 2026-12-17.
+  - id: lift.support_points.jack_stand_locations_rm2098
+    label: "Puntos de gato y de apoyo con soportes de gato según RM2098-ES RM1000000011BNH (spec verified tras la re-auditoría de QA de 2026-12-17; la elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada de 2026-12-17)"
+    value: "Gato: delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras (delante del eje delantero); y detrás en la zona del diferencial. Soportes de gato: cuatro posiciones en los faldones laterales, delanteras y traseras, una a cada lado, con protección de goma. Utilizar siempre calzos en las ruedas que permanezcan en el suelo; aplicar el gato y los soportes exactamente en las posiciones especificadas del vehículo; nunca trabajar con el vehículo sostenido solo por el gato. Posiciones descritas sin coordenadas; la ilustración no se reproduce."
+    unit: "condición de seguridad"
+    status: verified
+    origin: "RM2098-ES (S-014), tema RM1000000011BNH (topics/rm1000000011bnh.html; term-date-from 201203, sin term-date-to), «INSTRUCCIONES DE REPARACIÓN > PUNTOS DE ELEVACIÓN Y DE SUJECIÓN DEL VEHÍCULO», apartado «OBSERVACIONES ACERCA DEL USO DEL GATO Y DEL SOPORTE DE SEGURIDAD» (bnh:64 «Trabaje sobre una superficie llana. Utilice siempre calzos en las ruedas.»; bnh:70 soportes de seguridad con protecciones de goma; bnh:92 «Aplique el gato y los soportes de seguridad exactamente en las posiciones especificadas del vehículo»; bnh:95 nunca trabajar con el vehículo sostenido solo por el gato) e ilustración D105260E01 (biblioteca-privada/GT86/_assets/RM/D105260E01.png), revisada visualmente el 2026-12-17 sin reproducirla en el pack: vista inferior del vehículo con dos posiciones de gato (símbolo rayado: delante en el centro del vehículo, sobre el travesaño delantero, por delante de las ruedas delanteras —delante del eje delantero—, y detrás en la zona del diferencial), cuatro posiciones de apoyo (cuadros: faldones laterales delanteros y traseros, una a cada lado) y el centro de gravedad del vehículo sin carga. El requisito de protección de goma es textual (bnh:70) y su ilustración en el tema es D103831E01 (bnh:68-70); no se atribuye a D105260E01. El texto del tema no describe las posiciones («posiciones especificadas del vehículo», «como puede verse en la ilustración»): solo constan en la ilustración; no se extraen coordenadas ni se reproduce la imagen. La ilustración no declara escala: las distancias no se derivan de ella y el manual prevalece. Trazabilidad (P3-13): la figura D105260E01 de este tema de RM2098-ES no tiene relación con la figura del mismo identificador de XF8S (EE. UU.) citada en el pack BRZ; la convalidación de aquel pack no se transfiere al GT86."
+    conditions:
+      year: "2019 (unidad declarada; producción 2019-01-09 según docs/06-documentacion-gt86.md, sin VIN)"
+      market: "España (gama europea ZN6, LHD)"
+      transmission: "6AT y 6MT (tema común de gama; no consta transmisión en el tema; unidad 6AT)"
+      engine: "FA20 (4U-GSE)"
+      applies_to_unit: true
+      reservation: "Spec verified tras la re-auditoría de QA de 2026-12-17 (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md; veredicto favorable a la promoción con condiciones CP-01…CP-06): la descripción de posiciones procede de la lectura visual de la ilustración D105260E01 (sin escala; revisada el 2026-12-17) por el Archivista y del texto del tema RM1000000011BNH; la ilustración no se reproduce y no se extraen coordenadas. No se permite derivar distancias de la ilustración; el manual prevalece. Las coordenadas del modelo 3D del visor (hoy no vinculado al pack) son ilustrativas y no son dato del pack; si algún día se vincula, manda esta spec verificada. La regla de aplicabilidad por variante es inferida de los metadatos term-date-from/to (no documentada en el manual). Licencia de la fuente: uso personal, no redistribuible. La elevación sigue sujeta a los gates del procedimiento (vehículo sin carga, superficie llana, freno y palanca según OM18092S p. 394, calzos en las ruedas que permanezcan en el suelo, soportes con protección de goma exactamente en las posiciones especificadas y nunca trabajar con el vehículo sostenido solo por el gato) y el pack está validated / executable: true desde la promoción controlada de 2026-12-17 (veredicto separado favorable de QA)."
+      note: "Registrada el 2026-12-17 con localizador de tema e ilustración, sin reproducirla, conforme a las condiciones residuales P2-03/P2-04 de G0-GT86; corregida el 2026-12-17 tras la auditoría QA (P1-01, P3-02, P3-03, C-01…C-04, C-07) y promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable (CP-01…CP-06). La descripción procede de una ilustración SIN ESCALA: el manual prevalece y no se permite derivar distancias de ella. Las coordenadas del modelo 3D del visor (hoy no vinculado al pack) son ilustrativas y no son dato del pack; si algún día se vincula, manda esta spec verificada. La elevación sigue sujeta a los gates del procedimiento; el pack está validated / executable: true desde la promoción controlada de 2026-12-17; los pasos bajo el vehículo exigen el estado protegido vehicle.supported_on_jack_stands."
+    source_refs: [S-020]
+maintenance_context:
+  europe_schedule_ref: S-005
+  europe_schedule_note: >-
+    El calendario europeo de 15.000 km/10.000 millas localizado incluye GT86 FA20 ZN6
+    y, en su nota al pie 8, indica sustituir aceite y filtro cuando aparezca el
+    recordatorio y en todo caso tras 12 meses o 15.000 km desde el último cambio.
+    La unidad declara mercado España y año 2019 (usuario, 2026-12-15); el
+    calendario S-005 cubre producción 2012/03–2019/03, por lo que sigue como
+    candidato si la unidad está dentro de ese rango; confirmar la edición exacta
+    del manual/plan de mantenimiento antes de fijar el intervalo. El manual del
+    propietario aplicable OM18092S (S-012), en su p. 383 («Requisitos de
+    mantenimiento»), remite al plan de mantenimiento del «Manual de servicio de
+    Toyota» / «Manual de Garantía de Toyota» sin dar cifras ni intervalos; por
+    tanto S-005 sigue como candidato y hay que confirmar su edición y
+    aplicabilidad a la unidad.
+  us_schedule_note: "S-006 es una guía de EE. UU. (7.500 millas/7,5 meses); no usar en unidades europeas sin confirmación."
+  status: partially_verified
+
+pending:
+  - "Mes de primera matriculación/fabricación y aclarar si 2019 es año de modelo o de matriculación (año 2019 declarado por el usuario)"
+  - "Confirmar por vía alternativa (Toyota España, portal del propietario o documentación de entrega; la ficha S-013 indica «Owner's manual: Without», sin manual a bordo) la edición OM18092S y si existe una revisión española posterior para 2019 (no localizada); reserva P2-1"
+  - "Reserva declarada: acabado/versión comercial, kilometraje, modificaciones (confirmar que no invalidan el procedimiento), historial de mantenimiento y adaptador OBD: datos pendientes para la unidad real, no fabricados y no bloqueantes para la simulación por decisión del propietario (2026-12-17); no aplicados como bloqueo automático de sesión por el motor/compilador en el contrato actual (solo exige year, market, transmission y engine_code; QA 2026-12-17, P2-02)"
+  - "Reserva declarada: confirmar el código de motor en la etiqueta/placa de la unidad (sin VIN en el repositorio): engine_code FA20 es identidad de la gama FA20 (S-003/S-012) y la ficha TechDoc de la unidad (S-013) no lo muestra; pendiente como verificación posterior no bloqueante para la simulación por decisión del propietario (2026-12-17; QA 2026-12-17, P2-01)"
+  - "Edición exacta y aplicabilidad del plan de mantenimiento (S-005, producción 2012/03–2019/03, candidato) y del intervalo de aceite/filtro"
+  - "Dictámenes QA de 2026-12-17 aplicados: 8 specs de RM2098-ES (S-020) promovidas a verified con C-01…C-07 (pares 42/14/45 N·m, capacidad en seco 6,3 L solo para llenado en seco, SST 09228-22020, junta nueva, lubricación de la goma de sellado, secuencia del cambio); lift.rm2098_lift_precautions reescrita sin la instrucción de freno/palanca y promovida a verified (C-01…C-06 del dictamen de resolución); lift.parking_brake_rm2098_conflict pasa a deprecated; sigue unverified engine.oil.quality_sn_plus_rm2098 (variante 201903, no aplicable)"
+  - "Variante seleccionada: aceptada por QA (2026-12-17) con reserva P3; regla inferida de los metadatos term-date-from/to, no documentada en el manual capturado; fecha de producción de la unidad no verificable por QA. Se registra como aplicable la variante (201203–201903) = tema RM1000000011C43; la variante (201903) = RM100000001IGGK queda como referencia. No es una confirmación de Toyota por VIN"
+  - "Contradicción freno/palanca al elevar: resuelta por dictamen QA de 2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md): rige OM18092S p. 394 (freno accionado y P/R) con calzos obligatorios; la instrucción de RM2098-ES no se adopta; spec lift.parking_brake_rm2098_conflict en deprecated. Pendiente: re-verificar la p. 394 de OM18092S cuando el PDF esté disponible"
+  - "Puntos concretos de soporte con soportes de gato y de gato: ilustraciones de RM1000000011BNH (D103831E01, D105260E01, D105083E02, D105261E01) localizadas y revisadas visualmente el 2026-12-17 (sin reproducirlas en el pack; uso interno). Spec lift.support_points.jack_stand_locations_rm2098 (source_refs [S-020], localizador del tema e ilustración D105260E01, sin coordenadas) promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable (CP-01…CP-06); la elevación sigue sujeta a los gates del procedimiento y los pasos bajo el vehículo exigen el estado protegido vehicle.supported_on_jack_stands; el pack está validated / executable: true desde la promoción controlada de 2026-12-17"
+  - "Reserva declarada: números de pieza OEM del filtro, unión, tapón y junta: aproximaciones de identificación no verificadas (ADR-0014; S-010, 2012–2015 6MT EUR; filtro SU00300311, unión SU00300302, tapón SU00302194, junta SU00302159): usables en simulación con aviso «Aprox.» y no usables en el taller real; pendiente confirmar su fidelidad con catálogo EPC/FRT oficial del modelo 2019 6AT por VIN (el VIN nunca entra en el pack); sustituibles por dato oficial manual"
+  - "Reserva declarada: licencia de publicación del asset 2D assets/gt86-lubrication-2d.svg pendiente de decisión del usuario (registro en assets/licenses.yaml: obra original del proyecto, uso interno/local, no redistribuir)"
+  - "Limitación declarada P2-N1 (veredicto separado de QA 2026-12-17): una unidad 6MT puede abrir sesión y ejecutar el procedimiento de 6AT; el perfil 6MT no se habilita y la edición de perfil no se habilita hasta cerrar esta limitación (la unidad es 6AT)"
+  - "Datos de servicio de frenos Brembo (la unidad monta Brembo delanteros y traseros según S-013): no revisados en RM2098-ES"
+  - "Confirmar si la unidad tiene recordatorio de mantenimiento y cómo se reinicia (no consta en OM18092S)"
+  - "Requisito legal local (España) de gestión de residuos, más allá de la instrucción del manual"
+  - "Catálogo de piezas por VIN (consulta local; el VIN nunca entra en el pack)"
+  - "Comprobación de campañas por VIN en almacén local privado (el VIN nunca entra en el pack)"

@@ -1,0 +1,24 @@
+# Dependencias y artefactos de build (fase (b): sin dependencias externas)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Salidas locales de compilación y temporales
+.garage-twin-out/
+tmp/
+.tmp/
+*.log
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Biblioteca privada (manuales de terceros con licencia personal y rutas locales): NO se
+# versiona ni se publica. Se conserva solo en este equipo para uso interno; el repositorio
+# público incluye lo que el programa necesita (datos de los packs y modelo 3D con su
+# atribución en packages/viewer-3d/assets/models/mpgs/). dist/ sigue fuera del repositorio:
+# es la salida local de build (paquete portable y app ejecutable).
+biblioteca-privada/

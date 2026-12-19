@@ -1,0 +1,34 @@
+schema: garage-twin/states@0.1
+pack_ref: pack.yaml
+states:
+  - id: example.parking_brake_set
+    type: boolean
+    initial: true
+    description: "Freno de estacionamiento de ejemplo aplicado antes de elevar; estado inicial verdadero."
+    source_refs: [S-001]
+  - id: vehicle.supported_on_jack_stands
+    type: boolean
+    initial: false
+    protected: true
+    description: "Estado protegido de ejemplo: el vehículo está apoyado sobre soportes de gato en los puntos de apoyo verificados."
+    source_refs: [S-002]
+  - id: example.fluid_drained
+    type: boolean
+    initial: false
+    description: "El fluido usado de ejemplo se ha vaciado."
+  - id: example.drain_plug.installed
+    type: boolean
+    initial: false
+    description: "El tapón de vaciado de ejemplo está instalado con junta nueva."
+  - id: example.drain_plug.torqued
+    type: boolean
+    initial: false
+    description: "El tapón de vaciado de ejemplo está apretado al par verificado."
+  - id: example.fluid_filled
+    type: boolean
+    initial: false
+    description: "El fluido nuevo de ejemplo se ha llenado."
+  - id: example.leak_checked
+    type: boolean
+    initial: false
+    description: "Se ha comprobado que no hay fugas en la zona del tapón de ejemplo."

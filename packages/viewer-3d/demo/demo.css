@@ -1,0 +1,253 @@
+/* packages/viewer-3d/demo/demo.css — página del modelo fiel (estudio oscuro, pocas zonas). */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0b0e13;
+  color: #eef2f7;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem 0.5rem;
+}
+
+.demo-top h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.demo-sub {
+  margin: 0.1rem 0 0;
+  color: #9aa7b6;
+  font-size: 0.85rem;
+}
+
+.demo-links a {
+  margin-left: 0.9rem;
+  color: #8f9bab;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px dotted #55606e;
+}
+
+.demo-links a:hover,
+.demo-links a:focus-visible {
+  color: #ffb224;
+  border-bottom-color: #ffb224;
+}
+
+.demo-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 26rem;
+  margin: 0 1.2rem;
+}
+
+.demo-viewer-box {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-viewer-box .gtv3d {
+  height: 100%;
+  gap: 0.35rem;
+}
+
+.demo-viewer-box .gtv3d-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: none;
+  border-radius: 0.9rem;
+  background: #0d1117;
+}
+
+.demo-viewer-box .gtv3d-status,
+.demo-viewer-box .gtv3d-help {
+  font-size: 0.78rem;
+  color: #8f9bab;
+}
+
+.demo-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.9rem;
+  background: rgba(11, 14, 19, 0.72);
+  color: #c5cfdb;
+}
+
+.demo-loading[hidden],
+.demo-panel[hidden] {
+  display: none;
+}
+
+.demo-loading progress {
+  width: min(20rem, 60%);
+  height: 0.4rem;
+}
+
+.demo-presets {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 2rem);
+}
+
+.demo-presets button,
+.demo-panel button {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(13, 17, 23, 0.78);
+  color: #eef2f7;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.demo-presets button:hover,
+.demo-panel button:hover {
+  border-color: #ffb224;
+}
+
+.demo-presets button[aria-pressed="true"] {
+  border-color: #ffb224;
+  background: rgba(58, 44, 16, 0.92);
+  color: #ffd166;
+}
+
+.demo-presets button:focus-visible,
+.demo-panel button:focus-visible,
+.demo-paints button:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+.demo-paints {
+  position: absolute;
+  right: 1rem;
+  bottom: 2.6rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.demo-paints button {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.demo-paints button[aria-pressed="true"] {
+  border-color: #ffb224;
+  box-shadow: 0 0 0 2px rgba(255, 178, 36, 0.35);
+}
+
+.demo-panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: min(22rem, calc(100% - 2rem));
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.8rem;
+  background: rgba(13, 17, 23, 0.9);
+}
+
+.demo-panel h2 {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.demo-panel-kind {
+  margin: 0;
+  color: #ffd166;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.demo-panel-state {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.demo-panel-state[data-state="active"] {
+  border-color: #7cc4ff;
+  color: #7cc4ff;
+}
+
+.demo-panel-state[data-state="done"] {
+  border-color: #6fcf97;
+  color: #6fcf97;
+}
+
+.demo-panel-state[data-state="blocked"] {
+  border-color: #ef6f6c;
+  border-style: dashed;
+  color: #ef6f6c;
+}
+
+.demo-muted {
+  margin: 0.3rem 0 0;
+  color: #9aa7b6;
+  font-size: 0.85rem;
+}
+
+.demo-foot {
+  padding: 0.6rem 1.2rem 1rem;
+}
+
+.demo-attribution {
+  margin-top: 0.5rem;
+  color: #9aa7b6;
+  font-size: 0.82rem;
+}
+
+.demo-attribution summary {
+  cursor: pointer;
+  color: #c5cfdb;
+}
+
+.demo-attribution a {
+  color: #7cc4ff;
+}
+
+.demo-attribution p {
+  max-width: 70rem;
+  margin: 0.4rem 0 0;
+}

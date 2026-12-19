@@ -1,0 +1,14 @@
+{
+  "name": "@garage-twin/pack-compiler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compilador y validador del Vehicle Pack v0.1 de GarageTwin (TypeScript puro, sin dependencias externas)",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.ts\""
+  }
+}

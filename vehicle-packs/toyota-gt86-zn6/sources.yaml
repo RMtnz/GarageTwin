@@ -1,0 +1,630 @@
+# Registro de fuentes del Vehicle Pack GT86 ZN6
+# review_level: metadata_and_snippets = localizada y revisada solo en metadatos/fragmentos;
+#               full_text = PDF completo revisado; none = no revisada.
+schema: garage-twin/sources@0.2
+accessed: "2026-12-16"
+policy: "Solo fuentes primarias oficiales o documentación del usuario con origen trazable pueden ascender un dato crítico a verified."
+
+sources:
+  - id: S-001
+    type: owner_manual
+    title: "Toyota 86/GT86 Owner's Manual (OM18058E)"
+    publisher: Toyota Europe
+    edition: "5/2015-7/2016"
+    market: Europa
+    language: en
+    url: "https://myportalcontent.toyota-europe.com/Manuals/toyota/86_OM_EE_OM18058E.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "Edición de referencia; no coincide necesariamente con la unidad. Verificar edición exacta antes de citar páginas."
+
+  - id: S-002
+    type: owner_manual
+    title: "Toyota 86/GT86 Manual del propietario (OM18062S)"
+    publisher: Toyota Europe
+    edition: "5/2015-7/2016"
+    market: Europa
+    language: es
+    url: "https://myportalcontent.toyota-europe.com/Manuals/toyota/86_OM_ES_OM18062S.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "Edición de referencia en español; verificar edición exacta de la unidad."
+
+  - id: S-003
+    type: press_kit
+    title: "The 2017 Toyota GT86 - press kit"
+    publisher: Toyota Europe Newsroom
+    edition: "Enero 2017"
+    market: Europa
+    language: en
+    url: "https://newsroom.toyota.eu/download/284772/2017toyotagt86en.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: partial
+    notes: "Especificaciones generales de gama 2017: motor FA20, 1.998 cc, 147 kW/200 DIN hp a 7.000 rpm, 205 Nm a 6.400-6.600 rpm, 6MT/6AT. No usar como manual de taller."
+
+  - id: S-004
+    type: press_release
+    title: "Toyota GT86 full release WLTP"
+    publisher: Toyota GB Media
+    edition: "Marzo 2021"
+    market: "Reino Unido"
+    language: en
+    url: "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599217612200312MGT86fullreleaseWLTP.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: partial
+    notes: "Mercado UK. Nota de prensa con especificaciones de gama (197 bhp/147 kW, 205 Nm; frenos 294/290 mm). Contraste, no manual de servicio."
+
+  - id: S-005
+    type: maintenance_schedule
+    title: "Maintenance Schedule - Europe 15,000 km / 10,000 miles"
+    publisher: Toyota-tech.eu
+    edition: "Calendario con GT86 FA20 ZN6; producción 2012/03 a 2019/03"
+    market: Europa
+    language: en
+    url: "https://www.toyota-tech.eu/MS/PDFS/77f43d0283004787a8f2b905e8669332.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: "Incluye GT86 FA20 (2.0 Boxer) ZN6. Nota al pie 8 revisada en fragmento: sustituir aceite y filtro al aparecer el recordatorio y, en todo caso, tras 12 meses o 15.000 km. El manual del propietario aplicable OM18092S (S-012), p. 383, remite igualmente al plan de mantenimiento del «Manual de servicio de Toyota» / «Manual de Garantía de Toyota» sin dar cifras ni intervalos; S-005 sigue como candidato (producción 2012/03–2019/03) y hay que confirmar su edición y aplicabilidad a la unidad."
+
+  - id: S-006
+    type: maintenance_guide
+    title: "2017 Toyota 86 Maintenance Guide"
+    publisher: Toyota EE. UU.
+    edition: "2017"
+    market: "Estados Unidos"
+    language: en
+    url: "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-1786/pdf/T-MMS-1786.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "Solo EE. UU. Ejemplo de intervalo distinto (7.500 millas/7,5 meses). No aplicar a unidades europeas sin confirmación."
+
+  - id: S-007
+    type: recall_notice
+    title: "Safety Recall 18V-772 Remedy Notice (Toyota J02)"
+    publisher: NHTSA / Toyota
+    edition: "2018"
+    market: "Estados Unidos"
+    language: en
+    url: "https://static.nhtsa.gov/odi/rcl/2018/RCMN-18V-772-0191.pdf"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "Solo EE. UU.: ciertos Scion FR-S 2013, sustitución de resortes de válvulas. No implica afectación de un GT86 europeo. Comprobar campañas por VIN/mercado."
+
+  - id: S-008
+    type: oem_portal
+    title: "Toyota Technical Information Portal (toyota-tech.eu)"
+    publisher: Toyota
+    edition: "Acceso online"
+    market: Europa
+    language: multi
+    url: "https://www.toyota-tech.eu/"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: null
+    notes: "Vía prevista para obtener manual de servicio, diagramas, boletines y datos oficiales. El acceso y el contenido exacto están por confirmar."
+
+  - id: S-009
+    type: owner_manual
+    title: "Toyota 86/GT86 Manual del propietario (OM18075S)"
+    publisher: Toyota Europe
+    edition: "OM18075S (86_ES; PDF de 560 pág., metadatos 2016-07)"
+    market: Europa
+    language: es
+    url: "Local: documento aportado por el usuario (86_OM_Spanish_OM18075S.pdf); sin URL pública confirmada"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: false
+    notes: >-
+      Manual del propietario oficial de Toyota Europe en español aportado por el
+      usuario (membrete en todas las páginas: «86_ES (OM18075S)»). Año 2019
+      confirmado por el usuario (2026-12-15): esta edición (metadatos 2016-07,
+      560 pág.) es la edición 2016–2017, anterior a la unidad; NO aplicable a la
+      unidad. Sus datos se conservan como referencia histórica de la edición
+      anterior. La edición aplicable localizada para la unidad es OM18092S
+      (S-012; 584 pág.; edición española desde 10/2017), que la sustituye como
+      referencia normativa; S-009 mantiene valor histórico. Verificado en
+      el texto: p. 357 remite al plan de mantenimiento y al «Manual de servicio de
+      Toyota» / «Manual de Garantía de Toyota» sin dar cifras; p. 361 material
+      para comprobar y añadir aceite («Toyota Genuine Motor Oil» o equivalente,
+      trapo/toallita y embudo solo para añadir; no cubre el cambio de aceite ni
+      de filtro); p. 366 diagramas de colocación del gato delantero y trasero
+      (imágenes) y p. 367 advertencias de elevación (superficie sólida, plana y
+      nivelada; gato hidráulico y/o soportes de gato; no usar el gato suministrado
+      con el vehículo; nunca bajo el vehículo sostenido solo por el gato; no
+      arrancar con el vehículo levantado; freno de estacionamiento accionado y
+      palanca en P (AT) o R (MT); no levantar con alguien dentro); pp. 369–370
+      comprobación del nivel (terreno nivelado, motor caliente y apagado, esperar
+      más de 5 minutos; limpiar la varilla, reintroducirla completamente y leer
+      ambos extremos usando la medición inferior) y añadido poco a poco del mismo
+      tipo (Low→Full 1,0 L; embudo limpio); pp. 528–529 aceite de calidad API SL /
+      SM «Energy-Conserving», SN «Resource-Conserving» o ILSAC multigrado; SAE
+      0W-20 de fábrica (preferido; mejor economía y arranque en frío) y SAE 5W-30
+      como alternativa si no hay 0W-20, volviendo a 0W-20 en el siguiente cambio;
+      capacidades de referencia (purgar y rellenar) 5,4 L con filtro y 5,2 L sin
+      filtro (también en p. 560); p. 371 consumo de aceite (factores) y
+      advertencias de residuos (no tirar aceite ni filtros en basura doméstica,
+      alcantarillado ni suelo; reciclaje por concesionario/taller Toyota, estación
+      de servicio o almacén de partes; piel con agua y jabón; fuera del alcance de
+      niños); par de tuercas de rueda 120 N·m (12,2 kgf·m, 89 lbf·pie) en pp. 491,
+      495 y 536. NO contiene: filtro de aceite, tapón de vaciado, pares de
+      tapón/filtro/unión, procedimiento de cambio de aceite y filtro, ni
+      procedimiento de reinicio del recordatorio de mantenimiento (no existe tal
+      recordatorio; los «indicadores recordatorios de servicio» de p. 228 son
+      testigos del panel y el «límite» de pp. 247–248 es el visualizador de
+      fuerzas G). No aplicable a la unidad 2019 (edición 2016–2017 anterior);
+      ver nota inicial. Referencia histórica: la edición aplicable localizada es
+      OM18092S (S-012).
+
+  - id: S-010
+    type: parts_catalog
+    title: "GT86 ZN6 ALE8 FA20 HI MTM 6F LHD EUR — Parts List and Exploded Views"
+    publisher: "Catálogo de piezas aportado por el usuario (PDF; metadatos: autor rowson, 2015-05-30)"
+    edition: "2012–2015 · EUR · LHD · 6MT (6F) · 382 pág."
+    market: "Europa (LHD)"
+    language: en
+    url: "Local: documento aportado por el usuario (PartsList.pdf)"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "No aplicable a la unidad 2019 6AT; solo pista de nomenclatura y números de pieza candidatos: 15601 SU00300311 FILTER SUB-ASSY, OIL (p. 363); 15600A SU00300302 UNION(FOR OIL FILTER) (p. 364); 12101A SU00302194 PLUG(FOR OIL PAN DRAIN) y 12101B SU00302159 GASKET(FOR OIL PAN DRAIN PLUG) (p. 334). Registrados en vehicle.yaml como aproximaciones de identificación no verificadas (ADR-0014): usables en simulación con aviso y no usables en el taller real; pendiente confirmar su fidelidad con catálogo oficial."
+
+  - id: S-011
+    type: service_manual
+    title: "2020 Subaru BRZ Service Manual (G4470BE)"
+    publisher: Subaru
+    edition: "2020"
+    market: "Estados Unidos (Subaru BRZ)"
+    language: en
+    url: "Local: documento aportado por el usuario (2020_BRZ_Service_Manual_G4470BE_V1.pdf)"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: "Manual de servicio del Subaru BRZ 2020: otro modelo y otro año; no aplicable al GT86 ZN6 europeo 2019. Solo referencia; no usar para valores críticos. El mismo documento figura como S-011 en el pack toyota-gt86-zn6 y como S-011 en el pack subaru-brz-zc6-2020: sin transferencia de datos; la cita cruzada se hace siempre por pack_id + source_id (subaru-brz-zc6-2020/S-011 frente a toyota-gt86-zn6/S-011). No es fuente aplicable a la unidad GT86; no se renumera la fuente."
+
+  - id: S-012
+    type: owner_manual
+    title: "Toyota 86/GT86 Manual del propietario (OM18092S)"
+    publisher: Toyota Europe
+    edition: "OM18092S (86_ES; PDF de 584 pág.; metadatos 2017-11-24; edición española desde 10/2017)"
+    market: "Europa (España)"
+    language: es
+    url: "Local: documento aportado por el usuario (2017-toyota-gt86-owners-manual.pdf); sin URL pública confirmada"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Manual del propietario oficial de Toyota Europe en español aportado por el
+      usuario (membrete «86_ES (OM18092S)» en las 584 páginas; 13,64 MB;
+      metadatos del PDF con fecha de creación 2017-11-24; el manual no declara
+      año ni edición en su texto). La vigencia «edición española desde 10/2017»
+      es solo una pista de catálogo de terceros (en.toyota-club.eu: «valid from
+      10/2017», el mismo código OM18092S con 584 pág. etiquetado «from 2017»;
+      carmanualsonline.info lo asocia también al MY 2018 en español); ninguna de
+      esas webs es fuente oficial ni se registra como fuente. No hay
+      confirmación oficial de aplicabilidad de OM18092S al MY2019 ni a la
+      unidad española 2019, y no se ha localizado edición española posterior. Se
+      mantiene applies_to_unit: true como «mejor edición oficial localizada y
+      aplicable a los datos de nivel propietario», con la reserva de
+      aplicabilidad P2-1 visible (informe del Verificador de 2026-12-15,
+      docs/reviews/2026-12-15-g0-revision-om18092s.md): debe reverificarse si
+      aparece una edición española posterior o una fuente oficial que contradiga
+      la aplicabilidad, y la edición debe confirmarse por vía alternativa a la
+      del manual físico, porque la ficha de la unidad (S-013) indica
+      «Owner's manual: Without». Resumen de lo verificado en el texto completo
+      (paráfrasis; no se reproduce el manual): p. 383 «Requisitos de mantenimiento»: el plan de
+      mantenimiento se consulta en el «Manual de servicio de Toyota» o el
+      «Manual de Garantía de Toyota»; no da cifras ni intervalos. pp. 387–390
+      precauciones generales para tareas DIY; p. 388: para comprobar el nivel de
+      aceite se cita aceite de motor Toyota genuino o equivalente, trapo o
+      toallita y embudo (solo para añadir); no cubre el cambio de aceite ni de
+      filtro. p. 393 «Colocación del gato hidráulico»: diagramas delantero y
+      trasero (imágenes; no detalla por texto puntos de soporte con soportes de
+      gato). p. 394 advertencias de elevación: seguir las instrucciones del
+      gato; no usar el gato suministrado con el vehículo; nunca poner el cuerpo
+      bajo el vehículo sostenido solo por el gato; usar gato hidráulico y/o
+      soportes de gato en superficie sólida, plana y nivelada; no arrancar el
+      motor con el vehículo sujeto por el gato; detener en terreno nivelado y
+      estable, con el freno de estacionamiento firmemente accionado y la palanca
+      en P (transmisión automática) o R (transmisión manual); colocar el gato en
+      el punto designado; no levantar con alguien dentro; no poner objetos
+      encima ni debajo del gato; espacio suficiente alrededor. p. 396
+      comprobación del nivel de aceite: motor a temperatura de funcionamiento y
+      apagado, terreno nivelado, esperar más de 5 minutos; sacar la varilla con
+      un trapo, limpiarla, reintroducirla por completo, sacarla y leer; mirar
+      ambos lados y usar la medición inferior (reiterado en p. 554). p. 397
+      adición de aceite: si el nivel está bajo o cerca de bajo, añadir aceite
+      del mismo tipo que ya contiene el motor (tipo según p. 554); cantidad
+      Low→Full 1,0 L; embudo limpio; abrir la tapa girando a la izquierda y
+      cerrarla girando a la derecha. p. 398 consumo de aceite (factores: motor
+      nuevo, aceite de baja calidad o viscosidad inadecuada, altas rpm/carga,
+      ralentí prolongado o tráfico) y residuos: el aceite usado puede causar
+      problemas de piel (lavar con agua y jabón); desechar aceite y filtros solo
+      de forma segura y aceptable; no tirarlos en la basura doméstica, el
+      alcantarillado ni el suelo; contactar con concesionario o taller Toyota u
+      otro profesional, estación de servicio o almacén de piezas para reciclaje;
+      mantener fuera del alcance de niños. p. 554 calidad válida para 0W-20 y
+      5W-30: API SL «Energy-Conserving», SM «Energy-Conserving», SN
+      «Resource-Conserving» o ILSAC multigrado; capacidades de referencia (purga
+      y llenado): 5,2 L sin filtro y 5,4 L con filtro (nota al pie: esperar más
+      de 5 minutos y comprobar la varilla); p. 584 (tarjeta trasera) repite 5,2
+      L sin filtro y 5,4 L con filtro. p. 555 viscosidad recomendada: de fábrica
+      SAE 0W-20 (preferido); si no hay 0W-20 puede usarse SAE 5W-30, pero se debe
+      volver a 0W-20 en el siguiente cambio de aceite. p. 562 neumáticos
+      205/55R16 91V, 215/45R17 87W y T135/80D16 101M; presión en frío 240 kPa
+      (2,4 bar, 35 psi); recambio compacto 420 kPa; llantas 16×6,5J, 17×7J,
+      17×7,5J y 16×4T; par de apriete de las tuercas de rueda 120 N·m (cita
+      principal p. 562, apartado «Neumáticos y ruedas», carácter general; p. 518
+      solo como corroboración de la variante con neumático de repuesto compacto,
+      que no es el equipo de la unidad: Spareless + repair kit según S-013;
+      P3-4). pp. 560–561 líquido de embrague (p. 560) y de frenos (p. 561):
+      mismo tipo SAE J1703 / FMVSS No.116 DOT 3 o SAE J1704 / FMVSS No.116
+      DOT 4.
+      p. 372 única mención a Brembo: limpieza de pinzas pintadas (sin datos de
+      servicio de frenos). NO contiene (comprobado en el texto completo): filtro
+      de aceite, tapón de vaciado, juntas, pares de tapón/filtro/unión,
+      herramientas específicas del cambio de aceite (SST, vasos, torquímetro),
+      secuencia del cambio de aceite y filtro, puntos de soporte con soportes de
+      gato ni procedimiento de recordatorio de mantenimiento (no existe el
+      «recordatorio de mantenimiento»: el «visualizador de mantenimiento del
+      límite» de pp. 274–275 es el visualizador de fuerzas G, y los
+      «indicadores recordatorios de servicio» del índice, p. 574 → p. 254, son
+      testigos del panel). Dictamen G0 del Verificador de 2026-12-15
+      (docs/reviews/2026-12-15-g0-revision-om18092s.md): S-012 PASS con P3-1
+      (página del embrague corregida a pp. 560–561) y P3-4 (p. 562 como cita
+      principal del par de tuercas); aplicabilidad a la unidad 2019 PARTIAL con
+      riesgo residual P2-1; las 9 especificaciones de S-012 se promovieron a
+      verified con conditions y reserva P2-1 en vehicle.yaml.
+
+  - id: S-013
+    type: vehicle_build_sheet
+    title: "Toyota Techdoc Vehicle Summary — unidad del usuario (GT86 ZN6, 6AT, Brembo)"
+    publisher: Toyota (Techdoc)
+    edition: "Consulta local 2026-12-15; resumen de especificaciones de la unidad (3 pág.)"
+    market: "Unidad del usuario (España, año 2019 declarado)"
+    language: en
+    url: "Local privado: documento aportado por el usuario (no se copia al repositorio porque contiene el VIN)"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Ficha de especificaciones de la unidad descargada de Toyota Techdoc el
+      2026-12-15 (3 páginas, inglés). Documento local privado: no se copia al
+      repositorio ni se versiona porque contiene el VIN en el cuerpo y en el
+      nombre de archivo; el VIN no se transcribe en ningún archivo del pack.
+      Datos confirmados (paráfrasis de la ficha): modelo GT86, código ZN6;
+      transmisión automática de 6 velocidades (palanca y pomo de cuero, «6at»);
+      frenos de rueda delanteros y traseros Brembo; neumáticos y llantas
+      215/45R17 7.5J de aluminio de verano; diferencial autoblocante (LSD);
+      VSC, ABS, HAC, TPWS; Euro 6d-TEMP con OBD; cierre inalámbrico con smart
+      entry y arranque por botón (push); volante de cuero con mandos de audio y
+      levas; faros LED (2), luz diurna LED y faros antiniebla delanteros;
+      spoiler trasero (sin spoiler delantero); aire acondicionado automático de
+      2 zonas; pantalla de información múltiple TFT de 4,2"; control de
+      crucero; asientos de tela sin calefacción; asiento trasero abatible;
+      ISOFIX + anclaje superior; paquete de clima frío Europa; paquete de
+      destino «Germany, italy» (dato literal, no se infiere mercado de
+      matriculación); velocímetro km/h; ajuste de faros para modelo LHD; salida
+      de escape doble; depósito de lavaparabrisas de 4,5 L; equipo de audio sin
+      unidad principal («Headunitless 6sp w/cover», dato literal, sin
+      interpretar); sin rueda de repuesto (Spareless + kit de reparación);
+      herramientas de instalación de planta básicas + kit de reparación. Dato
+      literal adicional (pág. 3): «Owner's manual: Without» (sin manual del
+      propietario a bordo; P3-3), lo que condiciona la confirmación de la
+      edición OM18092S por vía alternativa (Toyota España, portal del
+      propietario o documentación de entrega). La ficha NO indica fecha de
+      producción: no se infiere un año distinto del declarado por el usuario
+      (2019). Dictamen G0 del Verificador de 2026-12-15: S-013 PASS (privacidad
+      PASS, sin VIN ni nombre de archivo del Techdoc en el pack).
+
+  - id: S-014
+    type: service_manual
+    title: "Manual de reparación 86 en español (RM2098)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "Publicación RM2098 (pubId M4-M3W8Bxx4OuExTrWlV; altPubId RM2098), «03/2012 → …»; 2.625 temas HTML + toc.json + manifest.topics.json; variantes de fecha en los temas (p. ej. 201203–201903 y 201903; también 201203–201606, 201203–201703)"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/RM2098-ES/ (toc.json, manifest.topics.json, topics/rm*.html)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      Alcance de la revisión (review_level: metadata_and_snippets;
+      full_text_reviewed: false): esta entrada cubre la publicación completa
+      (2.625 temas); de ella solo se han revisado a texto completo tres temas
+      (RM1000000011C43, RM100000001IGGK y RM1000000011BNH), registrados con
+      alcance acotado en S-020 (review_level: full_text, applies_to_unit: true
+      solo para esos tres temas). El resto de la publicación se conoce solo por
+      metadatos del índice y NO se ha revisado: por eso S-014 sigue con
+      applies_to_unit: pending (dictamen QA de 2026-12-17, §7.0/§7.2; hallazgo
+      P2-01 del dictamen de resolución freno/palanca). S-014 queda citada solo
+      en specs no verificadas y en el texto de origin de las specs promovidas.
+      Manual de reparación oficial de Toyota Europe en español, descargado de
+      toyota-tech.eu el 2026-12-16 (20:20–23:04 CET) con la cuenta y suscripción
+      personal del usuario (dos tramos de una hora; «Válido hasta 2026-12-16
+      23:04»). Procedencia: toyota-tech.eu, suscripción personal del usuario.
+      Licencia: uso personal del comprador; no publicar, no compartir, no
+      redistribuir (condiciones de Toyota TechDoc). Mientras el repositorio
+      contenga estos documentos (biblioteca-privada/) no es distribuible; en el
+      pack solo entran resúmenes propios y citas con localización (regla 6 de
+      AGENTS.md), nunca los HTML ni las imágenes. Aplicabilidad a la unidad
+      (GT86 ZN6 europeo, 6AT, producción 9-ene-2019 según decodificación del VIN
+      en TechDoc registrada en docs/06-documentacion-gt86.md; sin VIN): la
+      publicación abarca «03/2012 → …» y cada tema lleva variante de fecha
+      (term-date-from / term-date-to en el HTML y título entre paréntesis en
+      toc.json). La regla de aplicabilidad por rango de fechas es una regla
+      inferida de los metadatos term-date-from/to; no está documentada en el
+      manual capturado (el tema de introducción «CÓMO USAR ESTE MANUAL»,
+      rm1000000011bne, no contiene regla de fechas ni de VIN; «fecha de
+      producción» no aparece en los 2.625 temas; revisión QA 2026-12-17 §4.9).
+      Dictamen QA de 2026-12-17: variante (201203–201903) = RM1000000011C43
+      aceptada para la unidad con reserva P3 (fecha de producción no verificable
+      por QA; no es confirmación de Toyota por VIN); la variante (201903) =
+      RM100000001IGGK queda como referencia. Temas revisados a texto completo (paráfrasis; no se reproduce el
+      manual): (1) «ACEITE Y FILTRO DE ACEITE > SUSTITUCIÓN», variante
+      201203–201903, tema RM1000000011C43
+      (biblioteca-privada/GT86/RM2098-ES/topics/rm1000000011c43.html; term-date-from
+      201203, term-date-to 201903; pub-id del HTML RM2090S): precaución de
+      contacto con aceite usado; procedimiento: extraer tapón de llenado, sacar
+      el tapón de drenaje del cárter y vaciar en un recipiente, limpiar e
+      instalar el tapón con junta nueva (42 N*m / 425 kgf*cm / 31 ft.*lbf);
+      limpiar la superficie de instalación y extraer el subconjunto del filtro
+      con SST 09228-22020; extraer la unión del filtro; instalar la unión
+      (45 N*m / 459 kgf*cm / 33 ft.*lbf); limpiar el interior de la superficie
+      de instalación, aplicar una fina capa de aceite a la goma de sellado del
+      filtro nuevo, apretar a mano con cuidado de no dañar la goma y apretar con
+      SST 09228-22020 a 14 N*m (143 kgf*cm, 10 ft*lbf); añadir aceite nuevo y
+      colocar el tapón de llenado (API SL «energy-conserving», SM
+      «energy-conserving», SN «resource-conserving» o ILSAC multigrado, SAE
+      0W-20 / 5W-30); capacidades estándar: 5,4 L con filtro, 5,2 L sin filtro,
+      6,3 L en seco; arrancar el motor y comprobar que no haya fugas en el punto
+      de conexión del conjunto del filtro; comprobar el nivel de aceite (remite
+      a otro tema). (2) Mismo título, variante 201903, tema RM100000001IGGK
+      (topics/rm100000001iggk.html; term-date-from 201903): procedimiento y
+      valores idénticos a (1) salvo que el grado de aceite añade «SN PLUS
+      "resource-conserving"*» con nota «*: Disponible según el destino» y textos
+      de paso ligeramente distintos. (3) «INSTRUCCIONES DE REPARACIÓN > PUNTOS
+      DE ELEVACIÓN Y DE SUJECIÓN DEL VEHÍCULO», tema RM1000000011BNH
+      (topics/rm1000000011bnh.html; term-date-from 201203, sin term-date-to;
+      section-name INTRODUCCIÓN): observaciones de elevación (vehículo sin carga;
+      nunca elevar un vehículo cargado; al extraer piezas pesadas el centro de
+      gravedad cambia y hay que usar contrapeso o gato de transmisión; en
+      elevación a 4 puntos, seguir el manual del elevador, no dañar neumáticos ni
+      ruedas y usar calzos; con gato y soportes de seguridad: superficie llana,
+      calzos siempre, soportes con protecciones de goma, aplicar el gato y los
+      soportes exactamente en las posiciones especificadas —que remite a la
+      ilustración, no descritas por texto—, nunca trabajar con el vehículo
+      sostenido solo por el gato, apoyar en soportes; indicaciones de calzado
+      según qué ruedas se eleven; para brazo oscilante y para plataforma:
+      protecciones de goma, centro de gravedad sobre el elevador, bloquear
+      brazos, elevar hasta despegar las ruedas y comprobar estabilidad; bloques
+      de goma en la posición A de la ilustración). Las posiciones concretas de
+      gato y soportes NO constan por texto en el tema: están en las ilustraciones
+      (localizadas y revisadas visualmente el 2026-12-17 —D103831E01,
+      D105260E01, D105083E02, D105261E01—, sin reproducirlas en el pack; uso
+      interno; las imágenes referenciadas por los temas están capturadas en
+      biblioteca-privada/GT86/_assets/RM/, con rutas remotas en el HTML). Sus
+      posiciones están registradas en la spec
+      lift.support_points.jack_stand_locations_rm2098, promovida a verified el
+      2026-12-17 tras la re-auditoría de QA favorable (condiciones CP-01…CP-06;
+      docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md);
+      la elevación sigue sujeta a los gates del procedimiento; el pack está
+      validated / executable: true desde la promoción controlada de 2026-12-17
+      (veredicto separado favorable de QA). CONTRADICCIÓN RESUELTA (dictamen QA de 2026-12-17):
+      el tema RM1000000011BNH indica que, antes de elevar con gato, se suelte el
+      freno de estacionamiento y se coloque la palanca en N; OM18092S p. 394
+      (S-012, verified) exige freno de estacionamiento firmemente accionado y
+      palanca en P (6AT) o R (6MT). Ambas fuentes son oficiales de Toyota
+      Europe; el dictamen de resolución
+      (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md)
+      decide que en el simulador rige OM18092S p. 394 con calzos obligatorios y
+      que la instrucción del RM no se adopta en este escenario; la discrepancia
+      se conserva como rastro en la spec deprecated
+      lift.parking_brake_rm2098_conflict. Dictamen QA
+      de 2026-12-17 (docs/reviews/2026-12-17-reevaluacion-g0-gt86-biblioteca-techdoc.md):
+      promovidas a verified 8 specs del cambio de aceite y filtro de esta fuente
+      con condiciones C-01…C-07 (pares, capacidad en seco con C-05, SST, junta
+      nueva, lubricación de la goma y secuencia con C-06), que citan como fuente
+      S-020 (alcance acotado a los tres temas revisados); dictamen de resolución
+      freno/palanca de 2026-12-17
+      (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md):
+      lift.rm2098_lift_precautions reescrita y promovida a verified (cita
+      S-020); lift.parking_brake_rm2098_conflict pasa a deprecated; sigue
+      unverified engine.oil.quality_sn_plus_rm2098 (variante 201903, no
+      aplicable; cita S-014).
+      Otras notas de la captura: el visor referencia las imágenes con rutas
+      remotas /api/assets/raw/... (no reescritas); RM2098-ES es la edición en
+      español; no confundir con RM2760U (EE. UU., no oficial), con S-011 (BRZ
+      2020) ni con S-010 (catálogo 2012–2015 6MT EUR).
+
+  - id: S-015
+    type: service_manual
+    title: "Nuevas características del vehículo 86 en español (NCF)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "Publicación NCF-ES, «03/2012 → …» (pubId 1S3E3HIBNu8p0_DQ2IAg); 312 temas HTML + toc.json + manifest.topics.json"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/NCF-ES/ (toc.json, manifest.topics.json, topics/)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      «Nuevas características del vehículo» de Toyota Europe en español,
+      descargada de toyota-tech.eu el 2026-12-16 con la cuenta y suscripción
+      personal del usuario. Uso personal; no publicar, no compartir, no
+      redistribuir; en el pack solo resúmenes y citas con localización. Contenido
+      técnico NO revisado todavía: no se ha extraído ningún dato para el pack.
+      Aplicabilidad a la unidad pendiente de dictamen QA. El enum sourceType del
+      esquema v0.1 no tiene un valor específico para NCF; se registra como
+      service_manual (valor más próximo) y se deja anotado para revisión de
+      esquema por el Arquitecto.
+
+  - id: S-016
+    type: service_manual
+    title: "86 Diagrama de conexiones eléctricas (EWD EM2098)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "EM2098 (pub EM2090S; revisiones EM2090S…EM2098S, 201203→201903; pubId TFpV620BzukP_x0MUs0e); 485 SVG (458 en sys/ + 27 en rout/) + manifest.ewd.json + title-system.xml + title-routing.xml"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/EWD-EM2098/ (sys/, rout/, manifest.ewd.json, title-system.xml, title-routing.xml)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      Diagrama de conexiones eléctricas oficial de Toyota Europe en español,
+      capturado el 2026-12-16 (22:28–22:35 CET) con la cuenta y suscripción
+      personal del usuario; el contenido se obtuvo del visor antiguo de
+      toyota-tech.eu usando la misma sesión (la SPA oficial devolvía error 500).
+      Uso personal; no publicar, no compartir, no redistribuir; las figuras SVG
+      no se copian al pack. Contenido NO revisado todavía: no se ha extraído
+      ningún dato (ni diagramas ni rutas de cableado) para el pack. Aplicabilidad
+      a la unidad pendiente de dictamen QA. Relevante para el diagnóstico
+      (p. ej. P0301) cuando QA y el Ingeniero de Diagnóstico OBD lo soliciten.
+
+  - id: S-017
+    type: service_manual
+    title: "Manual de reparación de daños por colisión de la carrocería del 86 (BRM BM2098)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "BM2098 en español (pubId mgCb6G0BAosMpxNaApb6); 84 temas HTML + toc.json + manifest.topics.json; 400 imágenes en biblioteca-privada/GT86/_assets/BRM/"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/BRM-ES/ (toc.json, manifest.topics.json, topics/)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      Manual de reparación de daños por colisión de la carrocería (Body Repair
+      Manual) oficial de Toyota Europe en español, capturado el 2026-12-16
+      (22:38–22:53 CET) con la cuenta y suscripción personal del usuario. Uso
+      personal; no publicar, no compartir, no redistribuir; las imágenes no se
+      copian al pack. Contenido técnico NO revisado todavía: no se ha extraído
+      ningún dato para el pack. Aplicabilidad a la unidad pendiente de dictamen
+      QA.
+
+  - id: S-018
+    type: service_manual
+    title: "Hoja de datos de servicio del 86 (SDS SM2098)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "SM2098 (pubId TH9vPXABfq-9i3BsqbzM), ASI–2017/03–2019/03–; texto visible del periodo 2012/03–2017/03 en tres .txt (7.622 caracteres); imágenes y demás periodos no capturados"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/SDS-ES/ (SM2098_sds_periodo1.txt, SM2098_sds_periodo2.txt, SM2098_sds_periodo3.txt)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      Hoja de datos de servicio oficial de Toyota Europe en español, abierta en
+      toyota-tech.eu el 2026-12-16 (22:20–22:27 CET) con la cuenta y suscripción
+      personal del usuario. Uso personal; no publicar, no compartir, no
+      redistribuir. Limitación importante: solo se capturó el texto visible del
+      periodo 2012/03–2017/03 (los clics en las pestañas de periodo no cambiaron
+      el contenido) y las imágenes no se capturaron; por tanto cubre
+      2012/03–2017/03, anterior a la unidad (producción 9-ene-2019), y su
+      aplicabilidad a la unidad queda pendiente de dictamen QA (no aplicar sin
+      confirmar el periodo). Contenido técnico NO revisado todavía.
+
+  - id: S-019
+    type: recall_notice
+    title: "Boletines (TSB) del Toyota GT86: índice TechDoc de 203 boletines, 9 PDF y 1 CAB capturados"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "Índice TechDoc categoría ES consultado el 2026-12-16 (203 boletines: título, fecha y número de pieza); capturados 9 de los 203 PDF (BE-3008_IR, CP-0020T-0215_IR, EG-0002T-0113_IR, EG-0003T-0113_IR, EG-0021T-0215_IR, EG-0113T-1115_IR, EG-4103_IR, PD-2008R2_IR, S-5113_IR) y el texto visible del CAB 18SMD-105; 194 PDF sin descargar"
+    market: "Europa (categoría ES de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/BL-TSB/ (indice-tsb.json, indice-tsb.tsv, pdf/, cab/18SMD-105.txt)"
+    accessed: "2026-12-16"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: pending
+    notes: >-
+      Índice de boletines técnicos (TSB) que Toyota TechDoc lista para el GT86
+      (Tipo de modelo GT86, Tipo de publicación Boletines, categoría ES),
+      capturado el 2026-12-16 (22:53–22:54 CET) con la cuenta y suscripción
+      personal del usuario, junto con 9 PDF de los 203 y el texto visible del
+      boletín CAB 18SMD-105 (sustitución del muelle de válvula del motor; TechDoc
+      lo muestra como contenido HTML, no como PDF). Uso personal; no publicar, no
+      compartir, no redistribuir; los PDF no se copian al pack. Son boletines
+      técnicos, no campañas de seguridad: su contenido técnico NO se ha revisado
+      y no se extrae ningún dato para el pack; la posible afectación de la unidad
+      requiere comprobación por VIN en canal oficial (el VIN nunca entra en el
+      pack). El enum sourceType del esquema v0.1 no tiene un valor «boletín»; se
+      registra como recall_notice (tipo de aviso oficial más próximo) y se deja
+      anotado para revisión de esquema por el Arquitecto. Aplicabilidad a la
+      unidad pendiente de dictamen QA.
+
+  - id: S-020
+    type: service_manual
+    title: "RM2098-ES · temas revisados (RM1000000011C43, RM100000001IGGK, RM1000000011BNH)"
+    publisher: "Toyota (TechDoc, toyota-tech.eu)"
+    edition: "Publicación RM2098 (pubId M4-M3W8Bxx4OuExTrWlV; altPubId RM2098), temas revisados a texto completo: RM1000000011C43 (term-date-from 201203, term-date-to 201903), RM100000001IGGK (term-date-from 201903, sin term-date-to) y RM1000000011BNH (term-date-from 201203, sin term-date-to)"
+    market: "Europa (edición en español de Toyota TechDoc)"
+    language: es
+    locator: "biblioteca-privada/GT86/RM2098-ES/topics/rm1000000011c43.html; biblioteca-privada/GT86/RM2098-ES/topics/rm100000001iggk.html; biblioteca-privada/GT86/RM2098-ES/topics/rm1000000011bnh.html"
+    accessed: "2026-12-16"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Fuente de alcance acotado (patrón S-017 del BRZ) creada por el Archivista
+      el 2026-12-17 a instancia del dictamen de resolución freno/palanca
+      (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md,
+      §7.0/§7.2) y del dictamen de reevaluación G0-GT86 de 2026-12-17: son los
+      tres únicos temas de RM2098-ES revisados a texto completo (review_level:
+      full_text y full_text_reviewed: true son ciertos para estos tres temas).
+      La publicación completa (2.625 temas) sigue registrada en S-014 con
+      applies_to_unit: pending porque el resto no se ha revisado. Procedencia:
+      toyota-tech.eu, suscripción personal del usuario; licencia de uso
+      personal, no publicar, no compartir, no redistribuir; en el pack solo hay
+      resúmenes propios y citas con localización, nunca HTML ni imágenes.
+      Aplicabilidad a la unidad: los valores de los temas del cambio de aceite y
+      filtro son idénticos en las dos variantes y están promovidos a verified
+      (8 specs; dictamen de reevaluación de 2026-12-17, condiciones C-01…C-07);
+      la regla de aplicabilidad por variante es una regla inferida de los
+      metadatos term-date-from/to y NO está documentada en el manual capturado
+      (F-14); la fecha de producción de la unidad (9-ene-2019) procede de la
+      decodificación del VIN registrada en docs/06-documentacion-gt86.md, sin
+      VIN en el repositorio, y no es verificable por QA; no es una confirmación
+      de Toyota por VIN. El tema RM1000000011BNH aporta las precauciones de
+      elevación compatibles (lift.rm2098_lift_precautions, verified) y la
+      instrucción de soltar freno y palanca en N que el dictamen de 2026-12-17
+      NO adopta en el simulador (lift.parking_brake_rm2098_conflict,
+      deprecated); las posiciones concretas de gato y soportes solo constan en
+      sus ilustraciones, localizadas y revisadas visualmente el 2026-12-17 (sin
+      reproducirlas en el pack; uso interno); están registradas en la spec
+      lift.support_points.jack_stand_locations_rm2098, verified tras la
+      re-auditoría de QA de 2026-12-17 (condiciones CP-01…CP-06); la promoción
+      no habilita por sí sola la elevación: los pasos bajo el vehículo siguen
+      sujetos a los gates del procedimiento (estado protegido
+      vehicle.supported_on_jack_stands); el pack está validated / executable: true
+      desde la promoción controlada de 2026-12-17 (veredicto separado favorable
+      de QA).

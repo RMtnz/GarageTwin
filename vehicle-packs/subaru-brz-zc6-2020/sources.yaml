@@ -1,0 +1,738 @@
+# Registro de fuentes del pack de trabajo inicial (origen ADR-0007) subaru-brz-zc6-2020
+# Los IDs de fuente son locales a este pack (ver política).
+# Registro de fuentes del pack de trabajo inicial (origen ADR-0007) subaru-brz-zc6-2020.
+# Pasada T6 del Archivista (2026-12-15; en aquel momento pendiente de re-auditoría final de G0-BRZ, emitida con PASS el 2026-12-15):
+# aplicados el dictamen previo de QA de 2026-12-15
+# (docs/reviews/2026-12-15-dictamen-g0-lu2-precondiciones-quarantine.md) y la ADR-0011.
+# Estado: 7 fuentes (S-011…S-017); 24 specs = 15 verified (D-01…D-11, D-14, D-15, D-16 y la
+# nueva spec textual engine.oil.start_and_leak_check_preconditions) / 2 unverified (D-12, D-13) /
+# 0 quarantine / 7 deprecated (D-17…D-23, ADR-0011); S-016 conserva applies_to_unit: false.
+# Historial (2026-12-15): T1 de ADR-0009 (S-016, no oficial; dictamen QA T3);
+# T3 de ADR-0010 y dictamen QA T4 (S-017, extracto XF8S convalidado para D-16; re-auditoría
+# de seguimiento T3/T4: PASS con P3 y G0-BRZ-05 cumplido); dictamen previo de QA §2.1–§2.6:
+# D-14/D-15 verified, nueva spec de precondiciones verified, D-17…D-23 deprecated por ADR-0011.
+# Etiqueta actualizada a garage-twin/sources@0.2 en la migración al contrato v0.2 (ADR-0012 §9, 2026-12-15; migración auditada PASS). Estado actual: pack validated y procedimiento validated/executable: true tras la promoción controlada de 2026-12-15 (veredicto separado favorable de QA en docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md).
+schema: garage-twin/sources@0.2
+accessed: "2026-12-15"
+policy: >-
+  Política del pack de referencia subaru-brz-zc6-2020 (actualizada 2026-12-15):
+  los IDs de fuente son locales al pack y toda cita cruzada entre packs debe
+  indicar pack_id + source_id. No se importan fuentes del pack toyota-gt86-zn6
+  (incluidas las que allí tienen IDs S-010, S-012 o S-013); los IDs S-012,
+  S-013, S-014, S-015, S-016 y S-017 son locales a este pack y designan fuentes
+  propias. RM2760U no se usa con carácter general; únicas excepciones: la copia
+  local no oficial en la app t3Portal-GT86.app aportada por el usuario (S-016),
+  admitida solo en los términos acotados de la ADR-0009, y el registro de
+  alcance acotado S-017 derivado de S-016, admitido solo en los términos de la
+  ADR-0010 y del dictamen QA T4. Solo se admiten
+  fuentes con edición, mercado y localización trazables y, desde el
+  2026-12-15, fuentes oficiales del fabricante (Subaru / Subaru of America /
+  Subaru Japón) o abiertas; no se admiten espejos no autorizados, foros,
+  Scribd, ManualsLib ni copias no autorizadas.
+
+  Excepción de fuente aportada por el usuario (ADR-0009, 2026-12-15;
+  enmienda la regla 6 de AGENTS.md y esta política solo para este supuesto):
+  la app local t3Portal-GT86.app
+  (C:/Users/usuario/Documents/DATASET GT86/), copia local no oficial aportada
+  por el usuario derivada de documentación de servicio de Toyota (RM2760U, 86
+  MY 2017 EE. UU.; rip de TIS no autorizado según su propio readme), se
+  registra como S-016 y se admite solo como fuente no oficial aportada por el
+  usuario (etiqueta descriptiva user_provided_adaptation) en este pack,
+  exclusivamente como fuente no oficial para candidatos y notas de pendiente
+  (sus candidatos D-17…D-23 quedan deprecated por ADR-0011 y no se usan;
+  D-16 se respalda por S-017). Límites: no
+  se etiqueta como oficial; no se usa en pasos ejecutables, simulación,
+  checklist ni examen; uso interno/local, prohibida la redistribución,
+  publicación o comercialización; no se copia texto ni ilustraciones (solo
+  resúmenes originales, valores y citas breves con localización: doc ID,
+  sección/título y página si existe); la app permanece en DATASET GT86 y no se
+  copia a la biblioteca privada. Aplicabilidad al BRZ 2020: no (por defecto no
+  y así lo confirma el dictamen QA 2026-12-15); no cierra por sí sola el gate
+  S-02 ni la secuencia. El dictamen QA T3 de 2026-12-15
+  (docs/reviews/2026-12-15-auditoria-pivote-brz-nucleo-adr-0009.md)
+  admite la fuente condicionalmente en estos términos y pasa a quarantine los
+  candidatos en conflicto (D-17, D-18, D-19, D-20 y D-23); después, la
+  ADR-0011 (2026-12-15) pasa D-17…D-23 a deprecated conservando el rastro.
+
+  Excepción ADR-0010/T4 (2026-12-15; dictamen QA T4 favorable con
+  condiciones): las cuatro posiciones de apoyo con soportes de gato de XF8S
+  (ilustración D105260E01) y las reglas compatibles de §3(a)-(d), (f)-(h) y
+  §4(a)-(f) están convalidadas por el usuario para la spec
+  lift.support_points.jack_stand_locations_s016 y se registran en el registro
+  de alcance acotado S-017 (applies_to_unit: true solo para ese extracto);
+  S-016 conserva applies_to_unit: false y el resto de S-016 (XFN4 y candidatos
+  D-17…D-23, deprecated por ADR-0011 y no usados) sigue no aplicable.
+  Quedan excluidas la §3(e) (soltar el freno de
+  estacionamiento y palanca en N, que contradice S-012 p. 453/462) y las
+  posiciones A de §5 (D105261E01, solo contexto no convalidado). S-017 sigue
+  siendo fuente NO oficial aportada por el usuario (user_provided_adaptation);
+  uso interno/local, sin redistribución, publicación ni comercialización, sin
+  copiar texto ni ilustraciones; no es licencia ni autorización de Toyota.
+
+  La declaración del
+  usuario (2026-12-15) se registra como
+  declaración (no verificada de forma independiente ni asesoría legal) y no es
+  licencia ni autorización de Toyota; el readme de la app declara que el rip
+  se hizo sin permiso, discrepancia conservada en el expediente. Si el
+  Verificador no admite la fuente, S-016 queda solo como pista documental; si
+  el usuario obtiene RM2760U por vía oficial o documentación oficial
+  aplicable, S-016 pasa a deprecated conservando el rastro; si el usuario
+  obtiene documentación oficial Subaru aplicable con puntos de apoyo, S-017 y
+  la convalidación se sustituyen o revisan y S-016/S-017 pasan a deprecated
+  conservando el rastro (ADR-0010/T4 C13). El dictamen QA T3 clasificó
+  entonces en quarantine los candidatos en conflicto; la ADR-0011 (2026-12-15)
+  pasa D-17…D-23 a deprecated conservando el rastro. La única elevación es la
+  de la spec lift.support_points.jack_stand_locations_s016 por la vía acotada
+  ADR-0010/T4 (S-017), con el dictamen QA T4 favorable.
+
+  Sin fuente adecuada y sin dictamen favorable del Verificador ninguna spec
+  pasa a verified. No se copia el manual ni texto extenso ni ilustraciones al
+  workspace: solo resúmenes originales, valores y citas breves con
+  página/localización. Los PDF descargados de fuentes oficiales se guardan
+  solo en la biblioteca privada local del usuario fuera del workspace
+  (C:/Users/usuario/Documents/GarageTwin/biblioteca-privada/) y se registran con
+  URL, fecha de acceso y SHA-256; no se versionan ni se copian al pack. Las
+  fuentes oficiales nuevas (S-012…S-015) son material protegido del fabricante:
+  uso interno de consulta y resumen con cita; sin licencia de redistribución
+  verificada.
+
+  Reserva R-1 (visible): S-011 es un PDF aportado por el usuario con
+  autorización/licencia no verificada; uso interno de consulta y resumen con
+  cita; prohibido comercializar o redistribuir hasta aclarar la licencia; si el
+  Verificador no admite S-011 como fuente primaria del pack de referencia,
+  ninguna spec de este pack puede pasar a verified y el pack quedaría en
+  draft/unverified; admitido R-1 con condiciones por QA el 2026-12-15, el pack
+  está validated y el procedimiento validated/executable: true desde la
+  promoción controlada de 2026-12-15. Dictamen QA 2026-12-15: R-1 admisible con condiciones solo
+  para este pack de referencia, uso interno/local, sin comercialización ni
+  redistribución; R-1 no es una licencia. Declaración del usuario (2026-12-15):
+  el usuario declara que S-011 se obtuvo por vía legítima y autoriza su uso
+  interno en el proyecto (declaración registrada, no verificada de forma
+  independiente ni asesoría legal; la licencia sigue sin verificar; no autoriza
+  comercialización ni redistribución; R-1 no es una licencia). En consecuencia,
+  las 11 specs de aceite y filtro existentes quedan verified condicionadas
+  dentro de este pack de referencia (R-1 + cautela de mercado en
+  conditions.reservation), sin volver ejecutable el procedimiento por sí sola
+  (la ejecución llegó con la promoción controlada de 2026-12-15); D-14, D-15 y
+  la nueva spec textual engine.oil.start_and_leak_check_preconditions quedan
+  verified por dictamen previo QA 2026-12-15, y D-12/D-13 siguen unverified
+  (pendientes de dictamen QA solo para su promoción, no usadas). Lo que sigue
+  pendiente es la licencia de S-011 para uso
+  externo/distribución, no el uso interno.
+
+sources:
+  - id: S-011
+    type: service_manual
+    title: "2020 Subaru BRZ Service Manual (G4470BE)"
+    publisher: Subaru
+    edition: "2020 · G4470BE · 4.202 pág."
+    market: "Estados Unidos (Subaru BRZ) — según registro; S-011 no lleva rótulo impreso de mercado localizado en las páginas muestreadas (cautela registrada en conditions.reservation de las 11 specs); la edición EE. UU. 2020 está acreditada por fuentes oficiales estadounidenses S-012, S-013 y S-014 (dictamen QA 2026-12-15: G0-BRZ-02 cumplido con reservas registradas); el rótulo impreso de mercado en S-011 sigue sin confirmar (cautela de mercado vigente)"
+    language: en
+    url: "Local: documento aportado por el usuario (2020_BRZ_Service_Manual_G4470BE_V1.pdf); sin URL pública confirmada"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true      # solo en este pack (unidad de referencia BRZ 2020 EE. UU. 6AT/FA20), ADR-0007 §3
+    notes: >-
+      Reserva R-1 (visible): S-011 es un PDF aportado por el usuario con
+      autorización/licencia no verificada; uso interno de consulta y resumen
+      con cita; prohibido comercializar o redistribuir hasta aclarar la
+      licencia; si el Verificador no admite S-011 como fuente primaria del
+      pack de referencia, ninguna spec de este pack puede pasar a verified y el
+      pack quedaría en draft/unverified (admitido R-1 con condiciones por QA el
+      2026-12-15, el pack está validated y el procedimiento
+      validated/executable: true desde la promoción controlada de 2026-12-15).
+
+      Dictamen QA 2026-12-15 (R-1): admisible con condiciones solo para este
+      pack de referencia, uso interno/local, sin comercialización ni
+      redistribución; R-1 no es una licencia. Promoción condicionada de las 11
+      specs de aceite y filtro a verified dentro de este pack de referencia,
+      con R-1 y la cautela de mercado en conditions.reservation.
+
+      Declaración del usuario (2026-12-15): el usuario declara que S-011 se
+      obtuvo por vía legítima y autoriza su uso interno en el proyecto
+      (declaración registrada, no verificada de forma independiente ni
+      asesoría legal; la licencia sigue sin verificar; no autoriza
+      comercialización ni redistribución; R-1 no es una licencia). El uso
+      interno queda autorizado por esta declaración; lo que sigue pendiente es
+      la licencia de S-011 para uso externo/distribución (comercializar,
+      redistribuir o usar como entregable externo).
+
+      Local: documento aportado por el usuario
+      (2020_BRZ_Service_Manual_G4470BE_V1.pdf), 4.202 páginas, 293.411.254
+      bytes, SHA-256 75679f723f31… (prefijo de 12 hex verificado el 2026-12-15;
+      coincide con el informe QA de 2026-12-15); metadatos del PDF: creado
+      2019-07-09, modificado 2020-02-14; sin URL pública confirmada. Revisión
+      selectiva (review_level: metadata_and_snippets; full_text_reviewed:
+      false), no lectura completa de las 4.202 páginas. El 2026-12-15 se
+      hicieron dos barridos automáticos completos del texto extraído (4.202
+      páginas cada uno, 0 errores de extracción); el barrido automático no
+      sustituye la lectura humana completa ni la inspección visual de
+      ilustraciones.
+
+      Páginas revisadas (revisión previa + ampliación 2026-12-15):
+      - p. 1: portada «G4470BE 2020».
+      - p. 4: declara omitidos de este manual los procedimientos elementales de
+        elevación y soportes («Jacking and lifting procedures») y de
+        preparación general («tool stands, jacks and rigid racks»).
+      - p. 6: definiciones de «Standard value» (rango de tolerancia en
+        inspección/ajuste), «Limit» y «Reference value».
+      - p. 13: «Specified oils and amounts» FA20: aceite 0W-20 sintético;
+        calidad API SN o SN PLUS «Resource Conserving» / ILSAC GF-5; 5,2 L
+        solo cambiando aceite y 5,4 L con filtro de aceite; nota: la cantidad
+        de llenado en el cambio de aceite es la del aceite vaciado por el
+        tapón de vaciado; TX6A en la tabla de fluidos de transmisión
+        automática.
+      - p. 18: presión de aceite 350 kPa o más a 6.000 rpm (80 °C), dato
+        localizado no registrado como spec (fuera del alcance de este
+        borrador, no se promueve ni se usa); y datos TX6A de transmisión
+        automática.
+      - p. 45: glosario de abreviaturas (incluye «AWD All Wheel Drive», sin
+        declarar la tracción del BRZ).
+      - p. 935 (sección EM–77, «Partial engine ASSY (FA20)», paso 10
+        «Engine oil draining»): retirar la tapa de llenado de aceite; retirar el
+        tapón de vaciado del cárter («oil pan drain plug») y la junta; tras
+        vaciar el aceite, instalar el tapón de vaciado con una junta nueva;
+        valor estándar T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf}.
+      - p. 1188 (sección LU–14, «Oil pump ASSY (FA20)», paso 9 «Engine oil
+        draining»): mismo paso de vaciado (tapa de llenado, tapón de vaciado y
+        junta, instalación con junta nueva); valor estándar T = 41.7 N·m
+        {425 kgf·cm} {30.8 ft·lbf}.
+      - p. 1175 (LU-1): índice de la sección Lubrication (LU-2 a LU-28).
+      - p. 1176 (LU-2, «Lubrication system (FA20) → Function inspection»):
+        «1. Engine oil level check»: aparcar en superficie nivelada; sacar el
+        medidor y limpiarlo; insertarlo a fondo y correctamente orientado;
+        volver a sacarlo, mirar ambos lados y usar la lectura inferior; si
+        está por debajo de L, revisar fugas y rellenar hasta F; arrancar el
+        motor para circular el aceite; cinco minutos después de parar el
+        motor, comprobar que el nivel queda entre L y F; si baja, revisar
+        fugas y rellenar hasta F; notas: no rellenar por encima de F con
+        motor frío y el medidor es de mantenimiento diario (F y L se fijan
+        con motor frío); leyenda de la ilustración: *4 marca F, *5 marca L,
+        *6 «Approx. 1.0 L (1.1 US qt, 0.9 Imp qt)». «2. Engine oil quality
+        check»: degradación, humedad, decoloración y dilución; sustituir si
+        la calidad se ha deteriorado claramente. «3. Oil pressure check»:
+        valores estándar a ralentí 50 kPa o más y a 6.000 rpm 350 kPa o más
+        (80 °C), fuera del alcance y no registrado como spec.
+      - p. 1177 (LU-3): cierre de la comprobación de presión de aceite
+        (retirar el manómetro e instalar el interruptor de presión, referido
+        a LU-8).
+      - pp. 1178–1180 (LU-4 a LU-6), «Oil & oil filter (FA20)»: vista
+        explosionada con tapón de vaciado 41,7 N·m {425 kgf·cm, 30,8 ft·lbf},
+        unión del filtro 45 N·m {459, 33,2}, filtro 14 N·m {143, 10,3}, tapa
+        de llenado, juntas y junta del tapón marcada «Non-reusable part»
+        (p. 1178); desmontaje del filtro con SST 18332AA020; nota condicional
+        «Perform this operation as necessary» en retirada e instalación de la
+        unión del filtro (T = 45 N·m); montaje del filtro nuevo (limpiar
+        asiento y zona interior, capa fina de aceite en la goma, apretar a
+        mano con cuidado, SST a T = 14 N·m); aviso de par excesivo al combinar
+        torquímetro y SST; fórmula T' = T × L2/(L1 + L2), T = 14 N·m,
+        L1 = 0,080 m {3.150 in}, L2 = longitud efectiva del torquímetro,
+        válida con SST y torquímetro alineados en una línea; llenado de
+        aceite e instalación de la tapa (p. 1179); comprobación de nivel
+        remitida a LU-2 y arranque del motor para comprobar que no hay fugas
+        en las zonas conectadas y apretadas (p. 1180).
+      - pp. 1178–1180, lo que NO consta en el texto: paso de vaciado ni de
+        retirada/instalación del tapón de vaciado (solo aparece en la vista
+        explosionada de p. 1178 con su par y la junta como no reutilizable); el
+        paso «Engine oil draining» sí consta, con el mismo manual 2020 y motor
+        FA20, en las pp. 935 (EM–77, paso 10) y 1188 (LU–14, paso 9), que
+        documentan la retirada de la tapa de llenado, la retirada del tapón y
+        la junta, y la instalación con junta nueva a 41.7 N·m (ver páginas
+        revisadas arriba). Tampoco constan en pp. 1178–1180: precondiciones
+        de temperatura o estado del motor; tiempos de espera; cantidad y
+        especificación de aceite (están en p. 13); par de la tapa de llenado;
+        método de nivel (remite a LU-2); precondiciones de arranque. No se ha
+        inspeccionado visualmente la ilustración; se describe solo el texto
+        extraíble.
+
+      Barrido de texto completo (2026-12-15; dos pasadas, 4.202 páginas, 0
+      errores; solo texto extraíble, no inspección visual): 0 apariciones de
+      «ZC6», «1998»/«1,998», «boxer»/«horizontally opposed», «drivetrain»,
+      «drive train», «owner»/«Owner's Manual», «periodic maintenance»,
+      «maintenance schedule», «service schedule», «service interval»;
+      «maintenance» (sin distinguir mayúsculas) solo en pp. 1176, 1983, 2199,
+      2287, 2305 y 2308, ninguna con plan o calendario de mantenimiento;
+      «tolerance» solo en pp. 6, 10 y 3725 (definiciones generales u otra
+      sección; sin tolerancias de nivel de aceite); «oil change»/«replacing
+      oil» solo en pp. 13 y 1645 (p. 1645 es aceite de transmisión);
+      «United States»/«Canada» solo en p. 1261 (nota de control de crucero);
+      «jack»/«Jack up» aparecen de forma incidental en procedimientos de
+      otros sistemas (p. ej. p. 1022: «Jack up the vehicle front and set the
+      rigid rack to the jack up point», sin definir puntos; p. 1837: «Jack up
+      the vehicle, and then remove the front tires»). Barrido completo
+      posterior (2026-12-15): 0 apariciones de «jack stand», «jack stands»,
+      «safety stand», «support location», «lift point», «jack point» y
+      «jack-up»; p. 1022 menciona «jack up point» sin localización y p. 3530
+      remite a IN-6, donde no existe procedimiento; sin diagrama ni puntos de
+      apoyo con soportes de gato en el texto. No hay plan/intervalo de
+      mantenimiento, tolerancias de nivel ni referencia al manual del
+      propietario en S-011.
+
+      Localizado pero NO revisado: datos de servicio Brembo en p. 27 («Brake
+      (front/rear) service data», con variante Brembo); las pp. 1761–1776
+      pertenecen a la sección Axle / differential (AD), que menciona «Brembo
+      type» en algunas páginas, pero no es la sección de frenos; las secciones
+      de frenos con variante Brembo localizadas por el QA en su barrido son BR
+      / FB / RB / PB (aprox. pp. 2089–2199), no revisadas. Todo lo Brembo queda
+      pospuesto a G2, no revisado y sin uso en este alcance.
+
+      Cautelas: mercado «Estados Unidos (Subaru BRZ)» tomado del registro; no
+      se ha localizado rótulo impreso de mercado en la portada ni en las
+      páginas muestreadas (barrido de texto completo sin rótulo concluyente de
+      edición; la aparición de «United States» en p. 1261 corresponde a una
+      nota de control de crucero y no se toma como rótulo de mercado); cautela
+      de mercado registrada en conditions.reservation de las 11 specs. La
+      edición EE. UU. 2020 está acreditada por fuentes oficiales
+      estadounidenses S-012 (Manual del propietario MSA5M2006A/A4470BE-A),
+      S-013 (hoja oficial de especificaciones 2020) y S-014 (2020 Warranty &
+      Maintenance Booklet) según el dictamen QA 2026-12-15 (G0-BRZ-02 cumplido
+      con reservas registradas); ZC6 solo por S-015 (mercado Japón,
+      aplicabilidad parcial) y «primera generación» no consta en fuente;
+      S-012 respalda D-14, D-15 y la spec de precondiciones de arranque
+      (verified por dictamen previo QA 2026-12-15); S-013…S-015 y D-12/D-13
+      (S-014) siguen pendientes de dictamen QA solo para la promoción de sus
+      propias specs. En S-011 no tienen
+      página localizada ZC6, «primera generación», el cubicaje de 1998 cc, el
+      tipo constructivo del motor ni la tracción. S-011 no declara la tracción
+      del BRZ: el término «drivetrain» no aparece en el barrido de las 4.202
+      páginas; «Drive train» es solo rótulo de sección y «AWD All Wheel Drive»
+      figura en el glosario de abreviaturas de p. 45, sin declarar la tracción
+      del BRZ. El source_refs: [S-011] agregado de identity/engine no implica
+      que S-011 acredite cada campo de identidad.
+
+      applies_to_unit: true solo en el sources.yaml de este pack de referencia
+      (unidad de referencia BRZ 2020 EE. UU. 6AT/FA20), conforme a ADR-0007
+      §3. En el pack toyota-gt86-zn6 S-011 sigue sin ser aplicable; este pack
+      no se usa para valores críticos de la unidad real ni declara equivalencia
+      técnica. Este pack no importa fuentes del pack toyota-gt86-zn6 (incluidas
+      las que allí tienen IDs S-010, S-012 o S-013); los IDs S-012, S-013,
+      S-014, S-015, S-016 y S-017 son locales a este pack. RM2760U no se usa
+      con carácter general, salvo las excepciones acotadas de la ADR-0009
+      (S-016, copia local no oficial aportada por el usuario; sus candidatos
+      D-17…D-23 quedan deprecated por ADR-0011 y no se usan) y de la
+      ADR-0010/T4 (S-017, solo el extracto XF8S convalidado para D-16).
+
+  - id: S-012
+    type: owner_manual
+    title: "2020 Subaru BRZ Owner's Manual (MSA5M2006A / A4470BE-A)"
+    publisher: Subaru of America, Inc. (Subaru)
+    edition: "2020 · MSA5M2006A · A4470BE-A · 560 pág. (PDF) · metadatos: BRZ_U_A4470BE-A.book"
+    market: "Estados Unidos (documento oficial de Subaru of America; cubre todas las versiones del BRZ 2020, incl. 6AT)"
+    language: en
+    url: "https://techinfo.subaru.com/stis/doc/ownerManual/MSA5M2006A_STIS.pdf"
+    locator: "C:/Users/usuario/Documents/GarageTwin/biblioteca-privada/2020_BRZ_Owners_Manual_MSA5M2006A_STIS.pdf"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Fuente oficial (portal técnico de Subaru of America, techinfo.subaru.com;
+      código MSA5M2006A / A4470BE-A confirmado en la portada y metadatos del
+      PDF; el listado de la NHTSA de 2019 cita MSA5M2006A como «2020 BRZ
+      Owner's Manual»). Clasificación: OFICIAL. Descargada el 2026-12-15 desde
+      la URL indicada y guardada solo en la biblioteca privada local, fuera del
+      workspace/repo. 560 páginas PDF; SHA-256
+      6aea998d4aa7a5932766ef900b8297d85525fa6180ab3c16c593504fbf335297.
+      Revisión selectiva (metadata_and_snippets; full_text_reviewed: false);
+      extracción de texto completa en temporales para búsqueda, sin lectura
+      humana completa ni inspección visual de ilustraciones.
+
+      Páginas revisadas (página impresa = página del PDF):
+      - p. 344 («4-2. Maintenance → Maintenance requirements»): «General
+        maintenance» diaria; «Scheduled maintenance ... at specified intervals
+        according to the maintenance schedule»; remite para detalles al
+        «Warranty and Maintenance Booklet» (excepto Canadá) o «Warranty and
+        Service Booklet» (Canadá).
+      - p. 347: los ítems de mantenimiento general se realizan en los
+        intervalos indicados en el «Warranty and Maintenance Booklet» (excepto
+        Canadá) o «Warranty and Service Booklet» (Canadá).
+      - pp. 357–358 («Engine oil»): comprobar el nivel con el motor a
+        temperatura de servicio y apagado; aparcar en terreno nivelado;
+        calentar el motor, apagarlo y esperar más de cinco minutos; sacar el
+        medidor, limpiarlo, reinsertarlo a fondo, volver a sacarlo y mirar
+        ambos lados usando la medida inferior; añadir aceite si el nivel está
+        por debajo o cerca de la marca baja: cantidad Low → Full 1,1 qt
+        (1,0 L, 0,9 Imp. qt.), aceite del mismo tipo, embudo, girar la tapa
+        del relleno en sentido antihorario/colocarla en sentido horario.
+      - p. 360: precauciones («Check the oil level on a regular basis»,
+        «Avoid overfilling», «Check the oil level on the dipstick every time
+        you fill the oil», comprobar que la tapa del relleno queda bien
+        apretada).
+      - p. 453 («If you have a flat tire → Before jacking up the vehicle»):
+        detener el vehículo en lugar seguro sobre superficie dura y plana;
+        freno de estacionamiento; palanca en P (AT) o en R (MT); apagar el
+        motor; luces de emergencia.
+      - pp. 454 y 457: ubicación del gato/llave/herramientas y uso del gato
+        del vehículo para cambiar un neumático («until the notch of the jack
+        is in contact with the jack point»); no define coordenadas ni puntos
+        de apoyo con soportes de gato.
+      - p. 462 («WARNING → Using the tire jack»): el gato del vehículo solo
+        para cambiar neumáticos o cadenas; no usar otros gatos; «Do not put
+        any part of your body under the vehicle supported by a jack»; «Do not
+        start or run the engine while your vehicle is supported by the jack»;
+        «Use a jack stand if it is necessary to get under the vehicle»; no
+        especifica puntos de apoyo con soportes de gato.
+      - p. 489: identificación del vehículo (VIN y número de motor; no se
+        transcribe ningún VIN).
+      - p. 491 («6-1. Specifications → Engine»): Model FA20; Type
+        «Horizontally opposed, liquid cooled 4 cylinder, 4-stroke gasoline»;
+        bore and stroke 3.4 × 3.4 in. (86 × 86 mm); Displacement 122 cu.in.
+        (1998 cm3).
+      - p. 492 («Lubrication system»): nota: capacidad de referencia al
+        cambiar el aceite; calentar, apagar, esperar más de 5 minutos y
+        comprobar el nivel en el medidor; aceite: API SN (Resource
+        Conserving) o SN PLUS (Resource Conserving), ILSAC GF-5; viscosidad
+        recomendada SAE 0W-20 (si no hay SAE 0W-20 puede usarse SAE 5W-20 y
+        debe sustituirse por SAE 0W-20 en el siguiente cambio); capacidad sin
+        filtro 5,2 L (5,5 qt) y con filtro 5,4 L (5,7 qt) (coincide con
+        S-011 p. 13).
+      - p. 493: explicación de viscosidad y marcas API/ILSAC.
+      - p. 560 («Gas station information»): resumen de capacidad y tipo de
+        aceite (mismos valores que p. 492).
+
+      Búsquedas en el texto completo del manual (560 páginas): 0 apariciones
+      de «ZC6»; «maintenance schedule»/«scheduled maintenance» solo en
+      pp. 344, 349, 358 y 387 (sin tabla de intervalos; remiten al booklet);
+      0 apariciones de «jack stand» salvo p. 462; 0 «jack-up point»/«lifting
+      point»; 0 referencia a números de pieza OEM de filtro/junta.
+
+      Uso interno de consulta y resumen con cita; material protegido de
+      Subaru; sin licencia de redistribución verificada; no se copia al
+      workspace ni al pack. Dictamen QA G0-BRZ-02 emitido con reservas
+      registradas (2026-12-15: identidad/mercado). S-012 respalda D-14, D-15 y
+      la nueva spec engine.oil.start_and_leak_check_preconditions (verified por
+      dictamen previo QA 2026-12-15); cualquier otra promoción futura requeriría
+      dictamen QA.
+
+  - id: S-013
+    type: press_kit
+    title: "2020 Subaru BRZ Specifications (hoja oficial de especificaciones del press kit 2020 Subaru BRZ)"
+    publisher: Subaru of America, Inc. (Subaru U.S. Media Center, media.subaru.com)
+    edition: "2020 · 2 pág. (PDF) · creado 2019-11-15 · press kit id 1468, descarga id 1463"
+    market: "Estados Unidos (Subaru of America; Limited, Limited con Performance Package, tS; 6MT y 6AT)"
+    language: en
+    url: "https://media.subaru.com/download.do?id=1463 (press kit: https://media.subaru.com/pressrelease/1468/1/2020-subaru-brz-press-kit)"
+    locator: "C:/Users/usuario/Documents/GarageTwin/biblioteca-privada/2020_BRZ_Specifications_media_subaru_id1463.pdf"
+    accessed: "2026-12-15"
+    review_level: full_text
+    full_text_reviewed: true
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Fuente oficial (Subaru U.S. Media Center, media.subaru.com; hoja de
+      especificaciones del press kit oficial 2020 Subaru BRZ). Clasificación:
+      OFICIAL. Descargada el 2026-12-15 (la petición HEAD devolvió 403, pero la
+      descarga GET devolvió el PDF) y guardada solo en la biblioteca privada
+      local, fuera del workspace/repo. 2 páginas PDF; SHA-256
+      b61a7d7e74057d15116521af22813d558a9c877d05736b2cdb06ee8bc6f62429.
+      Texto completo extraído y leído (review_level: full_text;
+      full_text_reviewed: true).
+
+      Contenido verificado (p. 1): Engine «4-cylinder, horizontally opposed
+      (SUBARU BOXER), die-cast aluminum alloy cylinder block»; Displacement
+      «1,998 cc (122 cu. in.)»; Bore x Stroke 86 mm x 86 mm; Compression
+      ratio 12.5:1; Horsepower 205 hp @ 7,000 rpm (Automatic trans.: 200 hp @
+      7,000 rpm); Torque 156 lb.-ft. @ 6,400 rpm (Automatic trans.: 151
+      lb.-ft. @ 6,400 rpm); Drivetrain «Rear-wheel drive with Torsen®
+      limited-slip differential»; Transmission type: Standard 6-speed manual;
+      Optional (Limited only): 6-speed automatic with manual shift mode,
+      downshift blipping control and steering wheel paddle shifters. p. 2:
+      dimensiones exteriores, neumáticos, pesos y consumo EPA (no usado en
+      este borrador). No menciona ZC6 ni «primera generación»; no contiene
+      datos de servicio (pares, capacidades de aceite ni piezas).
+
+      Uso interno de consulta y resumen con cita; material protegido de
+      Subaru of America; sin licencia de redistribución verificada; no se copia
+      al workspace ni al pack. Dictamen QA G0-BRZ-02 emitido con reservas
+      registradas (2026-12-15: identidad/mercado). No respalda specs propias;
+      cualquier promoción futura requeriría dictamen QA.
+
+  - id: S-014
+    type: maintenance_schedule
+    title: "2020 Warranty & Maintenance Booklet (SUBARU of America, actualizado febrero 2020)"
+    publisher: Subaru of America, Inc.
+    edition: "2020 · actualizado febrero 2020 · 32 pág. (PDF) · archivo 2020_war_and_maint__020720.pdf"
+    market: "Estados Unidos (Federal/California; Subaru of America)"
+    language: en
+    url: "https://techinfo.subaru.com/stis/doc/warrantyBooklet/2020_war_and_maint__020720.pdf"
+    locator: "C:/Users/usuario/Documents/GarageTwin/biblioteca-privada/2020_Subaru_Warranty_and_Maintenance_Booklet_020720.pdf"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Fuente oficial (portal técnico de Subaru of America, techinfo.subaru.com;
+      libro de garantía y mantenimiento 2020 de Subaru of America, actualizado
+      en febrero de 2020). Clasificación: OFICIAL. Descargada el 2026-12-15 y
+      guardada solo en la biblioteca privada local, fuera del workspace/repo.
+      32 páginas PDF; SHA-256
+      a3278c2c15cf267d2c68bebfb522bda49857a72a63b1d24f74dd13c5e7525011.
+      Revisión selectiva (metadata_and_snippets; full_text_reviewed: false).
+
+      Páginas revisadas:
+      - p. 24 («Driving Hints»): sugerencia semanal «Check engine oil level —
+        engine off».
+      - p. 27 («Schedule of Inspection and Maintenance Services →
+        Maintenance»): los niveles de fluidos (aceite de motor, refrigerante,
+        etc.) deben comprobarse con frecuencia (p. ej. cada vez que se reposta)
+        según el Manual del propietario; símbolos R = Replace, I = Inspect,
+        correct or replace if necessary, P = Perform; continuar el
+        mantenimiento periódico más allá de 120.000 millas (192.000 km) o 120
+        meses sumando 120.000 millas o 120 meses a las columnas.
+      - p. 28: tabla «2020 MY All Vehicles – Federal/California Specifications
+        Vehicles» con intervalos de 6, 12, …, 132 meses / 9,6, 19,2, …, km /
+        6, 12, …, millas: filas 1 «Engine oil» y 2 «Engine oil filter» con «R»
+        en todas las columnas → cada 6 meses o 9.600 km (6.000 mi), lo que
+        ocurra primero; la tabla incluye filas específicas BRZ (p. ej.
+        transmisión manual BRZ, ATF BRZ & Hybrid, diferencial trasero BRZ) y
+        nota 1 en ambas filas.
+      - p. 29, nota 1: en condiciones de conducción severas, el aceite de motor
+        y el filtro deben cambiarse cada 3.000 millas (4.800 km) o 3 meses;
+        ejemplos de condiciones severas que afectan a los ítems 1 y 2:
+        trayectos cortos repetidos (a), conducción en frío extremo (d) y
+        remolque repetido (g).
+      - p. 30: hoja de registro de inspecciones (6.000 millas/6 meses, etc.).
+
+      No sustituye al manual de servicio ni fija pares ni capacidades; es el
+      calendario de mantenimiento oficial EE. UU. del 2020 MY de Subaru of
+      America. Alimenta los candidatos unverified
+      maintenance.engine_oil.interval_normal y
+      maintenance.engine_oil.interval_severe, que siguen unverified tras el
+      dictamen previo QA 2026-12-15 §2.4 y la ADR-0011; no se usan y no
+      bloquean G0-BRZ-09 (pendientes de dictamen QA solo para su promoción a
+      verified). Uso
+      interno de consulta y resumen con cita; material protegido de Subaru of
+      America; sin licencia de redistribución verificada; no se copia al
+      workspace ni al pack.
+
+  - id: S-015
+    type: oem_portal
+    title: "WEBカタログ SUBARU · BRZ モデル一覧 (BRZ 2012年3月〜2021年3月モデル; catálogo web oficial de Subaru Japón)"
+    publisher: Subaru (SUBARU公式 · ucar.subaru.jp)
+    edition: "Catálogo web oficial; gama BRZ 2012/3–2021/3; ficha de 2019/10 con 型式 4BA-ZC6 y ficha 2018/09 con 型式 DBA-ZC6"
+    market: "Japón (catálogo oficial de Subaru Japón; no es la edición EE. UU.)"
+    language: ja
+    url: "https://ucar.subaru.jp/php/catalog/model.php?car_cd=10451016&getyear=201203"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: partial
+    notes: >-
+      Fuente oficial de Subaru Japón (catálogo web «SUBARU（公式）» de
+      ucar.subaru.jp). Clasificación: OFICIAL (mercado Japón). Consultada en
+      línea el 2026-12-15; no descargada, sin archivo local ni SHA-256.
+      Tipo de esquema oem_portal por ser el portal/catálogo web oficial del
+      fabricante.
+
+      Contenido verificado en la página de modelo (BRZ 2012/3–2021/3):
+      ficha «BRZ 2019年10月 (令和元年10月) 発売モデル» con 型式 (código de
+      modelo) 4BA-ZC6 en todos los gradados listados (p. ej. Ｓ 6AT: 1998cc,
+      6AT, FR, 4 plazas, 4BA-ZC6; STI Sport 6AT: 1998cc, 6AT, FR, 4BA-ZC6).
+      Ficha de grado 2018/09 (https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10117766):
+      型式 DBA-ZC6; motor FA20; 総排気量 1998cc; 種類 水平対向4気筒DOHC16バルブ
+      (4 cilindros opuestos horizontalmente); 駆動方式 FR (tracción trasera).
+      La gama BRZ 2012/3–2021/3 aparece como modelo anterior al BRZ
+      2021/8– actual.
+
+      Uso previsto: solo corroborar el código de chasis ZC6 (DBA-ZC6 /
+      4BA-ZC6) de la gama BRZ. No acredita por sí solo la edición EE. UU. 2020
+      ni valores críticos de servicio; applies_to_unit: partial. Uso interno de
+      consulta y resumen con cita; material protegido de Subaru; sin licencia de
+      redistribución verificada. Dictamen QA G0-BRZ-02 emitido con reservas
+      registradas (2026-12-15: identidad/mercado). No respalda specs propias;
+      cualquier promoción futura requeriría dictamen QA.
+
+  - id: S-016
+    type: service_manual
+    title: "86 MY 2017 Repair Manual RM2760U — documentos RM100000000XF8S (Vehicle Lift and Support Locations) y RM100000000XFN4 (FA20 Lubrication: Oil and Oil Filter: Replacement) — copia local no oficial en t3Portal-GT86.app (fuente aportada por el usuario)"
+    publisher: "Obra original: Toyota (Repair Manual RM2760U, 86 MY 2017, EE. UU.; portal TIS/t3Portal). Copia local: app t3Portal-GT86.app (rip no autorizado de TIS, aportado por el usuario; no es publicación oficial de Toyota ni está autorizada por Toyota)"
+    edition: "86 MY 2017 · Model Year Start: 2017 · Model: 86 · Prod Date Range: [06/2016 - ] · documentos RM100000000XF8S y RM100000000XFN4 (Last Modified: 10-05-2016) · inglés · EE. UU."
+    market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU. ni la edición europea 2019 del GT86)"
+    language: en
+    url: "Local: app t3Portal-GT86.app (copia local no oficial aportada por el usuario; sin URL pública; no se copia al workspace)"
+    locator: "C:/Users/usuario/Documents/DATASET GT86/t3Portal-GT86.app/t3Portal-GT86.app/Contents/Resources/app.nw/t3Portal/document/rm/RM2760U/xhtml/RM100000000XF8S.html y RM100000000XFN4.html (app en DATASET GT86; solo lectura; no se copia)"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: false
+    notes: >-
+      Clasificación honesta: fuente aportada por el usuario derivada de
+      documentación de servicio de Toyota, NO oficial (etiqueta descriptiva:
+      user_provided_adaptation; sin campo nuevo de esquema). La obra original es
+      el Repair Manual RM2760U de Toyota para el 86 MY 2017 EE. UU.; la copia
+      local es la app t3Portal-GT86.app, un rip de TIS/t3Portal aportado por el
+      usuario. Su readme.html («TechInfo Rip - ReadMe») declara que es un rip de
+      TIS/t3Portal de Toyota y que «technically no one» puede usarlo porque se
+      hizo «without permission» (rip sin permiso). Discrepancia registrada en el
+      expediente para valoración del Verificador (cuestión 1 ADR-0009): el
+      usuario declara que la app está adaptada desde documentación oficial y es
+      fiable, y autoriza su uso interno bajo la ADR-0009; la declaración se
+      registra (no verificada de forma independiente ni asesoría legal) y no es
+      licencia ni autorización de Toyota. La ADR-0009 (2026-12-15) admite esta
+      fuente como fuente no oficial para candidatos y notas de pendiente en este
+      pack (sus candidatos D-17…D-23 quedan deprecated por ADR-0011 y no se
+      usan; D-16 se respalda por S-017), uso interno/local, sin redistribución,
+      publicación ni comercialización, y sin copiar texto ni ilustraciones.
+
+      Límites: aplicabilidad al BRZ 2020: no (contenido 86 MY 2017 EE. UU.;
+      dictamen QA 2026-12-15), salvo la vía acotada de S-017 para la spec
+      lift.support_points.jack_stand_locations_s016 (ADR-0010/T4), que no eleva
+      S-016; prohibido promover a verified, usar
+      en pasos ejecutables, simulación, checklist o examen, o citarla como
+      «Toyota oficial» sin la matización «copia no oficial aportada por el
+      usuario»; no se usa en el pack toyota-gt86-zn6. La app permanece en
+      DATASET GT86; en este registro se conserva solo la ruta local y resúmenes
+      originales con localización (doc ID, sección y título). En la consulta
+      inicial del texto no se leyó ni copió ninguna ilustración; la inspección
+      visual posterior de ADR-0010/T4 (solo lectura) tampoco copió ninguna.
+
+      Documentos consultados (solo lectura del texto extraíble, 2026-12-15; sin
+      lectura humana completa ni inspección visual; review_level:
+      metadata_and_snippets; full_text_reviewed: false):
+      - RM100000000XF8S («INTRODUCTION: REPAIR INSTRUCTION: VEHICLE LIFT AND
+        SUPPORT LOCATIONS; 2017 MY 86 [06/2016 - ]», Doc ID
+        RM100000000XF8S, Last Modified 10-05-2016): §1 vehículo descargado
+        antes de elevar; §2 elevador de 4 columnas (procedimiento del elevador,
+        no dañar neumáticos/llantas, calzos); §3 gato y soportes de seguridad:
+        superficie nivelada, calzos en todo momento, soportes de seguridad con
+        accesorios de goma «as shown in the illustration» (Text in Illustration
+        *1 Rubber Attachment), situados exactamente en las localizaciones
+        especificadas del vehículo, prohibido trabajar o dejar el vehículo
+        sostenido solo por el gato, soltar antes el freno de estacionamiento y
+        palanca en N al elevar con gato, calzos según el eje elevado; §4
+        elevador de brazos oscilantes (brazos con accesorios de goma, centro de
+        gravedad centrado, bloquear brazos, elevar hasta separar los neumáticos
+        y sacudir para comprobar la estabilidad); §5 elevador de plataforma
+        (bloques de goma sobre las placas, posiciones A en la ilustración,
+        comprobación de estabilidad). Las posiciones concretas de los soportes
+        solo figuran en ilustraciones, no en el texto extraíble; localización
+        registrada «XF8S, ilustración» (pendiente de lectura; cuestión 3
+        ADR-0009).
+      - RM100000000XFN4 («FA20 LUBRICATION: OIL AND OIL FILTER: REPLACEMENT;
+        2017 MY 86 [06/2016 - ]», Doc ID RM100000000XFN4, Last Modified
+        10-05-2016): CAUTION inicial (contacto prolongado con aceite usado:
+        ropa y guantes protectores, lavado con agua y jabón, no usar gasolina,
+        disolventes ni diluyentes; eliminar aceite y filtros usados en puntos
+        designados). PROCEDURE: 1) vaciado (retirar tapa de llenado; retirar
+        tapón de vaciado y vaciar en recipiente; limpiar e instalar con junta
+        nueva, 42 N·m {425 kgf·cm, 31 ft·lbf}); 2) retirar filtro con SST
+        09228-22020; 3) retirar unión del filtro con vaso profundo de 24 mm;
+        4) instalar unión con vaso de 24 mm, 45 N·m {459 kgf·cm, 33 ft·lbf};
+        5) instalar filtro (limpiar interior y superficie de asiento; capa fina
+        de aceite en la goma de sellado; apretar a mano sin dañar la goma;
+        apretar con SST 09228-22020 a 14 N·m {143 kgf·cm, 10 ft·lbf});
+        6) añadir aceite y tapa: calidad API SL «energy-conserving», SM
+        «energy-conserving», SN «resource-conserving» o ILSAC multigrado;
+        viscosidad SAE 0W-20; capacidades 5,4 L con filtro / 5,2 L sin filtro /
+        6,3 L en seco (6,7 US qts, 5,5 Imp. qts); 7) arrancar el motor y
+        comprobar que no hay fugas en el punto de conexión del filtro;
+        8) «CHECK ENGINE OIL LEVEL» (solo título en el documento). No constan
+        precondiciones de temperatura/estado del motor, método de nivel ni
+        indicación de si el vehículo está en el suelo al arrancar.
+
+      Divergencias con las fuentes oficiales del BRZ 2020 (no aplicables al
+      BRZ 2020 y conservadas como rastro histórico: tras los dictámenes QA T3 y
+      T4 de 2026-12-15, la ADR-0011 pasa D-17…D-23 a deprecated el 2026-12-15;
+      no hay candidatos en quarantine y no se usan):
+      par del tapón 42 N·m (XFN4) frente a 41,7 N·m
+      (S-011 p. 1178; D-05); SST 09228-22020 (XFN4) frente a 18332AA020 (S-011
+      p. 1179; D-08); calidad API SL/SM «energy-conserving», SN
+      «resource-conserving» o ILSAC multigrado (XFN4) frente a API SN/SN PLUS
+      «Resource Conserving» o ILSAC GF-5 (S-011 p. 13 / S-012 p. 492; D-04);
+      XFN4 numera la retirada/instalación de la unión del filtro como pasos 3 y
+      4 sin la nota condicional «Perform this operation as necessary» de S-011
+      p. 1179; XF8S pide soltar el freno de estacionamiento y palanca en N al
+      elevar con gato, frente a S-012 p. 453 (freno de estacionamiento y P/R);
+      XFN4 paso 7 arranca el motor sin precisar si el vehículo está en el suelo,
+      frente a S-012 p. 462 (no arrancar con el vehículo sostenido por el gato).
+      Aporta además datos nuevos candidatos: vaso profundo de 24 mm para la
+      unión, capacidad en seco 6,3 L y reglas de elevación/soportes de XF8S
+      (D-16…D-23). No cierra por sí sola el gate S-02 ni la secuencia.
+
+      Dictamen QA T3 (2026-12-15, docs/reviews/2026-12-15-auditoria-pivote-brz-nucleo-adr-0009.md,
+      §3.2 y §3.3), respuestas a las cuestiones de la ADR-0009: (1) S-016
+      admitida condicionalmente como fuente aportada por el usuario, no
+      oficial, pese al readme «without permission», solo para candidatos (que
+      entonces se clasificaron como unverified/quarantine) y notas de pendiente,
+      uso interno/local, sin redistribución, sin copiar texto ni ilustraciones y
+      sin elevar estados;
+      (2) aplicabilidad de XF8S/XFN4 (86 MY 2017 EE. UU.) al BRZ 2020: no;
+      (3) la ilustración de XF8S no basta como localización de posiciones
+      concretas (D-16 sigue unverified en T3; el dictamen QA T4 de 2026-12-15
+      lo eleva a verified por convalidación acotada del usuario vía S-017) y no
+      cierra S-02 ni G0-BRZ-05; (4) en el dictamen QA T3 de 2026-12-15 se
+      clasificaron D-17, D-18, D-19, D-20 y D-23 en quarantine (contradicción
+      de seguridad / conflictos sin resolver) y D-16, D-21 y D-22 en
+      unverified (D-21: 6,3 L es capacidad en seco, no cantidad de servicio;
+      D-22: 24 mm es tamaño de vaso para la unión del filtro); T4 de
+      2026-12-15 eleva después D-16 a verified por convalidación acotada del
+      usuario vía S-017; la ADR-0011 (2026-12-15) pasa D-17…D-23 a deprecated
+      conservando el rastro, sin candidatos en quarantine ni pendientes de
+      resolución humana, y no se usan en pasos, parámetros, precondiciones ni
+      checks. Las discrepancias de secuencia quedan documentadas como rastro
+      histórico en las specs deprecated (no bloquean el procedimiento actual).
+      Excepción ADR-0010/T4 (2026-12-15; dictamen QA T4 favorable con
+      condiciones): las cuatro posiciones de apoyo con soportes de gato de XF8S
+      (ilustración D105260E01) y las reglas compatibles de §3(a)-(d), (f)-(h) y
+      §4(a)-(f) están convalidadas por el usuario para la spec
+      lift.support_points.jack_stand_locations_s016 y se registran en el
+      registro de alcance acotado S-017; el resto de S-016 (XFN4 y candidatos
+      D-17…D-23, deprecated por ADR-0011 y no usados) sigue no aplicable y
+      S-016 conserva applies_to_unit: false. Se mantiene la
+      advertencia de §3(e) (soltar el freno de estacionamiento y palanca en N:
+      excluida, contradice S-012 p. 453/462) y de las posiciones A de §5
+      (ilustración D105261E01: fuera de la convalidación, solo contexto no
+      convalidado). Las ilustraciones locales de XF8S (D103831E01, D105260E01,
+      D105083E02, D105261E01) fueron inspeccionadas en solo lectura para la
+      verificación interna (ADR-0010; informe T4 §1.1/§1.3) y no se copiaron al
+      workspace ni al pack; sus hashes constan en S-017. El resto de límites de
+      S-016 no cambia: fuente NO oficial aportada por el usuario, uso
+      interno/local, sin redistribución ni copia de texto/ilustraciones, sin
+      licencia ni autorización de Toyota. ADR-0011 (2026-12-15): D-17…D-23
+      pasan a deprecated (motivo: S-016 no aplicable al BRZ 2020 y valores
+      superados por S-011/S-012; D-21 y D-22 también por coherencia y limpieza
+      de recuentos); no se borran la fuente ni las specs, que conservan
+      source_refs [S-016], applies_to_unit: false y valores como rastro
+      histórico; no se usan.
+
+
+  - id: S-017
+    type: service_manual
+    title: "Extracto XF8S de S-016 (RM100000000XF8S, Vehicle Lift and Support Locations) — 4 posiciones de apoyo con soportes de gato convalidadas por el usuario para la unidad BRZ 2020 (ADR-0010); copia local no oficial en t3Portal-GT86.app"
+    publisher: "Obra original: Toyota (Repair Manual RM2760U, 86 MY 2017, EE. UU.; portal TIS/t3Portal). Copia local: app t3Portal-GT86.app (rip no autorizado de TIS, aportado por el usuario; no es publicación oficial de Toyota ni está autorizada por Toyota)"
+    edition: "86 MY 2017 · Model Year Start: 2017 · Model: 86 · Prod Date Range: [06/2016 - ] · documento RM100000000XF8S (Last Modified: 10-05-2016) · inglés · EE. UU."
+    market: "Estados Unidos (86 MY 2017; no es el BRZ 2020 EE. UU.; aplicabilidad a la unidad BRZ 2020 solo por convalidación del usuario, ADR-0010)"
+    language: en
+    url: "Local: app t3Portal-GT86.app (copia local no oficial aportada por el usuario; sin URL pública; no se copia al workspace)"
+    locator: "C:/Users/usuario/Documents/DATASET GT86/t3Portal-GT86.app/t3Portal-GT86.app/Contents/Resources/app.nw/t3Portal/document/rm/RM2760U/xhtml/RM100000000XF8S.html y figuras D103831E01.png, D105260E01.png, D105083E02.png, D105261E01.png en .../RM2760U/images/ (solo lectura; no se copian)"
+    accessed: "2026-12-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true
+    notes: >-
+      Registro de alcance acotado, derivado de S-016 (misma app no oficial,
+      ADR-0009), creado al amparo de ADR-0010 y del dictamen QA T4 para que
+      E-SOURCE no falsee la aplicabilidad del resto de S-016 (XFN4 y demás
+      candidatos D-17…D-23). applies_to_unit: true significa exclusivamente
+      que las cuatro posiciones de apoyo con soportes de gato mostradas en la
+      ilustración D105260E01 de RM100000000XF8S §3/§4 y las reglas
+      compatibles §3(a)-(d), (f)-(h) y §4 están convalidadas por el usuario
+      (2026-12-15, ADR-0010) como aplicables a la unidad de referencia BRZ
+      2020 EE. UU. 6AT/FA20; no declara equivalencia técnica general ni
+      aplicabilidad de XFN4 ni de D-17…D-23. Sigue siendo fuente NO oficial
+      aportada por el usuario (user_provided_adaptation; rip de TIS sin
+      permiso según su readme); uso interno/local, sin redistribución ni copia
+      de texto o ilustraciones; sin licencia ni autorización de Toyota.
+      Localización: RM100000000XF8S §3 y §4, ilustración D105260E01
+      (SHA-256 092691304170146eb9a48824fa9897d4f25c996c22dd5513aadbe01257c00009;
+      complementarias D103831E01 711f5b7501de…, D105083E02 6d8219863d9e…;
+      D105261E01 45eeed77d4f0… es §5, posiciones A, solo contexto no
+      convalidado). §3(e) excluida por contradecir S-012 p. 453/462.
+      Sustituir por fuente oficial Subaru aplicable cuando exista.

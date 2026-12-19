@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarageTwin · Comparación foto↔render (herramienta local)</title>
+  <link rel="icon" href="/compare/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/compare/compare.css">
+</head>
+<body data-vista="superposicion">
+  <a class="salto" href="#escenario">Saltar al escenario de comparación</a>
+  <header class="cabecera">
+    <h1>Comparación foto↔render del vano motor</h1>
+    <p class="sub">Herramienta local de desarrollo (GT-152 · F1, parte 2). Presentación e informativa: el error entre puntos de control no es una medida de ingeniería ni un dato del pack.</p>
+    <p id="aviso-visor" class="aviso">Cargando el visor…</p>
+    <p id="licencia-visor" class="nota"></p>
+    <p class="nota">Privacidad: la foto se carga solo en este navegador (memoria, object URL local). No se sube, no se copia al proyecto, no se guarda en disco y este servidor no lee tu carpeta privada.</p>
+  </header>
+
+  <main class="rejilla">
+    <section id="escenario" class="escenario" aria-labelledby="titulo-escenario" tabindex="-1">
+      <h2 id="titulo-escenario">Escenario de comparación</h2>
+      <p id="estado-render" class="estado" role="status" aria-live="polite"></p>
+      <div id="comparador" class="comparador">
+        <div id="zona-render" class="zona">
+          <div id="marco-render" class="marco">
+            <canvas id="canvas-render" width="800" height="540" role="img" aria-label="Render ilustrativo del vano motor GT86 desde el encuadre elegido"></canvas>
+            <img id="foto-overlay" class="foto-superpuesta" alt="Foto de referencia local cargada en memoria (sin copiar ni subir)" hidden>
+            <div id="cortinilla-linea" class="cortinilla-linea" hidden></div>
+            <svg id="vector-error" class="vector-error" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+            <div id="marcadores-render" class="marcadores" aria-hidden="true"></div>
+            <div id="marcadores-foto-overlay" class="marcadores" aria-hidden="true"></div>
+            <p id="render-estado" class="marco-estado" role="status">Preparando el render…</p>
+            <span class="etiqueta-marco">Render</span>
+          </div>
+        </div>
+        <div id="zona-foto" class="zona">
+          <div id="marco-foto" class="marco">
+            <img id="foto-lado" class="foto-lado" alt="Foto de referencia local cargada en memoria (sin copiar ni subir)" hidden>
+            <p id="foto-estado" class="marco-estado">Sin foto cargada: elige una imagen de tu equipo; no se sube ni se copia.</p>
+            <div id="marcadores-foto-lado" class="marcadores" aria-hidden="true"></div>
+            <span class="etiqueta-marco">Foto</span>
+          </div>
+        </div>
+      </div>
+      <p id="badge-encaje" class="insignia">Encaje: marco completo · aspecto 1.5</p>
+      <p class="leyenda">Marcadores: círculo con id = punto en el render (R); cuadrado con id = punto en la foto (F). La línea discontinua une cada par en superposición. Lo que se ve es ilustrativo, sin escala.</p>
+      <canvas id="canvas-gl" class="oculto" width="800" height="540" aria-hidden="true"></canvas>
+    </section>
+
+    <aside class="panel" aria-label="Controles de la comparación">
+      <section aria-labelledby="t-archivos">
+        <h2 id="t-archivos">1. Archivos locales</h2>
+        <div class="campo">
+          <label for="input-foto">Foto de referencia (imagen local)</label>
+          <input id="input-foto" type="file" accept="image/*">
+          <p class="ayuda">Se carga solo en este navegador (memoria, object URL local). No se sube, no se copia y no se guarda en el proyecto.</p>
+          <p id="foto-info" class="estado">Sin foto cargada.</p>
+          <button id="quitar-foto" type="button">Quitar foto</button>
+        </div>
+        <div class="campo">
+          <label for="input-json">Manifiesto o ficha de comparación (JSON local)</label>
+          <input id="input-json" type="file" accept=".json,application/json">
+          <p class="ayuda">Elige un manifiesto local o una ficha de comparación de tu carpeta privada. Sin JSON se usan valores por defecto vacíos: la ausencia de fotos no bloquea nada.</p>
+          <p id="json-estado" class="estado" role="status" aria-live="polite">Sin JSON cargado: manifiesto vacío y ficha vacía.</p>
+        </div>
+        <div class="campo">
+          <label for="foto-ref">Referencia de foto para la ficha (id o archivo)</label>
+          <input id="foto-ref" type="text" autocomplete="off" spellcheck="false" placeholder="id del manifiesto o nombre del archivo">
+          <p class="ayuda">Es el valor de <code>foto</code> que se guarda en la ficha local; sin rutas ni separadores.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-manifiesto">
+        <h2 id="t-manifiesto">2. Manifiesto privado y cobertura</h2>
+        <p id="cobertura-estado" class="estado" role="status" aria-live="polite">Sin manifiesto cargado.</p>
+        <div class="campo">
+          <label for="select-foto">Foto del manifiesto</label>
+          <select id="select-foto"><option value="">— Sin manifiesto cargado —</option></select>
+          <p id="archivo-esperado" class="ayuda">Si eliges una foto, carga después su archivo con «Foto de referencia».</p>
+        </div>
+        <table id="tabla-cobertura" class="tabla">
+          <caption>Cobertura por zona (fotos existentes y faltantes)</caption>
+          <thead><tr><th scope="col">Zona</th><th scope="col">Fotos</th><th scope="col">Estado</th></tr></thead>
+          <tbody id="cuerpo-cobertura"><tr><td colspan="3">Sin datos de manifiesto.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-encuadre">
+        <h2 id="t-encuadre">3. Encuadre del render</h2>
+        <div class="campo">
+          <label for="select-preset">Preset de cámara</label>
+          <select id="select-preset"></select>
+          <p class="ayuda">Los cinco presets de la escena de presentación GT86 (ilustrativos) o una cámara propia de comparación.</p>
+        </div>
+        <fieldset class="campos-camara">
+          <legend>Cámara (grados y metros de escena; editar un campo pasa a «Comparación»)</legend>
+          <div class="fila"><label for="cam-yaw">Giro (yaw °)</label><input id="cam-yaw" type="number" step="0.1"></div>
+          <div class="fila"><label for="cam-pitch">Inclinación (pitch °)</label><input id="cam-pitch" type="number" step="0.1"></div>
+          <div class="fila"><label for="cam-dist">Distancia (m)</label><input id="cam-dist" type="number" step="0.05" min="0.1"></div>
+          <div class="fila"><label for="cam-fov">Apertura vertical (fov °)</label><input id="cam-fov" type="number" step="0.5" min="6" max="120"></div>
+          <div class="fila"><label for="cam-tx">Objetivo X</label><input id="cam-tx" type="number" step="0.01"></div>
+          <div class="fila"><label for="cam-ty">Objetivo Y</label><input id="cam-ty" type="number" step="0.01"></div>
+          <div class="fila"><label for="cam-tz">Objetivo Z</label><input id="cam-tz" type="number" step="0.01"></div>
+          <div class="fila"><label for="cam-shiftx">Desplazamiento de encuadre X</label><input id="cam-shiftx" type="number" step="0.01"></div>
+          <div class="fila"><label for="cam-shifty">Desplazamiento de encuadre Y</label><input id="cam-shifty" type="number" step="0.01"></div>
+        </fieldset>
+        <div class="campo">
+          <label for="input-aspect">Aspecto del marco (ancho / alto)</label>
+          <input id="input-aspect" type="number" step="0.0001" min="0.1" max="20" value="1.5">
+          <button id="btn-aspect-foto" type="button">Usar aspecto de la foto</button>
+          <p id="aspecto-info" class="ayuda">El render se pinta con el mismo aspecto que el marco de la foto.</p>
+        </div>
+        <div class="campo">
+          <label for="select-encaje">Encaje explícito</label>
+          <select id="select-encaje">
+            <option value="encaje">Encaje: se ve el marco y la foto completos</option>
+            <option value="recorte">Recorte: el marco llena el área y se recortan los bordes</option>
+          </select>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-vista">
+        <h2 id="t-vista">4. Vista</h2>
+        <fieldset>
+          <legend>Modo de comparación visual</legend>
+          <label class="opcion"><input type="radio" name="vista" value="superposicion" checked> Superposición</label>
+          <label class="opcion"><input type="radio" name="vista" value="lado-a-lado"> Lado a lado</label>
+        </fieldset>
+        <fieldset id="controles-superposicion">
+          <legend>Superposición (solo en modo superposición)</legend>
+          <label for="select-modo-superposicion">Tipo de superposición</label>
+          <select id="select-modo-superposicion">
+            <option value="opacidad">Opacidad</option>
+            <option value="cortinilla">Cortinilla</option>
+          </select>
+          <div class="fila">
+            <label for="rango-opacidad">Opacidad de la foto</label>
+            <input id="rango-opacidad" type="range" min="0" max="100" value="60">
+            <span id="valor-opacidad" class="valor">60 %</span>
+          </div>
+          <div class="fila">
+            <label for="rango-cortinilla">Cortinilla (foto visible desde la izquierda)</label>
+            <input id="rango-cortinilla" type="range" min="0" max="100" value="50">
+            <span id="valor-cortinilla" class="valor">50 %</span>
+          </div>
+        </fieldset>
+      </section>
+
+      <section aria-labelledby="t-puntos">
+        <h2 id="t-puntos">5. Puntos de control</h2>
+        <p id="nota-comparacion" class="nota-importante"></p>
+        <form id="form-punto" novalidate>
+          <fieldset>
+            <legend>Nuevo punto o edición</legend>
+            <div class="fila"><label for="p-id">Id</label><input id="p-id" type="text" required maxlength="40" autocomplete="off"></div>
+            <div class="fila"><label for="p-label">Etiqueta</label><input id="p-label" type="text" maxlength="120" autocomplete="off"></div>
+            <div class="fila"><label for="p-render-u">Render u (0–1)</label><input id="p-render-u" type="number" min="0" max="1" step="0.001"></div>
+            <div class="fila"><label for="p-render-v">Render v (0–1)</label><input id="p-render-v" type="number" min="0" max="1" step="0.001"></div>
+            <div class="fila"><label for="p-foto-u">Foto u (0–1)</label><input id="p-foto-u" type="number" min="0" max="1" step="0.001"></div>
+            <div class="fila"><label for="p-foto-v">Foto v (0–1)</label><input id="p-foto-v" type="number" min="0" max="1" step="0.001"></div>
+            <div class="botones">
+              <button id="btn-capturar-render" type="button">Capturar clic en render</button>
+              <button id="btn-capturar-foto" type="button">Capturar clic en foto</button>
+              <button id="btn-guardar-punto" type="submit">Guardar punto</button>
+              <button id="btn-limpiar-punto" type="button">Limpiar</button>
+            </div>
+            <p id="captura-estado" class="estado" role="status" aria-live="polite">Rellena u/v a mano o usa «Capturar clic…» y pulsa en el marco correspondiente.</p>
+          </fieldset>
+        </form>
+        <p id="estado-puntos" class="estado" role="status" aria-live="polite"></p>
+        <div class="resultado">
+          <p id="resultado-resumen" role="status" aria-live="polite">Sin puntos de control.</p>
+        </div>
+        <table id="tabla-puntos" class="tabla">
+          <caption>Puntos de control (pares render↔foto)</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Etiqueta</th><th scope="col">Render (u, v)</th><th scope="col">Foto (u, v)</th><th scope="col">Error</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="cuerpo-puntos"><tr><td colspan="6">Sin puntos todavía.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-exportar">
+        <h2 id="t-exportar">6. Exportar ficha local</h2>
+        <p class="ayuda">La herramienta no escribe en el proyecto. La descarga va a la carpeta de descargas del navegador: guárdala como <code>comparacion.local.json</code> en tu carpeta privada de fotos, nunca en el repositorio. También puedes copiar el bloque de texto.</p>
+        <div class="botones">
+          <button id="btn-copiar" type="button">Preparar y copiar JSON</button>
+          <button id="btn-descargar" type="button">Preparar y descargar comparacion.local.json</button>
+        </div>
+        <p id="export-estado" class="estado" role="status" aria-live="polite"></p>
+        <label for="json-salida">Ficha de comparación (solo lectura)</label>
+        <textarea id="json-salida" rows="10" readonly spellcheck="false"></textarea>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/demo/viewer-3d.bundle.js"></script>
+  <script src="/compare/compare.js"></script>
+</body>
+</html>

@@ -1,0 +1,1028 @@
+# GarageTwin Vehicle Pack · identidad de gama, perfil de unidad de referencia y candidate_specs
+# Pack de trabajo inicial (origen ADR-0007) subaru-brz-zc6-2020. No es la unidad real
+# (Toyota GT86 2019) ni declara equivalencia técnica.
+# Estado tras la pasada T6 del Archivista (2026-12-15): dictamen previo de QA (docs/reviews/2026-12-15-dictamen-g0-lu2-precondiciones-quarantine.md)
+# y ADR-0011 aplicados. Re-auditoría final de G0-BRZ (G0-BRZ-10): PASS de G0-BRZ emitido el
+# 2026-12-15 (docs/reviews/2026-12-15-reauditoria-final-g0-brz.md, SHA-256
+# 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1), registrado en el pack (T8).
+# Promoción controlada (2026-12-15): el pack pasa a status: validated y el procedimiento a
+# status: validated / executable: true conforme al veredicto separado favorable de QA en
+# docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md (SHA-256
+# 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; re-auditoría de la migración
+# §9: PASS, 0 P0/P1/P2; P2-01/P2-02 cerrados en el pack). Edición editorial P3-01 aplicada solo en
+# conditions.reservation (d) de engine.oil.start_and_leak_check_preconditions, sin cambiar value,
+# label, unit, status, origin, source_refs, tolerance (ausente) ni conditions.year/market/transmission/engine/applies_to_unit.
+# Recuento: 24 specs = 15 verified (D-01…D-11, D-14, D-15, D-16 y la spec textual
+# engine.oil.start_and_leak_check_preconditions) / 2 unverified (D-12 y D-13, intervalos S-014, no usados)
+# / 0 quarantine / 7 deprecated (D-17…D-23, candidatos S-016 resueltos por ADR-0011).
+# Las 11 specs de aceite y filtro D-01…D-11 siguen verified condicionadas (R-1 + cautela de mercado);
+# D-14 (cantidad aproximada L→F) y D-15 (espera «más de 5 minutos (umbral mínimo)») pasan a verified
+# por dictamen previo QA §2.1/§2.2; D-16 (lift.support_points.jack_stand_locations_s016) sigue verified
+# por convalidación acotada del usuario (ADR-0010/T4; fuente S-017; S-016 sigue no aplicable).
+# D-17…D-23 quedan deprecated con motivo y rastro (ADR-0011): no se usan en pasos, parámetros,
+# precondiciones ni checks. S-016 y S-017 no se borran. El estado protegido y los estados auxiliares
+# y de progreso están en states.yaml; el procedimiento estructurado validated está en
+# procedures/cambio-aceite-y-filtro.yaml (executable: true).
+# Contrato v0.2 (ADR-0012 §9) aplicado en la migración del 2026-12-15 (auditada PASS): etiqueta
+# garage-twin/vehicle@0.2; valores y estados de las 24 specs sin cambios (salvo la edición editorial
+# P3-01 de la frase histórica de la reserva (d) de la spec textual de precondiciones).
+schema: garage-twin/vehicle@0.2
+id: subaru-brz-zc6-2020
+pack_ref: pack.yaml
+
+identity:
+  make: Subaru
+  model: BRZ
+  chassis_code: ZC6
+  generation: primera
+  market_scope: "Estados Unidos"
+  engine:
+    code: FA20
+    type: "FA20 (designación del motor citada en S-011 pp. 13–14 y 18; tipo constructivo no localizado con página en S-011; fuentes oficiales nuevas (dictamen QA 2026-12-15: G0-BRZ-02 cumplido con reservas registradas; S-012 respalda D-14, D-15 y la spec de precondiciones de arranque; S-013…S-015 pendientes de dictamen QA solo para la promoción de sus propias specs): S-012 p. 491 «Horizontally opposed, liquid cooled 4 cylinder, 4-stroke gasoline»; S-013 p. 1 «4-cylinder, horizontally opposed (SUBARU BOXER)»)"
+    displacement_cc: 1998
+    source_refs: [S-011, S-012, S-013]
+  drivetrain: "S-011 no declara la tracción del BRZ: el término «drivetrain» no aparece en el barrido de las 4.202 páginas; «Drive train» es solo rótulo de sección y «AWD All Wheel Drive» figura en el glosario de abreviaturas de p. 45, sin declarar la tracción del BRZ. Fuentes oficiales nuevas (dictamen QA 2026-12-15: G0-BRZ-02 cumplido con reservas registradas; S-012 respalda D-14, D-15 y la spec de precondiciones de arranque; S-013…S-015 pendientes de dictamen QA solo para la promoción de sus propias specs): S-013 p. 1 declara «Drivetrain: Rear-wheel drive with Torsen® limited-slip differential» y S-015 (catálogo oficial Subaru Japón, mercado Japón) indica 駆動方式 FR; S-011 sigue sin declararlo y la tracción no se usa como valor crítico de taller en este borrador"
+  transmissions:
+    - id: 6AT
+      name: "Automática de 6 velocidades (TX6A según S-011 p. 18; también citada en p. 13)"
+      source_refs: [S-011]
+  brakes_note: "Datos de servicio Brembo localizados en S-011 p. 27 («Brake (front/rear) service data», con variante Brembo) y secciones de frenos con variante Brembo BR / FB / RB / PB (aprox. pp. 2089–2199), localizadas por el QA en su barrido y no revisadas. Las pp. 1761–1776 pertenecen a la sección Axle / differential (AD), que menciona «Brembo type» en algunas páginas, pero no es la sección de frenos. Todo lo Brembo queda pospuesto a G2, no revisado y sin uso en este alcance."
+  model_years_note: >-
+    Modelo de trabajo inicial Subaru BRZ 2020 (ZC6, EE. UU., 6AT/FA20). No es
+    tu Toyota GT86 2019 ni sustituye al manual de tu coche. Paquete de
+    formación/desarrollo fail-closed: no se declara equivalencia técnica ni
+    aplicabilidad a la unidad real. Uso interno/local; R-1 no es una licencia;
+    sin autorización de comercialización ni redistribución.
+
+    Identidad de gama: Subaru BRZ 2020 (EE. UU.), primera generación (ZC6),
+    unidad de referencia 6AT/TX6A y motor FA20.
+    Mercado «Estados Unidos»: S-011 no lleva rótulo impreso de mercado
+    localizado en la portada ni en las páginas muestreadas (p. 1: «G4470BE
+    2020») y la cautela sigue registrada en conditions.reservation de las 11
+    specs; la edición EE. UU. 2020 está acreditada por fuentes oficiales de
+    Subaru of America (S-012 Manual del propietario 2020 MSA5M2006A /
+    A4470BE-A; S-013 hoja oficial de especificaciones 2020; S-014 2020
+    Warranty & Maintenance Booklet), según el dictamen QA 2026-12-15 (G0-BRZ-02
+    cumplido con reservas registradas); S-012 respalda D-14, D-15 y la spec
+    de precondiciones de arranque; S-013…S-015 siguen pendientes de dictamen
+    QA solo para la promoción de sus propias specs. Cautela de
+    identidad: en S-011 no tienen página localizada el código de chasis ZC6,
+    «primera generación», el cubicaje de 1998 cc, el tipo constructivo del
+    motor ni la tracción (el barrido no encuentra «ZC6», «1998» ni «boxer»).
+    Fuentes oficiales nuevas (dictamen QA 2026-12-15: G0-BRZ-02 cumplido
+    con reservas registradas; pendientes de dictamen QA solo para la promoción
+    de sus propias specs): S-012 p. 491
+    (Model FA20; «Horizontally opposed, liquid cooled 4 cylinder, 4-stroke
+    gasoline»; 86 × 86 mm; 1998 cm3); S-013 p. 1 («4-cylinder, horizontally
+    opposed (SUBARU BOXER)»; 1,998 cc; «Rear-wheel drive with Torsen®
+    limited-slip differential»; 6-speed automatic optional, Limited only);
+    S-015 (catálogo oficial Subaru Japón, mercado Japón: 型式 DBA-ZC6 /
+    4BA-ZC6 para la gama BRZ 2012/3–2021/3, 1998 cc, FR; aplicabilidad
+    parcial, no acredita por sí solo la edición EE. UU.). La literalidad
+    «primera generación» no consta en estas fuentes. El cubicaje 1998 se
+    registra por identidad de gama, con cautela; el dictamen QA 2026-12-15
+    (G0-BRZ-02) lo da por cumplido con reservas registradas.
+    El campo source_refs de identity y engine es agregado e indica las
+    fuentes registradas que documentan algún campo de identidad; S-011 por sí
+    sola no acredita cada campo. No se declaran potencia, par ni otros datos
+    de motor no citados. Dictamen QA 2026-12-15 (auditoría de pivote BRZ,
+    docs/reviews/2026-12-15-auditoria-pivote-brz-nucleo-adr-0009.md): G0-BRZ-02
+    se da por cumplido con reservas registradas: la edición EE. UU. 2020 está
+    acreditada por las fuentes oficiales S-012/S-013/S-014 (Subaru of
+    America, URL y accessed), ZC6 solo por S-015 (mercado Japón, aplicabilidad
+    parcial) y «primera generación» no consta en fuente; S-011 no acredita
+    esos campos y el pack no los presenta como verificados por S-011.
+  source_refs: [S-011, S-012, S-013, S-015]
+
+# Perfil de la unidad de referencia del pack (BRZ 2020 EE. UU. 6AT/FA20).
+# No es una unidad física y no contiene VIN, matrícula ni datos personales.
+unit_profile:
+  status: incomplete
+  year: 2020
+  first_registration: null
+  market: "Estados Unidos"
+  trim: null
+  transmission: 6AT
+  engine_code: FA20
+  mileage_km: null
+  modifications: []
+  tire_size: null
+  wheel_size: null
+  owner_manual_edition: null
+  maintenance_history_available: null
+  obd_adapter: null
+  private_vin_ref: null
+  notes: >-
+    Unidad de referencia del pack de trabajo inicial (origen ADR-0007; perfil
+    BRZ 2020 EE. UU., 6AT/TX6A, FA20), no una unidad física: sin VIN, matrícula ni datos
+    personales. Solo están informados los cuatro campos críticos (year: 2020;
+    market: Estados Unidos; transmission: 6AT; engine_code: FA20); el resto
+    queda null/[] (status: incomplete). Mercado EE. UU. tomado del registro de
+    S-011, pendiente de confirmar el rótulo impreso del documento (cautela
+    registrada en conditions.reservation de las 11 specs). Dictamen QA
+    2026-12-15: R-1 admisible con condiciones solo para este pack de
+    referencia, uso interno/local, sin comercialización ni redistribución;
+    R-1 no es una licencia. Revisión QA de cierre 2026-12-15
+    (docs/reviews/2026-12-15-pack-referencia-brz-2020-revision-cierre.md):
+    PARTIAL, sin P0/P1/P2 abiertos; P2-1, P2-2, P3-1 y P3-2 cerrados;
+    P3-N1…P3-N4 documentales corregidos después del informe (N3 en este
+    pack); G0-ref PARTIAL y G0 real PARTIAL sin cambio. Las 11 specs de
+    aceite y filtro quedan verified condicionadas dentro de este pack de
+    referencia (R-1 + cautela de mercado), sin volver ejecutable el
+    procedimiento. No es tu Toyota GT86 2019 ni sustituye al manual de tu
+    coche; no se declara equivalencia técnica ni aplicabilidad a la unidad
+    real.
+
+# Candidate specs (24): 11 datos de aceite y filtro de S-011 (p. 13; pp. 935,
+# 1178–1180 y 1188) verified condicionados (R-1 + cautela de mercado; QA
+# 2026-12-15); D-12 y D-13 (intervalos de mantenimiento S-014) siguen
+# unverified y no se usan; D-14 (engine.oil.refill_low_to_full, cantidad
+# aproximada L→F) y D-15 (engine.oil.level_check_wait_time, «más de 5 minutos
+# (umbral mínimo)») pasan a verified por dictamen previo QA 2026-12-15
+# §2.1/§2.2; nueva spec textual verified engine.oil.start_and_leak_check_preconditions
+# (dictamen previo QA §2.3); D-16 (lift.support_points.jack_stand_locations_s016)
+# sigue verified por convalidación acotada del usuario (ADR-0010/T4; S-017;
+# S-016 no aplicable); D-17…D-23 (candidatos S-016) pasan a deprecated por
+# ADR-0011 (no se borran ni se usan). Recuento: 15 verified / 2 unverified /
+# 0 quarantine / 7 deprecated. No se crean specs verified de números de pieza
+# OEM, tolerancias no declaradas, presión de aceite ni Brembo (pospuesto a G2).
+# El pack está validated y el procedimiento estructurado (procedures/cambio-aceite-y-filtro.yaml)
+# es validated / executable: true desde la promoción controlada de 2026-12-15; el estado protegido
+# y los estados auxiliares y de progreso van declarados en states.yaml.
+candidate_specs:
+  - id: engine.oil.capacity_with_filter
+    label: "Capacidad de aceite con cambio de filtro (FA20)"
+    value: 5.4
+    unit: L
+    status: verified
+    origin: "S-011 p. 13 (tabla «Specified oils and amounts», fila FA20, columna «Oil and oil filter: Filling amount at oil replacement»: 5.4 L {5.7, 4.8})"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.capacity_without_filter
+    label: "Capacidad de aceite solo cambiando aceite, sin filtro (FA20)"
+    value: 5.2
+    unit: L
+    status: verified
+    origin: "S-011 p. 13 (tabla «Specified oils and amounts», fila FA20, columna «Only replacing oil»: 5.2 L {5.5, 4.6})"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.viscosity
+    label: "Viscosidad del aceite de motor (FA20)"
+    value: "SAE 0W-20 sintético"
+    unit: SAE
+    status: verified
+    origin: "S-011 p. 13 (aviso «Use 0W-20 (synthetic oil)» y tabla de viscosidad: «0W-20 (synthetic oil)»)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.quality
+    label: "Calidad del aceite de motor (FA20)"
+    value: "API SN/SN PLUS «Resource Conserving» o ILSAC GF-5"
+    unit: "API/ILSAC"
+    status: verified
+    origin: "S-011 p. 13 (tabla de calidad: para API certificado, productos con logotipos SN o SN PLUS «Resource Conserving»; para ILSAC certificado, productos con la marca GF-5 «Starburst»)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.drain_plug_torque
+    label: "Par de apriete del tapón de vaciado del cárter de aceite (FA20)"
+    value: 41.7
+    unit: "N*m"
+    status: verified
+    origin: "S-011 p. 1178 (vista explosionada «Oil & oil filter (FA20)»: 41.7 N*m {425 kgf*cm, 30.8 ft*lbf} en el tapón de vaciado del cárter de aceite); p. 935 (sección EM–77, «Partial engine ASSY (FA20)», paso 10 «Engine oil draining»: retirar la tapa de llenado de aceite, retirar el tapón de vaciado del cárter y la junta e instalar el tapón con una junta nueva tras vaciar el aceite; valor estándar T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf}) y p. 1188 (sección LU–14, «Oil pump ASSY (FA20)», paso 9 «Engine oil draining»: mismo paso de vaciado e instalación con junta nueva; valor estándar T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf})"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.filter_union_torque
+    label: "Par de apriete de la unión del filtro de aceite (operación condicional «as necessary», S-011 p. 1179)"
+    value: 45
+    unit: "N*m"
+    status: verified
+    origin: "S-011 p. 1178 (vista explosionada: 45 N*m {459 kgf*cm, 33.2 ft*lbf} en la unión del filtro de aceite) y p. 1179 (valor estándar T = 45 N·m; nota «Perform this operation as necessary» en el desmontaje y en el montaje de la unión)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: "Quitar/instalar la unión del filtro es una operación condicional: S-011 p. 1179 indica «Perform this operation as necessary»; no es un paso obligatorio del cambio de aceite y filtro."
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.filter_torque
+    label: "Par de apriete del filtro de aceite con SST 18332AA020 (FA20)"
+    value: 14
+    unit: "N*m"
+    status: verified
+    origin: "S-011 p. 1179 (instalación del filtro: valor estándar T = 14 N·m {143 kgf·cm, 10.3 ft·lbf} con SST 18332AA020; 14 N*m en la vista explosionada de p. 1178)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: "Dependencia: par aplicable con la SST 18332AA020; si se combina con torquímetro, la lectura sigue la fórmula T' = T × L2 / (L1 + L2) con L1 = 0,080 m y con SST y torquímetro alineados en una línea (S-011 p. 1179)."
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.filter_sst
+    label: "Código de la herramienta especial SST para desmontar y montar el filtro de aceite (FA20)"
+    value: "18332AA020"
+    unit: "P/N"
+    status: verified
+    origin: "S-011 p. 1179 (desmontaje del filtro e instalación del filtro: «SST 18332AA020»)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.torque_wrench_formula
+    label: "Fórmula de lectura del torquímetro al usar el SST del filtro: T' = T × L2 / (L1 + L2) (T = 14 N·m; L1 = 0,080 m; L2 = longitud efectiva del torquímetro)"
+    value: "T' = T × L2 / (L1 + L2)"
+    unit: "adimensional"
+    status: verified
+    origin: "S-011 p. 1179 (notas bajo el par del filtro: fórmula T'=T×L2/(L1+L2); T' = lectura del torquímetro; T = 14 N·m {143 kgf·cm, 10.3 ft·lbf}; L1 = 0.080 m {3.150 in}; L2 = longitud efectiva del torquímetro en m; nota: el valor de par es válido cuando el SST y el torquímetro se alinean en una línea)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: "Válida con la SST 18332AA020 y el torquímetro alineados en una línea; T = 14 N·m; L1 = 0,080 m (spec engine.oil.torque_wrench_l1)."
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.torque_wrench_l1
+    label: "Longitud L1 de la fórmula de lectura del torquímetro con el SST del filtro (0,080 m)"
+    value: 0.08
+    unit: m
+    status: verified
+    origin: "S-011 p. 1179 (fórmula de lectura del torquímetro: L1 0.080 m {3.150 in})"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: engine.oil.drain_plug_gasket
+    label: "Junta del tapón de vaciado: pieza no reutilizable, sustituir por junta nueva (número de pieza OEM bloqueado, no disponible)"
+    value: "No reutilizable (sustituir por junta nueva; número de pieza OEM no disponible)"
+    unit: "adimensional"
+    status: verified
+    origin: "S-011 p. 1178 (vista explosionada: la junta del tapón de vaciado está marcada como «Non-reusable part»); p. 935 (sección EM–77, «Partial engine ASSY (FA20)», paso 10 «Engine oil draining»: se retira el tapón de vaciado con su junta y se instala con una junta nueva tras vaciar el aceite, T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf}) y p. 1188 (sección LU–14, «Oil pump ASSY (FA20)», paso 9 «Engine oil draining»: instalación del tapón de vaciado con una junta nueva, T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf})"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      reservation: >-
+        R-1: S-011 es un PDF aportado por el usuario con autorización/licencia
+        no verificada; uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; si el
+        Verificador no admite S-011 como fuente primaria del pack de
+        referencia, ninguna spec de este pack puede pasar a verified y el pack
+        quedaría en draft/unverified; admitido R-1 con condiciones por QA el
+        2026-12-15, el pack está validated y el procedimiento
+        validated/executable: true desde la promoción controlada de 2026-12-15.
+        Dictamen R-1 (QA 2026-12-15): admisible
+        con condiciones solo para este pack de referencia, uso interno/local,
+        sin comercialización ni redistribución; R-1 no es una licencia. El
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia). Cautela de mercado (QA 2026-12-15): el rótulo
+        impreso «Estados Unidos» no se ha confirmado en el ejemplar; mercado
+        tomado del registro de S-011; aplicabilidad limitada al pack de
+        referencia, pendiente de confirmación documental; la edición EE. UU.
+        2020 está acreditada por fuentes oficiales estadounidenses (S-012,
+        S-013, S-014), ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial)
+        y «primera generación» no consta en fuente (dictamen QA 2026-12-15:
+        G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y
+        la nueva spec de precondiciones de arranque (verified por dictamen
+        previo QA 2026-12-15); S-013…S-015 y D-12/D-13 (S-014) siguen
+        pendientes de dictamen QA solo para la promoción de sus propias specs.
+    source_refs: [S-011]
+  - id: maintenance.engine_oil.interval_normal
+    label: "Intervalo normal de cambio de aceite de motor y filtro (BRZ 2020 EE. UU., 2020 MY Federal/California)"
+    value: "Cada 6 meses o 9.600 km (6.000 mi), lo que ocurra primero (aceite de motor y filtro)"
+    unit: "adimensional"
+    status: unverified
+    origin: "S-014 p. 28 (tabla «2020 MY All Vehicles – Federal/California Specifications Vehicles»: filas 1 «Engine oil» y 2 «Engine oil filter» marcadas «R» en las columnas de 6, 12, …, 132 meses / 9.600, 19.200, …, km / 6.000, 12.000, …, mi); p. 27 (símbolos: R = Replace) y p. 29 nota 1"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos (Federal/California; Subaru of America)"
+      transmission: "6AT (la tabla del 2020 MY es común a las transmisiones; incluye filas específicas BRZ)"
+      engine: "FA20 (la tabla es del 2020 MY All Vehicles; incluye filas específicas BRZ)"
+      applies_to_unit: true
+      note: "Candidato unverified pendiente de dictamen del Verificador; no usable en simulación/examen. La tabla es multi-modelo del 2020 MY (Subaru of America, Federal/California) con filas específicas BRZ; la aplicabilidad exacta a la unidad de referencia (BRZ 2020 EE. UU. 6AT/FA20) la confirma el Verificador. Sigue unverified tras el dictamen previo QA 2026-12-15 (§2.4) y ADR-0011: no bloquea G0-BRZ-09 mientras no se use en pasos ejecutables ni se presente como verificada."
+      reservation: >-
+        Reserva (2026-12-15): candidato unverified pendiente de dictamen del
+        Verificador; no usable en simulación/examen. Fuente oficial S-014
+        (2020 Warranty & Maintenance Booklet, Subaru of America, actualizado
+        feb-2020): calendario «2020 MY All Vehicles – Federal/California
+        Specifications Vehicles» con filas específicas BRZ; uso interno de
+        consulta y resumen con cita; derechos de autor del fabricante; sin
+        licencia de redistribución verificada; no se copia al workspace.
+        Aplicabilidad a la unidad de referencia pendiente de dictamen QA;
+        sigue unverified tras el dictamen previo QA 2026-12-15 (§2.4) y
+        ADR-0011: no se usa en pasos ejecutables ni en simulación, checklist o
+        examen, y no bloquea G0-BRZ-09 mientras no se use ni se presente como
+        verificada.
+    source_refs: [S-014]
+  - id: maintenance.engine_oil.interval_severe
+    label: "Intervalo de cambio de aceite de motor y filtro en condiciones severas (BRZ 2020 EE. UU.)"
+    value: "Cada 3 meses o 4.800 km (3.000 mi), lo que ocurra primero (aceite de motor y filtro; condiciones severas)"
+    unit: "adimensional"
+    status: unverified
+    origin: "S-014 p. 29 nota 1 («When the vehicle is used under severe driving conditions**, the engine oil and filter should be changed every 3,000 miles (4,800 km) or 3 months»); p. 29 ejemplos de condiciones severas que afectan a los ítems 1 y 2: trayectos cortos repetidos (a), frío extremo (d) y remolque repetido (g)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos (Federal/California; Subaru of America)"
+      transmission: "6AT (la tabla del 2020 MY es común a las transmisiones; incluye filas específicas BRZ)"
+      engine: "FA20 (la tabla es del 2020 MY All Vehicles; incluye filas específicas BRZ)"
+      applies_to_unit: true
+      note: "Candidato unverified pendiente de dictamen del Verificador; no usable en simulación/examen. Condición severa aplicable a aceite y filtro (ítems 1 y 2): trayectos cortos repetidos, frío extremo o remolque repetido (S-014 p. 29). Sigue unverified tras el dictamen previo QA 2026-12-15 (§2.4) y ADR-0011: no bloquea G0-BRZ-09 mientras no se use en pasos ejecutables ni se presente como verificada."
+      reservation: >-
+        Reserva (2026-12-15): candidato unverified pendiente de dictamen del
+        Verificador; no usable en simulación/examen. Fuente oficial S-014
+        (2020 Warranty & Maintenance Booklet, Subaru of America, actualizado
+        feb-2020): calendario «2020 MY All Vehicles – Federal/California
+        Specifications Vehicles» con filas específicas BRZ; uso interno de
+        consulta y resumen con cita; derechos de autor del fabricante; sin
+        licencia de redistribución verificada; no se copia al workspace.
+        Aplicabilidad a la unidad de referencia pendiente de dictamen QA;
+        sigue unverified tras el dictamen previo QA 2026-12-15 (§2.4) y
+        ADR-0011: no se usa en pasos ejecutables ni en simulación, checklist o
+        examen, y no bloquea G0-BRZ-09 mientras no se use ni se presente como
+        verificada.
+    source_refs: [S-014]
+  - id: engine.oil.refill_low_to_full
+    label: "Cantidad aproximada de aceite entre la marca L y la marca F del medidor (FA20)"
+    value: 1.0
+    unit: L
+    status: verified
+    origin: "S-011 p. 1176 (LU-2, leyenda de la ilustración: *4 marca F, *5 marca L, *6 «Approx. 1.0 L (1.1 US qt, 0.9 Imp qt)»); S-012 p. 358 («Oil quantity (Low → Full) 1.1 qt. (1.0 L, 0.9 Imp. qt.)»)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: >-
+        Spec verified (dictamen previo QA 2026-12-15, §2.1): cantidad
+        APROXIMADA de aceite entre las marcas L y F del medidor, para rellenar
+        (S-011 p. 1176 no explicita en el texto a qué magnitud corresponde *6,
+        pero la leyenda lo asocia a las marcas F/L y S-012 p. 358 lo identifica
+        como «Low → Full»). No es la capacidad de llenado inicial (D-01/D-02)
+        ni un valor utilizable en una comprobación de medición (sin tolerancia
+        ni rango publicados). En el relleno, la instrucción es rellenar hasta
+        la marca F comprobando la varilla (S-011 p. 1176 paso 4 «Fill up to
+        the F line»; S-012 p. 358 «Add engine oil slowly, checking the
+        dipstick»), no vaciar 1,0 L a ciegas. Sin tolerance (no se inventa).
+      reservation: >-
+        Reserva (2026-12-15, dictamen previo QA §2.1): (a) valor APROXIMADO,
+        sin precisión decimal atribuible; (b) no usar en comprobaciones de
+        medición (measurement) porque no hay tolerancia ni rango publicados;
+        (c) en el relleno, rellenar hasta F comprobando la varilla, no vaciar
+        1,0 L a ciegas; (d) R-1: S-011 es un PDF aportado por el usuario con
+        autorización/licencia no verificada; el usuario declara (2026-12-15)
+        que S-011 se obtuvo por vía legítima y autoriza su uso interno en el
+        proyecto (declaración registrada, no verificada de forma independiente
+        ni asesoría legal; la licencia sigue sin verificar; no autoriza
+        comercialización ni redistribución; R-1 no es una licencia); uso
+        interno de consulta y resumen con cita; prohibido comercializar o
+        redistribuir hasta aclarar la licencia; (e) cautela de mercado (QA
+        2026-12-15): el rótulo impreso «Estados Unidos» de S-011 no se ha
+        confirmado en el ejemplar; la edición EE. UU. 2020 está acreditada por
+        fuentes oficiales estadounidenses (S-012, S-013, S-014; G0-BRZ-02
+        cumplido con reservas registradas); S-012 es el Manual del propietario
+        oficial EE. UU. 2020 (MSA5M2006A), uso interno de consulta y resumen
+        con cita, derechos de autor del fabricante, sin licencia de
+        redistribución verificada. Sin tolerance (no se inventa).
+    source_refs: [S-011, S-012]
+  - id: engine.oil.level_check_wait_time
+    label: "Espera tras parar el motor antes de comprobar el nivel de aceite: más de 5 minutos (umbral mínimo) (FA20)"
+    value: "> 5"
+    unit: min
+    status: verified
+    origin: "S-011 p. 1176 (LU-2, paso 6: «Five minutes after stopping the engine, check that the engine oil level is between the L and F marks»); S-012 p. 357 («wait more than five minutes for the oil to drain back into the bottom of the engine») y p. 492 («Warm up and turn off the engine, wait more than 5 minutes, and check the oil level on the dipstick»)"
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: >-
+        Spec verified (dictamen previo QA 2026-12-15, §2.2): umbral mínimo
+        «más de 5 minutos» tras parar el motor antes de comprobar el nivel.
+        Diferencia de redacción armonizada: S-011 p. 1176 dice «Five minutes
+        after stopping the engine»; S-012 pp. 357 y 492 dicen «more than five
+        minutes» / «more than 5 minutes». «Más de 5 minutos (umbral mínimo)»
+        satisface ambas y es la lectura conservadora (esperar más evita
+        lecturas falsamente bajas y sobrellenados). Se representa como
+        parámetro de paso (wait_time con @spec(engine.oil.level_check_wait_time)),
+        no como check measurement; sin tolerance (no se inventa).
+      reservation: >-
+        Reserva (2026-12-15, dictamen previo QA §2.2): discrepancia menor de
+        redacción armonizada en «más de 5 minutos (umbral mínimo)»; no mostrar
+        nunca «5 min» como valor exacto; no usar en measurement (sin
+        tolerance). R-1: S-011 es un PDF aportado por el usuario con
+        autorización/licencia no verificada; el usuario declara (2026-12-15)
+        que S-011 se obtuvo por vía legítima y autoriza su uso interno en el
+        proyecto (declaración registrada, no verificada de forma independiente
+        ni asesoría legal; la licencia sigue sin verificar; no autoriza
+        comercialización ni redistribución; R-1 no es una licencia); uso
+        interno de consulta y resumen con cita; prohibido comercializar o
+        redistribuir hasta aclarar la licencia; cautela de mercado (QA
+        2026-12-15): el rótulo impreso «Estados Unidos» de S-011 no se ha
+        confirmado en el ejemplar; la edición EE. UU. 2020 está acreditada por
+        fuentes oficiales estadounidenses (S-012, S-013, S-014; G0-BRZ-02
+        cumplido con reservas registradas); S-012 es el Manual del propietario
+        oficial EE. UU. 2020 (MSA5M2006A), uso interno de consulta y resumen
+        con cita, derechos de autor del fabricante, sin licencia de
+        redistribución verificada.
+    source_refs: [S-011, S-012]
+
+  - id: engine.oil.start_and_leak_check_preconditions
+    label: "Precondiciones de arranque y comprobación de fugas tras el cambio de aceite (FA20)"
+    value: "Antes de arrancar: (1) vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo — S-012 p. 462 prohíbe arrancar con el vehículo sostenido por el gato; por precaución conservadora el pack exige además retirar los soportes y bajar el vehículo al suelo —; (2) motor apagado antes del arranque; (3) freno de estacionamiento aplicado y palanca selectora en P (S-012 pp. 172-173, 182 y 453); (4) aceite llenado y tapa de llenado instalada (S-011 p. 1179; S-012 p. 360); (5) pisar firmemente el pedal del freno y accionar el botón de arranque (versión push-button) o girar la llave a START (versión con llave) (S-012 pp. 172-173 y 182). Tras arrancar, comprobar que no hay fugas en las uniones y tapones intervenidos (S-011 p. 1180); tras parar el motor, esperar más de 5 minutos y comprobar el nivel (S-011 p. 1176; S-012 pp. 357 y 492)."
+    unit: "condición de seguridad"
+    status: verified
+    origin: "S-011 p. 1180 (paso 7 «Engine oil leakage check»: arrancar el motor y comprobar que no hay fugas en las zonas conectadas y apretadas donde se ha trabajado); S-011 p. 1179 (llenado del aceite e instalación de la tapa de llenado); S-011 p. 1176 (LU-2, pasos 5 y 6: arrancar para circular el aceite; espera y comprobación del nivel); S-012 p. 360 (CAUTION al cambiar el aceite: evitar sobrellenado, comprobar la varilla cada vez que se rellena y tapa bien apretada); S-012 p. 453 (antes de elevar: superficie dura y plana, freno de estacionamiento, P en AT, motor apagado); S-012 p. 462 (WARNING del gato: prohibido arrancar o hacer funcionar el motor con el vehículo sostenido por el gato; usar jack stand si es necesario ponerse bajo el vehículo); S-012 pp. 172-173 (arranque con botón, variante AT: freno de estacionamiento aplicado, palanca en P, pisar firmemente el pedal del freno y pulsar el botón) y p. 182 (versión con llave, AT: freno aplicado, palanca en P, pisar el pedal del freno y girar la llave a START); nivel tras parar el motor: S-011 p. 1176 y S-012 pp. 357 y 492 (espera de más de 5 minutos)."
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: >-
+        Spec textual verified (dictamen previo QA 2026-12-15, §2.3): composición
+        de las precondiciones de arranque y comprobación de fugas tras el
+        cambio de aceite. Incluye las dos variantes de arranque porque el
+        unit_profile no declara equipamiento: botón/keyless (S-012 pp. 172-173)
+        y llave (S-012 p. 182). Distingue la prohibición literal de S-012
+        p. 462 (no arrancar ni hacer funcionar el motor con el vehículo
+        sostenido por el gato) de la precaución conservadora añadida por el
+        pack de retirar también los soportes de gato y bajar el vehículo al
+        suelo antes de arrancar: p. 462 NO contiene una frase sobre soportes
+        de gato que prohíba arrancar y no se le atribuye. p. 462 sí exige
+        «Use a jack stand if it is necessary to get under the vehicle» y
+        S-012 p. 453 exige vehículo detenido, freno de estacionamiento, P (AT)
+        y motor apagado antes de elevar. Sin tolerance (spec textual; no
+        usable en measurement).
+      reservation: >-
+        Reserva (2026-12-15, dictamen previo QA §2.3): (a) R-1: S-011 es un PDF
+        aportado por el usuario con autorización/licencia no verificada; el
+        usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y
+        autoriza su uso interno en el proyecto (declaración registrada, no
+        verificada de forma independiente ni asesoría legal; la licencia sigue
+        sin verificar; no autoriza comercialización ni redistribución; R-1 no
+        es una licencia); uso interno de consulta y resumen con cita; prohibido
+        comercializar o redistribuir hasta aclarar la licencia; (b) cautela de
+        mercado (QA 2026-12-15): el rótulo impreso «Estados Unidos» de S-011 no
+        se ha confirmado en el ejemplar; la edición EE. UU. 2020 está
+        acreditada por fuentes oficiales estadounidenses (S-012, S-013, S-014;
+        G0-BRZ-02 cumplido con reservas registradas); S-012 es el Manual del
+        propietario oficial EE. UU. 2020 (MSA5M2006A), uso interno de consulta
+        y resumen con cita, derechos de autor del fabricante, sin licencia de
+        redistribución verificada; (c) precisión de la redacción: la prohibición
+        literal de arrancar con el vehículo sostenido por el gato es de S-012
+        p. 462; la extensión «sin soportes de gato» es una precaución
+        conservadora del pack (no cita literal) y S-012 p. 462 no menciona
+        soportes de gato al prohibir el arranque; (d) la spec textual no
+        sustituye al gate ejecutable del motor: el gate de «vehículo en el
+        suelo» está modelado en el contrato v0.2 (ADR-0012) en el procedimiento
+        (paso 18 lower_vehicle_and_remove_jack_stands y safety_gate
+        «vehicle.supported_on_jack_stands == false» en los pasos 19-24 y en
+        final_checks) y aplicado por el motor; P2-01/P2-02 quedan cerrados en el
+        pack tras el veredicto de QA de 2026-12-15.
+    source_refs: [S-011, S-012]
+
+  # --- Candidatos derivados de S-016 (ADR-0009): app local no oficial t3Portal-GT86.app ----
+  # 86 MY 2017 EE. UU. (XF8S/XFN4); uso interno; no oficial; aplicabilidad al BRZ 2020 no
+  # (applies_to_unit: false), salvo el extracto convalidado registrado en S-017 (ADR-0010/T4).
+  # Estado tras T6 (2026-12-15; dictamen previo QA y ADR-0011): D-16
+  # (lift.support_points.jack_stand_locations_s016) sigue verified por convalidación acotada del usuario
+  # (fuente S-017, extracto XF8S de S-016; no cierra por sí sola el gate S-02 ni la secuencia);
+  # D-17, D-18, D-19, D-20, D-21, D-22 y D-23 pasan a deprecated (no se borran; se conserva el rastro y
+  # no se usan en pasos, parámetros, precondiciones ni checks).
+  - id: lift.support_points.jack_stand_locations_s016
+    label: "Puntos de apoyo con soportes de gato: 4 posiciones convalidadas por el usuario para BRZ 2020 (XF8S, fuente no oficial)"
+    value: "Cuatro posiciones de apoyo con soportes de gato (dos delanteras y dos traseras), una a cada lado en los laterales de los bajos del vehículo, según la vista inferior esquemática de XF8S, ilustración D105260E01: la leyenda «SUPPORT POSITION» identifica cuatro cuadrados (dos por lateral, uno delantero y uno trasero) y los asocia a «Safety stand» y «Swing arm type lift»; los dos círculos rayados «JACK POSITION» son puntos de gato, no de soporte, y no deben usarse como único apoyo. Usar soportes con accesorios de goma (D103831E01 *1 «Rubber Attachment»; D105083E02 «Rubber Attachment»). No se copia la ilustración; la figura local D105260E01 (SHA-256 092691304170…) es la referencia geométrica. No forman parte de esta spec las posiciones «A» del elevador de plataforma de §5/D105261E01 ni la regla §3(e)."
+    unit: "condición de seguridad"
+    status: verified
+    origin: "S-016/S-017 · RM100000000XF8S («VEHICLE LIFT AND SUPPORT LOCATIONS; 2017 MY 86 [06/2016 - ]», Doc ID RM100000000XF8S, Last Modified 10-05-2016), §3 «NOTICE FOR USING JACK AND SAFETY STANDS» (a)-(d), (f)-(h) y §4 «NOTICE FOR USING A SWING ARM TYPE LIFT» (a)-(f); ilustración D105260E01 (SHA-256 092691304170146eb9a48824fa9897d4f25c996c22dd5513aadbe01257c00009) con complementarias D103831E01 (711f5b7501de…), D105083E02 (6d8219863d9e…) y D105261E01 (45eeed77d4f0…; §5, posiciones A, solo contexto, no convalidadas); §3(e) excluida. Aplicabilidad al BRZ 2020 EE. UU. 6AT/FA20 por convalidación expresa del usuario (ADR-0010, 2026-12-15), fuente 86 MY 2017 EE. UU. no oficial; no es equivalencia técnica acreditada."
+    conditions:
+      year: "2020"
+      market: "Estados Unidos"
+      transmission: "6AT"
+      engine: "FA20"
+      applies_to_unit: true
+      note: "Spec verified dentro de este pack de referencia por convalidación acotada del usuario (ADR-0010) y dictamen QA T4; la fuente XF8S es 86 MY 2017 EE. UU., copia local no oficial (S-016/S-017), y solo se convalidan las 4 posiciones de D105260E01 y las reglas compatibles de §3 y §4. No incluye §3(e) (soltar freno de estacionamiento y palanca en N), que contradice S-012 p. 453/462; para elevar rigen las precondiciones de S-012 (freno de estacionamiento, P/R, motor apagado, superficie dura y nivelada, calzos). No incluye las posiciones A de §5/D105261E01. No declara equivalencia técnica general BRZ↔GT86 ni aplica a otros candidatos de S-016. El procedimiento estructurado está validated y executable: true desde la promoción controlada de 2026-12-15 (verificación de cierre de QA PASS de 2026-12-15, docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05); los puntos de apoyo siguen siendo de fuente no oficial S-017 convalidada por el usuario, sin fuente oficial Subaru aplicable ni equivalencia técnica acreditada: no usar como guía de taller verificada para trabajo real bajo el vehículo sin confirmar en fuente oficial Subaru aplicable."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0010 + dictamen QA T4): aplicabilidad al BRZ
+        2020 EE. UU. 6AT/FA20 sustentada exclusivamente en la convalidación
+        expresa del propietario («En la documentación de Toyota GT86 2017 ya
+        aparecen puntos de soporte de gato, se convalidan», 2026-12-15 ~17:50)
+        registrada en ADR-0010; no es fuente oficial ni equivalencia técnica
+        verificada. S-016/S-017 es copia local no oficial aportada por el
+        usuario derivada de documentación de servicio de Toyota (rip de TIS no
+        autorizado según su readme). Uso interno/local; prohibida
+        redistribución, publicación o comercialización; sin copiar texto ni
+        ilustraciones; sin licencia ni autorización de Toyota; declaración del
+        usuario registrada, no verificada de forma independiente ni asesoría
+        legal. Solo 4 posiciones de D105260E01 y reglas compatibles
+        §3(a)-(d), (f)-(h) y §4; §3(e) excluida; posiciones A de §5 fuera;
+        D-17…D-23 no convalidadas. Sustituir por fuente oficial Subaru
+        aplicable cuando exista; la convalidación no autoriza uso externo ni
+        convierte el pack en validated/executable.
+    source_refs: [S-017]
+  - id: lift.jacking.preconditions_s016
+    label: "Precondiciones de elevación con gato/soportes y reglas por tipo de elevador (candidato S-016, XF8S)"
+    value: "Vehículo descargado; superficie nivelada; calzos en las ruedas en todo momento; soportes de seguridad con accesorios de goma en las localizaciones especificadas; prohibido trabajar o dejar el vehículo sostenido solo por el gato; al elevar con gato, soltar primero el freno de estacionamiento y palanca en N; si se eleva todo el vehículo, calzar el eje opuesto (delantero primero → calzos detrás de las ruedas traseras; trasero primero → calzos delante de las delanteras); elevador de 4 columnas: seguir el manual del elevador, no dañar neumáticos/llantas y usar calzos; brazos oscilantes: brazos con accesorios de goma, centro de gravedad centrado, bloquear brazos, elevar hasta separar los neumáticos del suelo y sacudir para comprobar la estabilidad; plataforma: bloques de goma sobre las placas y posiciones A de la ilustración"
+    unit: "condición de seguridad"
+    status: deprecated
+    origin: "S-016 · RM100000000XF8S, §1 vehículo descargado; §2 elevador de 4 columnas; §3 gato y soportes de seguridad (a)–(h); §4 brazos oscilantes; §5 plataforma (posiciones A en la ilustración)"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA 2026-12-15 §2.4): fuente S-016 (86 MY 2017 EE. UU., no oficial, applies_to_unit: false) no aplicable al BRZ 2020; su §3(e) (soltar freno de estacionamiento y palanca en N) contradice S-012 p. 453/462; las precondiciones aplicables ya están en S-012 p. 453 (superficie dura y plana, freno de estacionamiento, P en AT, motor apagado) y p. 462 (usar jack stand si hay que ponerse bajo el vehículo; no arrancar con el vehículo sostenido por el gato); §3(e) excluida por ADR-0010. No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SUPERADA POR S-012 pp. 453 y 462 y por ADR-0010 (solo se convalidan las 4 posiciones de D-16/S-017; §3(e) excluida).
+    source_refs: [S-016]
+  - id: engine.oil.drain_plug_torque_s016
+    label: "Par del tapón de vaciado del cárter según XFN4 (candidato S-016; difiere de D-05)"
+    value: 42
+    unit: "N*m"
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4 («FA20 LUBRICATION: OIL AND OIL FILTER: REPLACEMENT; 2017 MY 86 [06/2016 - ]», Doc ID RM100000000XFN4, Last Modified 10-05-2016), paso 1 «DRAIN ENGINE OIL» (c): «Torque: 42 N·m {425 kgf·cm, 31 ft·lbf}»"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): 42 N·m de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020 y superado por 41,7 N·m de S-011 pp. 935, 1178 y 1188 (2020, FA20), registrado en D-05 (engine.oil.drain_plug_torque, verified). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SUPERADA POR D-05 (engine.oil.drain_plug_torque, verified; S-011 pp. 935, 1178 y 1188).
+    source_refs: [S-016]
+  - id: engine.oil.filter_sst_s016
+    label: "Código de SST del filtro según XFN4 (candidato S-016; difiere de D-08)"
+    value: "09228-22020"
+    unit: "P/N"
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4, paso 2 «REMOVE OIL FILTER SUB-ASSEMBLY» (b) y paso 5 «INSTALL OIL FILTER SUB-ASSEMBLY» (d): «SST: 09228-22020»"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): SST 09228-22020 de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020 y superado por SST 18332AA020 de S-011 p. 1179, registrado en D-08 (engine.oil.filter_sst, verified). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SUPERADA POR D-08 (engine.oil.filter_sst, verified; S-011 p. 1179).
+    source_refs: [S-016]
+  - id: engine.oil.quality_s016
+    label: "Calidad y viscosidad del aceite según XFN4 (candidato S-016; difiere de D-04)"
+    value: "API SL «energy-conserving», SM «energy-conserving», SN «resource-conserving» o ILSAC multigrado; viscosidad SAE 0W-20"
+    unit: "API/ILSAC"
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4, paso 6 «ADD ENGINE OIL» (a): Standard Oil Grade (API SL/SM «energy-conserving», SN «resource-conserving» o ILSAC multigrado) y Oil Viscosity (SAE) 0W-20"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): API SL/SM «energy-conserving», SN «resource-conserving» o ILSAC multigrado de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020 y superado por API SN/SN PLUS «Resource Conserving» o ILSAC GF-5 de S-011 p. 13 y S-012 p. 492 (SAE 0W-20), registrado en D-04 (engine.oil.quality, verified). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SUPERADA POR D-04 (engine.oil.quality, verified; S-011 p. 13; S-012 p. 492).
+    source_refs: [S-016]
+  - id: engine.oil.capacity_dry_fill_s016
+    label: "Capacidad en seco del cárter según XFN4 (candidato S-016)"
+    value: 6.3
+    unit: L
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4, paso 6 «ADD ENGINE OIL»: Standard Capacity «Dry fill 6.3 liters (6.7 US qts, 5.5 Imp. qts)»"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): 6,3 L en seco de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020 (no consta en S-011 p. 13 ni en S-012 pp. 492/560); la capacidad en seco no es cantidad de servicio; sin fuente aplicable que lo respalde. Deprecated por coherencia y limpieza de recuentos (ADR-0011; QA §2.4 consideraba admisible dejarlo unverified). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SIN FUENTE APLICABLE que lo respalde; D-21 (unverified) era admisible según QA §2.4 y se depreca por coherencia y limpieza de recuentos.
+    source_refs: [S-016]
+  - id: engine.oil.filter_union_socket_s016
+    label: "Vaso profundo para retirar/instalar la unión del filtro según XFN4 (candidato S-016)"
+    value: 24
+    unit: mm
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4, paso 3 «REMOVE OIL FILTER UNION» (a) y paso 4 «INSTALL OIL FILTER UNION» (a): «Using a 24 mm deep socket wrench, remove/install the oil filter union»"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): vaso de 24 mm de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020 (S-011 p. 1179 no da medida de vaso); sin fuente aplicable que lo respalde. Deprecated por coherencia y limpieza de recuentos (ADR-0011; QA §2.4 consideraba admisible dejarlo unverified). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SIN FUENTE APLICABLE que lo respalde; D-22 (unverified) era admisible según QA §2.4 y se depreca por coherencia y limpieza de recuentos.
+    source_refs: [S-016]
+  - id: engine.oil.drain_sequence_s016
+    label: "Secuencia candidata de vaciado, cambio de filtro, llenado y comprobación según XFN4 (candidato S-016)"
+    value: "1) Retirar la tapa de llenado; 2) retirar el tapón de vaciado del cárter y vaciar el aceite en un recipiente; 3) limpiar e instalar el tapón con junta nueva (42 N·m); 4) retirar el filtro con SST 09228-22020; 5) retirar la unión del filtro con vaso profundo de 24 mm; 6) instalar la unión a 45 N·m; 7) instalar el filtro (junta lubricada, a mano y con SST a 14 N·m); 8) añadir aceite (0W-20; 5,4 L con filtro / 5,2 L sin filtro / 6,3 L en seco) y colocar la tapa; 9) arrancar el motor y comprobar que no hay fugas en la conexión del filtro; 10) comprobar el nivel de aceite"
+    unit: "adimensional"
+    status: deprecated
+    origin: "S-016 · RM100000000XFN4, «PROCEDURE» pasos 1–8 y CAUTION inicial (ropa y guantes protectores, lavado de la piel, no usar gasolina/disolventes; eliminar aceite y filtros usados en puntos designados)"
+    conditions:
+      year: "2017"
+      market: "Estados Unidos (86 MY 2017; RM2760U; no es el BRZ 2020 EE. UU.)"
+      transmission: "No especificada en la fuente (86 MY 2017 EE. UU.)"
+      engine: "FA20 (XFN4 es específico de FA20; XF8S es sección general del 86 MY 2017 EE. UU. y no cita motor)"
+      applies_to_unit: false
+      note: "Spec deprecated (ADR-0011, 2026-12-15; dictamen previo QA §2.4): secuencia de XFN4 (no oficial, 86 MY 2017, applies_to_unit: false) no aplicable al BRZ 2020, superada por S-011 pp. 935, 1178-1180 y 1188 y S-012; en S-011 p. 1179 la unión del filtro es condicional («Perform this operation as necessary»), no paso numerado obligatorio; además arrastra los conflictos de D-18, D-19 y D-20 (deprecated). No usable en pasos, parámetros, precondiciones ni checks."
+      reservation: >-
+        Reserva (2026-12-15, ADR-0011 y dictamen previo QA §2.4): spec
+        deprecated; no usable en pasos ejecutables, simulación, checklist ni
+        examen; no se borra: se conserva como rastro histórico de S-016 (fuente
+        no oficial aportada por el usuario derivada de documentación de servicio
+        de Toyota, copia local t3Portal-GT86.app; rip de TIS no autorizado según
+        su readme; uso interno/local, sin redistribución, publicación ni
+        comercialización; sin copiar texto ni ilustraciones; sin licencia ni
+        autorización de Toyota; declaración del usuario registrada, no verificada
+        de forma independiente ni asesoría legal). Motivo de la deprecación:
+        SUPERADA POR S-011 pp. 935, 1178-1180 y 1188 y S-012.
+    source_refs: [S-016]
+
+maintenance_context:
+  europe_schedule_ref: null
+  europe_schedule_note: "No hay plan de mantenimiento europeo registrado en este pack de referencia (Subaru BRZ 2020 EE. UU.); no se importan fuentes ni datos del pack toyota-gt86-zn6."
+  us_schedule_note: "S-011 no cubre plan de mantenimiento ni intervalo (barrido completo sin «maintenance schedule»/«periodic maintenance»). Plan oficial EE. UU. localizado en S-014 (2020 Warranty & Maintenance Booklet, Subaru of America, actualizado feb-2020, 32 págs.; pp. 27–29): tabla «2020 MY All Vehicles – Federal/California Specifications Vehicles» con filas específicas BRZ; filas 1 «Engine oil» y 2 «Engine oil filter» con «R» cada 6 meses o 9.600 km (6.000 mi), lo que ocurra primero (p. 28); en condiciones severas, cada 3 meses o 4.800 km (3.000 mi), lo que ocurra primero (p. 29, nota 1; ejemplos que afectan a los ítems 1 y 2: trayectos cortos repetidos, frío extremo y remolque repetido); S-012 (Manual del propietario) pp. 344 y 347 remite al «Warranty and Maintenance Booklet» para el calendario. Los candidatos maintenance.engine_oil.interval_normal y maintenance.engine_oil.interval_severe siguen unverified (dictamen previo QA 2026-12-15 §2.4; ADR-0011): no se usan en pasos ni en simulación/checklist/examen y no bloquean G0-BRZ-09; el recordatorio no está implementado."
+  status: pending
+
+pending:
+  - "G0-BRZ y re-auditoría final: RESUELTO (2026-12-15). QA emitió PASS de G0-BRZ (G0-BRZ-10) el 2026-12-15 en docs/reviews/2026-12-15-reauditoria-final-g0-brz.md (SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1) para el estado auditado pack_hash 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d, sin P0/P1 abiertos y con P2-01/P2-02 abiertos y planificados para ADR v0.2 antes de G1; G0-BRZ-05 quedó cumplido en la re-auditoría QA T3 de 2026-12-15 (ADR-0010). El PASS queda registrado en el pack (pack.yaml/README.md) sin cambiar draft ni executable: false; el cierre formal se completa con el registro de Mavis en docs/04 y docs/08. La transición a validated/executable: true se completó después el 2026-12-15 mediante la promoción controlada (ver la entrada «Contrato v0.2 y migración §9 de ADR-0012»); la migración al contrato v0.2 (ADR-0012 §9) se aplicó el 2026-12-15 y fue auditada PASS."
+  - "Contrato v0.2 y migración §9 de ADR-0012: RESUELTO (2026-12-15). La re-auditoría de QA de la migración emitió PASS (0 P0/P1/P2) y veredicto separado favorable (docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff): etiquetas @0.2 en pack.yaml, vehicle.yaml, sources.yaml y states.yaml (assets/licenses.yaml conserva garage-twin/assets@0.1); 24 pasos; place_jack_stands activa vehicle.supported_on_jack_stands (efecto { state: vehicle.supported_on_jack_stands, value: true }); lower_vehicle_and_remove_jack_stands (action_type: lower_vehicle) lo desactiva (efecto { state: vehicle.supported_on_jack_stands, value: false }); los pasos 19-24 y final_checks llevan safety_gate vehicle.supported_on_jack_stands == false. La promoción controlada de 2026-12-15 deja el pack en status: validated y maint.oil_and_filter en status: validated / executable: true (document: procedures/cambio-aceite-y-filtro.yaml; blocked_by: []); P2-01/P2-02 quedan modelados y cerrados en el pack; el nuevo pack_hash se registra en README.md y pack.yaml. La verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes), con lo que la sesión ejecutable de G1 quedó habilitada desde QA."
+  - "Soportes de gato y fuente oficial: S-011 p. 4 omite los procedimientos de elevación/soportes y el barrido completo de su texto (4.202 páginas) da 0 apariciones de «jack stand», «jack stands», «safety stand», «support location», «lift point», «jack point» y «jack-up»; S-012 p. 462 exige «Use a jack stand if it is necessary to get under the vehicle» pero no define puntos de apoyo con soportes de gato (p. 457 solo nombra el «jack point» del gato del vehículo para cambiar un neumático). D-16 (lift.support_points.jack_stand_locations_s016) es la única spec lift.support_points.* verificada —por convalidación acotada del usuario, no por equivalencia técnica ni fuente oficial—, respaldada por la fuente S-017 (extracto XF8S de S-016; 4 posiciones de D105260E01 y reglas compatibles §3/§4; excluidas §3(e) y las posiciones A de §5/D105261E01) y con conditions 2020/Estados Unidos/6AT/FA20; states.yaml declara el estado protegido vehicle.supported_on_jack_stands (boolean, initial false, protected true, source_refs [S-017]) y los estados auxiliares y de progreso. D-17…D-23 quedan deprecated (ADR-0011); S-016 sigue no aplicable (applies_to_unit: false). Las precondiciones de elevación aplicables son las de S-012 p. 453 (superficie dura y plana, freno de estacionamiento, P en AT, motor apagado) y p. 462 (jack stand; no arrancar con el vehículo sostenido por el gato). Falta fuente oficial Subaru aplicable que sustituya o revise S-017 y la convalidación; el procedimiento está validated/executable: true pero no es guía de taller para la unidad real."
+  - "Licencia de publicación del asset 2D assets/lubrication-2d.svg (P3-05 del dictamen previo QA): obra original del proyecto GarageTwin (Diseñador de Taller 3D, workshop-ux-3d, 2026-12-15; copia byte a byte de packages/viewer-2d/assets/lubrication-2d.svg); uso interno/local; licencia de publicación pendiente de decisión del usuario (sin licencia pública elegida; no redistribuir). Registrado con veracidad en assets/licenses.yaml (sha256 cbb255f9a49e836ae1d4c199640d824f6b900269e5d0d4fc8f5b8970ae79389f); no se inventa licencia."
+  - "Números de pieza OEM (filtro, unión del filtro, tapón de vaciado y junta): sin catálogo oficial accesible; parts.subaru.com (portal de piezas de Subaru of America) devolvió 403/desafío Cloudflare el 2026-12-15 y no se pudo leer la ficha; no se registran números a partir de fragmentos de búsqueda; no inferir ni importar de otros packs."
+  - "Plan de mantenimiento, intervalo y recordatorio: plan oficial localizado en S-014 (2020 Warranty & Maintenance Booklet, SOA, feb-2020, pp. 27–29: aceite y filtro cada 6 meses o 9.600 km/6.000 mi, lo que ocurra primero; condiciones severas cada 3 meses o 4.800 km/3.000 mi) y registrado solo como candidatos unverified D-12/D-13 (maintenance.engine_oil.interval_normal y maintenance.engine_oil.interval_severe), que siguen unverified tras el dictamen previo QA 2026-12-15 §2.4 y ADR-0011; S-012 pp. 344 y 347 remite al Warranty and Maintenance Booklet; el intervalo no es usable en simulación/checklist/examen y el recordatorio no está implementado; no bloquean G0-BRZ-09."
+  - "Confirmar en S-011 el rótulo impreso de mercado EE. UU. (no localizado en portada ni en páginas muestreadas; cautela vigente en conditions.reservation de las 11 specs); la edición EE. UU. 2020 está acreditada por fuentes oficiales estadounidenses S-012 (Manual del propietario MSA5M2006A/A4470BE-A), S-013 (hoja oficial de especificaciones 2020) y S-014 (2020 Warranty & Maintenance Booklet) según el dictamen QA 2026-12-15 (G0-BRZ-02 cumplido con reservas registradas); S-012 respalda D-14, D-15 y la nueva spec de precondiciones de arranque, mientras que S-013…S-015 y D-12/D-13 (S-014) siguen pendientes de dictamen QA solo para la promoción de sus propias specs."
+  - "Licencia de S-011 para uso externo/distribución (R-1): el usuario declara (2026-12-15) que S-011 se obtuvo por vía legítima y autoriza su uso interno en el proyecto (declaración registrada, no verificada de forma independiente ni asesoría legal; la licencia sigue sin verificar; no autoriza comercialización ni redistribución; R-1 no es una licencia). El uso interno queda autorizado por declaración del usuario y admitido con condiciones por QA (2026-12-15; solo este pack de referencia); sigue pendiente la licencia para uso externo/distribución (comercializar, redistribuir o tratar el pack como entregable externo), que requiere aclaración con el usuario, asesoría legal si procede y dictamen del Verificador."
+  - "Brembo (G2): S-011 p. 27 («Brake (front/rear) service data», con variante Brembo) y secciones de frenos BR / FB / RB / PB (aprox. pp. 2089–2199) localizadas por el QA en su barrido, no revisadas; las pp. 1761–1776 son Axle / differential (AD), no la sección de frenos; pospuesto a G2, no revisado y sin uso en este alcance; requiere gates de riesgo alto cuando corresponda."
+  - "Identidad de gama (ZC6, «primera generación», 1998 cc, tipo constructivo del motor y tracción): S-011 sigue sin página localizada (0 apariciones de «ZC6», «1998» y «boxer» en el barrido); documentación oficial nueva con dictamen QA 2026-12-15 (G0-BRZ-02 se da por cumplido con reservas registradas: la edición EE. UU. 2020 está acreditada por S-012/S-013/S-014; ZC6 solo por S-015, mercado Japón, aplicabilidad parcial; «primera generación» no consta en fuente): S-012 p. 491 (FA20; horizontally opposed, liquid cooled 4 cylinder; 1998 cm3), S-013 p. 1 («4-cylinder, horizontally opposed (SUBARU BOXER)»; 1,998 cc; «Rear-wheel drive with Torsen® limited-slip differential»), S-015 (catálogo oficial Subaru Japón, mercado Japón: 型式 DBA-ZC6 / 4BA-ZC6; aplicabilidad parcial, no acredita por sí solo la edición EE. UU.); la literalidad «primera generación» no consta en estas fuentes; no presentar la identidad como verificada por S-011."
+  - "Ilustración de XF8S (figura principal D105260E01; complementarias D103831E01, D105083E02 y D105261E01): inspeccionada en solo lectura para la verificación interna de ADR-0010/T4 (informe QA 2026-12-15, §1.1/§1.3) y no copiada al workspace ni al pack; sus hashes constan en S-017. D-16 (lift.support_points.jack_stand_locations_s016) describe en palabras propias las 4 posiciones de D105260E01 y sigue verified por convalidación acotada del usuario (ADR-0010/T4; S-017), con la reserva de que la geometría exacta solo está en la figura local y no hay fuente oficial Subaru aplicable ni equivalencia técnica acreditada; D105261E01 es §5, posiciones A, solo contexto no convalidado, y la §3(e) queda excluida; D-17…D-23 quedan deprecated por ADR-0011; el gate S-02 sigue fail-closed en runtime (procedimiento validated/executable: true desde el 2026-12-15; la verificación de cierre de QA emitió PASS el 2026-12-15, docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; sesión ejecutable de G1 habilitada desde QA)."
+  - "Fuentes S-016/S-017 y dictámenes QA: S-016 sigue admitida condicionalmente como fuente no oficial aportada por el usuario (ADR-0009; su readme declara rip de TIS sin permiso), con aplicabilidad al BRZ 2020 no (applies_to_unit: false) y solo como registro histórico de candidatos deprecated D-17…D-23 (ADR-0011) y rastro de S-017; S-017 (ADR-0010/T4, no oficial, applies_to_unit: true solo para el extracto XF8S convalidado) respalda la spec D-16. Re-auditoría final de G0-BRZ: PASS emitido el 2026-12-15 (G0-BRZ-10); sustituir S-016/S-017 por fuente oficial Subaru aplicable cuando exista (pasarían a deprecated conservando el rastro)."
+  - "Procedimiento estructurado, estados y bindings 2D: RESUELTO (2026-12-15). procedures/cambio-aceite-y-filtro.yaml, creado en draft y migrado al contrato v0.2 el 2026-12-15 (ADR-0012 §9), es el Procedure validated / executable: true tras la promoción controlada de 2026-12-15 (re-auditoría de QA de la migración: PASS, 0 P0/P1/P2; veredicto separado favorable en docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff): 24 pasos, 3 opcionales de la unión del filtro, final_checks sin measurement; place_jack_stands activa el estado protegido, lower_vehicle_and_remove_jack_stands lo desactiva y los pasos 19-24 y final_checks llevan safety_gate vehicle.supported_on_jack_stands == false; states.yaml con el estado protegido, 4 estados auxiliares y 17 estados de progreso; 9 partes, 5 herramientas, 1 consumible, assets/lubrication-2d.svg y assets/licenses.yaml. El manifiesto (pack.yaml) usa procedures/cambio-aceite-y-filtro.yaml como document del procedimiento y procedures/cambio-aceite-y-filtro.md queda como guía narrativa. P2-01/P2-02 quedan cerrados en el pack; la verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes), con lo que la sesión ejecutable de G1 quedó habilitada desde QA."
+  - "Manual de servicio oficial europeo del Toyota GT86 ZN6 2019 (o confirmación OEM equivalente) para la unidad real; cuando se obtenga, migrar y reverificar en el pack toyota-gt86-zn6 y marcar este pack de referencia como deprecated."
+  - "Registro de la pasada T6: CUMPLIDO (2026-12-15). La Trazabilidad de la ADR-0011, docs/04-hoja-de-ruta.md, docs/08-backlog-mvp.md y packages/viewer-2d/README.md (P3-04) ya citan la pasada T6 y el pack_hash 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d (F-P3-C). Queda pendiente, fuera de la propiedad del Archivista, el registro del PASS de G0-BRZ (G0-BRZ-10) y de su informe (SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1) en docs/04, docs/08, docs/00, docs/03, docs/fuentes.md, README raíz, visual/garage-twin-plan.html y la Trazabilidad de la ADR-0011, y retirar P3-04 de docs/04-hoja-de-ruta.md:65."

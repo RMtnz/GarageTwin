@@ -1,0 +1,202 @@
+# GarageTwin Vehicle Pack · manifiesto
+# Contrato v0.2 (ADR-0012/ADR-0013): migración del pack GT86 aplicada el 2026-12-17 y promoción
+# controlada a validated / executable: true el 2026-12-17 (veredicto separado favorable de QA,
+# docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md; condiciones CP-A…CP-G): etiquetas
+# @0.2 en pack.yaml, vehicle.yaml, sources.yaml y states.yaml
+# (assets/licenses.yaml conserva garage-twin/assets@0.1); 25 specs = 19 verified / 5 unverified
+# (4 aproximaciones de identificación ADR-0014 + engine.oil.quality_sn_plus_rm2098) / 0 quarantine /
+# 1 deprecated; 27 estados; lift.support_points.jack_stand_locations_rm2098 promovida a verified el
+# 2026-12-17 tras la re-auditoría de QA favorable (CP-01…CP-06);
+# 9 partes, 11 herramientas, 3 consumibles; 1 procedimiento estructurado validated / executable: true
+# (23 pasos, ninguno opcional);
+# 1 asset 2D con licencia registrada. El pack_hash vigente es el que reporta `npm run validate:packs`.
+schema: garage-twin/vehicle-pack@0.2
+id: toyota-gt86-zn6
+version: 0.1.0-plan
+status: validated        # draft | review | validated | deprecated
+language: es-ES
+title: "Toyota GT86 (ZN6) · gama europea, primera generación"
+description: >-
+  Pack del simulador GarageTwin para el Toyota GT86 (ZN6), en reactivación
+  (2026-12-17; ADR-0013). Identidad de gama verificada con
+  fuentes oficiales localizadas. Unidad del usuario perfilada parcialmente:
+  mercado España, año 2019 declarado por el usuario (mes pendiente),
+  transmisión 6AT confirmada por la ficha de la unidad (S-013), código de motor
+  FA20 tomado de la identidad de la gama FA20 (S-003/S-012) y usado para la
+  aplicabilidad por token —la ficha TechDoc de la unidad (S-013) no muestra el
+  código de motor y su confirmación en la etiqueta/placa de la unidad (sin VIN)
+  queda pendiente como reserva declarada por el propietario (2026-12-17), no
+  bloqueante para la simulación—, frenos Brembo delanteros y
+  traseros y neumáticos 215/45R17 87W de verano sobre llanta 17×7,5J (ficha
+  Toyota Techdoc Vehicle Summary de la unidad, S-013; documento local privado no
+  versionado). Manual del propietario localizado y contrastado a texto completo:
+  OM18092S (S-012; «edición española desde 10/2017» según pista de catálogo de
+  terceros), aplicable a la unidad como mejor edición oficial localizada con
+  reserva de aplicabilidad P2-1 (sin confirmación oficial de aplicabilidad al
+  MY2019); OM18075S (S-009) queda como referencia histórica de la edición
+  anterior. Dictamen del Verificador de Seguridad y Calidad de 2026-12-15
+  (docs/reviews/2026-12-15-g0-revision-om18092s.md): G0 = PARTIAL; 9
+  especificaciones de OM18092S (aceite, nivel, par de tuercas, presión de
+  neumáticos y precondición de elevación) verified con conditions y reserva
+  P2-1, conservadas sin tocar. Biblioteca Toyota TechDoc descargada el
+  2026-12-16 (biblioteca-privada/GT86/; uso personal, no redistribuible):
+  RM2098-ES (manual de reparación europeo en español, S-014; temas revisados
+  como fuente de alcance acotado S-020), NCF-ES (S-015), EWD-EM2098 (S-016),
+  BRM-ES (S-017), SDS-ES (S-018) y BL-TSB (S-019), registradas en sources.yaml
+  (20 fuentes, S-001…S-020). Reevaluación QA de 2026-12-17
+  (docs/reviews/2026-12-17-reevaluacion-g0-gt86-biblioteca-techdoc.md): G0 =
+  PARTIAL (0 P0/P1, 5 P2, 10 P3). Aplicadas sus condiciones C-01…C-07: 8 specs
+  nuevas de RM2098-ES (temas RM1000000011C43, variante 201203–201903, y
+  RM100000001IGGK, variante 201903) promovidas a verified —pares 42/14/45 N·m,
+  capacidad en seco 6,3 L solo para llenado en seco con motor vacío (C-05), SST
+  09228-22020, junta nueva, lubricación de la goma de sellado y secuencia del
+  cambio (C-06: el arranque exige vehículo en el suelo/lower_vehicle en v0.2)—
+  con reserva propia de variante (regla inferida de los metadatos
+  term-date-from/to; no documentada en el manual; no es confirmación de Toyota
+  por VIN). Dictamen de resolución de la contradicción freno/palanca de
+  2026-12-17 (docs/reviews/2026-12-17-dictamen-resolucion-contradiccion-freno-palanca-gt86.md):
+  rige OM18092S p. 394 (freno de estacionamiento firmemente accionado y palanca
+  en P [6AT] o R [6MT]) con calzos obligatorios y las precauciones compatibles
+  de RM2098-ES RM1000000011BNH; la instrucción de RM2098-ES de soltar el freno
+  y poner N no se adopta en el simulador; lift.rm2098_lift_precautions queda
+  reescrita y verified y lift.parking_brake_rm2098_conflict pasa a deprecated.
+  Total: 25 specs (19 verified, 5 unverified, 0 quarantine y 1 deprecated).
+  Sigue unverified engine.oil.quality_sn_plus_rm2098 (variante 201903, no
+  aplicable). Los cuatro números de pieza OEM de S-010 son aproximaciones de
+  identificación no verificadas, usables en simulación con aviso y no usables en
+  taller real (ADR-0014); su confirmación de fidelidad con catálogo EPC oficial
+  queda como pendiente no bloqueante. RM2098-ES no da números de pieza OEM en
+  los temas revisados. Las ilustraciones de puntos de soporte de
+  RM1000000011BNH (D103831E01, D105260E01, D105083E02, D105261E01) están
+  localizadas y revisadas visualmente el 2026-12-17 (sin reproducirlas en el
+  pack; uso interno); las posiciones están registradas en la spec
+  lift.support_points.jack_stand_locations_rm2098, promovida a verified el
+  2026-12-17 tras la re-auditoría de QA favorable (condiciones CP-01…CP-06;
+  docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md);
+  la elevación sigue sujeta a los gates del procedimiento; el pack fue
+  promovido a validated y maint.oil_and_filter a executable: true el
+  2026-12-17 tras el veredicto separado favorable de QA
+  (docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md) y la
+  promoción controlada CP-A…CP-G. Verificación final de cierre de G0-GT86 de
+  2026-12-17
+  (docs/reviews/2026-12-17-verificacion-final-cierre-g0-gt86.md; SHA-256
+  443e2f33485b881940cf79b8310a9f1302f61b25ecd5f212b4343d4923635a25): G0-GT86
+  CERRADO (PASS) con el criterio de ADR-0013 §6.1, 0 P0, 0 P1, 5 P2 y 14 P3,
+  con las condiciones residuales P2-01…P2-05; el cierre no declara verified
+  ningún dato nuevo. El procedimiento maint.oil_and_filter está promovido a
+  validated / executable: true el 2026-12-17 tras el veredicto separado
+  favorable de QA (condicionado a CP-A…CP-H) y la promoción controlada (la
+  spec de puntos de soporte lift.support_points.jack_stand_locations_rm2098
+  está verified desde el 2026-12-17 tras la re-auditoría de QA favorable).
+  Perfil de unidad (verificación QA de 2026-12-17, P2-01/P2-02): el
+  motor/compilador solo exige year, market, transmission y engine_code (los
+  cuatro poblados); el resto de campos pendientes (mes de primera
+  matriculación, acabado, kilometraje, modificaciones, historial de
+  mantenimiento y adaptador OBD) son datos pendientes para la unidad real,
+  asumidos como reserva declarada por decisión del propietario (2026-12-17) y
+  no bloqueantes para la simulación, sin bloqueo automático de sesión en el
+  contrato actual. Limitación declarada P2-N1: el perfil 6MT no se habilita
+  (la unidad es 6AT) hasta verificar su aplicabilidad.
+  Migración al contrato v0.2 y vertical estructurada del cambio de aceite y filtro
+  (2026-12-17, Archivista GT86; ADR-0012/ADR-0013; promoción controlada a validated / executable: true el 2026-12-17):
+  etiquetas @0.2 en pack.yaml, vehicle.yaml y sources.yaml (más states.yaml);
+  states.yaml con 27 estados booleanos (1 protegido vehicle.supported_on_jack_stands,
+  7 auxiliares — vehicle.parking_brake_set, vehicle.shift_in_park,
+  vehicle.shift_in_reverse para 6MT no usada por la unidad, vehicle.engine_off,
+  vehicle.level_hard_surface, vehicle.wheel_chocks_placed y vehicle.unloaded
+  (vehículo sin carga, RM2098-ES RM1000000011BNH bnh:39), los cinco gates del
+  dictamen QA 2026-12-17 §7.7 más vehicle.unloaded y el estado de 6MT — y 19 de
+  progreso); spec
+  lift.support_points.jack_stand_locations_rm2098 registrada en vehicle.yaml y
+  promovida a verified el 2026-12-17 tras la re-auditoría de QA favorable con
+  condiciones CP-01…CP-06 (source_refs [S-020]; tema RM1000000011BNH e
+  ilustración D105260E01 revisada visualmente sin reproducirla, sin coordenadas);
+  asset 2D original assets/gt86-lubrication-2d.svg (copia byte a byte de
+  packages/viewer-2d/assets/gt86-lubrication-2d.svg, SHA-256 4e2ec14c…c988;
+  obra original del proyecto; licencia de publicación pendiente de decisión del
+  usuario; uso interno/local, no redistribuir) con registro en assets/licenses.yaml;
+  9 partes, 11 herramientas (incluidas las EPI y las tres de seguridad: gato,
+  soportes y calzos), 3 consumibles; procedimiento estructurado
+  procedures/cambio-aceite-y-filtro.yaml (validated, executable: true; 23 pasos,
+  ninguno opcional: la unión del filtro es ordinaria y encadena extracción →
+  instalación → apriete a 45 N·m; contrato v0.2: prepare_vehicle activa los
+  seis estados auxiliares — incluido vehicle.unloaded —, place_jack_stands activa el estado protegido con
+  parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098),
+  lower_vehicle_and_remove_jack_stands lo desactiva con los mismos support_points,
+  y los pasos 19-23 y final_checks llevan safety_gate
+  «vehicle.supported_on_jack_stands == false»; el paso start_engine exige además
+  parking_brake_set, shift_in_park y engine_off == true). Recuento: 25 specs
+  (19 verified, 5 unverified, 0 quarantine,
+  1 deprecated). Promovido a status: validated y executable: true el
+  2026-12-17 (veredicto separado favorable de QA y promoción controlada;
+  prepare_vehicle con checks: [] y safety_gate: false corrigiendo P1-N1).
+vehicle_ref: vehicle.yaml
+sources_ref: sources.yaml
+
+applies_to:
+  make: Toyota
+  model: GT86
+  chassis_code: ZN6
+  generation: primera
+  market: Europa
+  years: "gama europea ZN6; la unidad del usuario declara año 2019 (mes de primera matriculación pendiente)"
+  engines: [FA20]
+  # Unidad del usuario: 6AT confirmado por la ficha Toyota Techdoc Vehicle Summary (S-013).
+  # 6MT se contempla solo para pasos/especificaciones con aplicabilidad común verificada;
+  # lo específico de 6AT no se extrapola a 6MT.
+  transmissions: [6MT, 6AT]
+
+scope:
+  stem: "Ensayo de mantenimiento y diagnóstico básico antes del taller real"
+  risk_policy:
+    fail_closed: true
+    simulation_requires_verified_specs: true
+    require_unit_profile_for_critical_conditions: true
+    require_visual_2d_binding: true
+    visual_3d_optional: true
+    personal_data_in_pack: false
+    full_manuals_in_pack: false
+
+procedures:
+  - id: maint.oil_and_filter
+    title: "Cambio de aceite y filtro de aceite"
+    status: validated
+    executable: true
+    risk: medium
+    document: "procedures/cambio-aceite-y-filtro.yaml"
+    note: "Procedimiento estructurado v0.2 (validated, executable: true desde la promoción controlada del 2026-12-17 tras el veredicto separado favorable de QA, docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md; 23 pasos, ninguno opcional: la unión del filtro es ordinaria y encadena extracción → instalación → apriete a 45 N·m; prepare_vehicle con checks: [] y safety_gate: false [CP-A/P1-N1]; los seis estados auxiliares siguen exigiéndose como precondición y gate en place_jack_stands y cinco en la bajada); uso interno de simulación, no es una guía de taller real; guía narrativa en procedures/cambio-aceite-y-filtro.md."
+    blocked_by: []
+  - id: brake.front_pads_and_discs
+    title: "Sustitución de pastillas y discos de freno delanteros"
+    status: planned
+    executable: false
+    risk: high
+    document: null
+    note: "Se aborda en el Tramo 2; requiere tabla de verdad y procedimiento propios."
+
+diagnostics:
+  - id: diag.p0301_misfire_cylinder_1
+    title: "Fallo de encendido en cilindro 1 (P0301) · caso formativo"
+    status: draft
+    executable: false
+    synthetic: true
+    risk: low
+    document: "diagnostics/p0301-fallo-encendido.md"
+    note: "Escenario sintético; no reproduce exactamente la ECU real hasta validación."
+
+quality:
+  source_policy: "Cada spec crítica requiere source_id, edición, mercado y localización."
+  review_required_by: qa-safety-verifier
+  last_reviewed: "2026-12-17"
+  # Revisión vigente: veredicto separado de QA para validated / executable: true del pack GT86 (2026-12-17; FAVORABLE CONDICIONADO con CP-A…CP-H; P1-N1 bloqueante corregible en la promoción, P2-N1 6MT, P3-N3/P3-N4; veredicto global de la auditoría PARTIAL). SHA-256 del informe: b8cf93d38f8d1294bfea54a96a5e679eb9589f000c27dbd60198e38d477ead4b. Sustituye como revisión vigente a la verificación final de cierre de G0-GT86 (2026-12-17; G0-GT86 CERRADO (PASS), SHA-256 443e2f33485b881940cf79b8310a9f1302f61b25ecd5f212b4343d4923635a25), que sigue vigente como cierre de G0, y cita la re-auditoría de corrección de la vertical y de la spec de soportes (docs/reviews/2026-12-17-reauditoria-correccion-vertical-gt86-y-spec-soportes.md) y el dictamen de resolución de la contradicción freno/palanca (2026-12-17). Verificación de cierre de QA de la promoción emitida el 2026-12-17 (docs/reviews/2026-12-17-verificacion-cierre-promocion-gt86.md, SHA-256 9cccafc0fd378b0224659114eb6c73508618892edfb79fefcab1c2641c9d44e0): PASS técnico y de seguridad, PARTIAL documental (P2-N2, P3-N5 y P3-N6 corregidos en la pasada editorial CP-I); se registra como referencia y no sustituye como last_review_report al veredicto separado.
+  last_review_report: "docs/reviews/2026-12-17-veredicto-separado-validated-gt86.md"
+  open_blockers:
+    - "Reserva declarada (decisión del propietario, 2026-12-17): perfil de unidad parcial y declarado (status: incomplete; year 2019, market España, transmission 6AT por S-013, engine_code FA20 tomado de la identidad de gama FA20, S-003/S-012, usado para la aplicabilidad por token). La confirmación del código de motor en la etiqueta/placa de la unidad (sin VIN) queda pendiente como verificación posterior, no bloqueante para la simulación; pendientes para la unidad real y no fabricados: mes de primera matriculación, acabado, kilometraje, modificaciones, historial de mantenimiento y adaptador OBD (no bloquean executable: true para simulación; unit_profile.status no pasa a complete)"
+    - "Reserva declarada: plan de mantenimiento e intervalo exacto sin confirmar (S-005 candidato; reserva P2-1 de aplicabilidad de OM18092S al MY2019) y recordatorio de mantenimiento sin verificar (no consta en OM18092S)"
+    - "Reserva declarada: re-verificación de la p. 394 de OM18092S cuando el PDF esté disponible (lift.jack_precondition verificada en el informe QA 2026-12-15 con reserva P2-1; calzos obligatorios por decisión QA de 2026-12-17; contradicción freno/palanca resuelta, ver lift.parking_brake_rm2098_conflict, deprecated)"
+    - "Reserva declarada: fidelidad de los cuatro números de pieza OEM con catálogo EPC/FRT oficial (2019 6AT, por VIN, nunca en el pack); son aproximaciones de identificación unverified ADR-0014, usables en simulación con aviso «Aprox.» y nunca en taller real, sustituibles por dato oficial manual"
+    - "Reserva declarada: licencia de publicación del asset 2D assets/gt86-lubrication-2d.svg pendiente de decisión del usuario (registro en assets/licenses.yaml: obra original del proyecto, uso interno/local, no redistribuir)"
+    - "Limitación declarada P2-N1 (veredicto separado de QA 2026-12-17): una unidad 6MT puede abrir sesión y ejecutar el procedimiento de 6AT; el perfil 6MT no se habilita y la edición de perfil no se habilita hasta cerrar esta limitación (la unidad es 6AT). Las 8 specs de RM2098-ES declaran «6AT y 6MT (tema común de gama; no consta transmisión en el tema)»; no se extrapola a 6MT nada específico de 6AT"
+    - "Procedimiento de frenos aún no redactado (la unidad monta frenos Brembo delanteros y traseros según S-013; faltan datos de servicio)"
+    - "Caso P0301 sin causa oculta ni pruebas definidas"
+  # Pendiente no bloqueante (ADR-0014): confirmar la fidelidad de los 4 números de pieza OEM aproximados con catálogo EPC/FRT oficial (2019 6AT, por VIN); sustituibles por dato oficial manual.

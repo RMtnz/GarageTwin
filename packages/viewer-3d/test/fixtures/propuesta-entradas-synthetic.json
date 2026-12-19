@@ -1,0 +1,126 @@
+{
+  "vehiculo": {
+    "id": "vehiculo-sintetico-a",
+    "label": "Vehículo sintético A (fixture, sin relación con modelos reales)"
+  },
+  "plantilla": "plantilla-vehiculo-generica",
+  "manifiesto": {
+    "fotos": [
+      {
+        "id": "sintetica-vano-01",
+        "archivo": "sintetica-vano-01.png",
+        "zona": "vano",
+        "encuadre": "vista-general-sintetica",
+        "descripcion": "Fixture sintético A (no es una foto real).",
+        "fecha": "2026-01-01",
+        "referencia_escala": false
+      },
+      {
+        "id": "sintetica-vano-02",
+        "archivo": "sintetica-vano-02.png",
+        "zona": "vano",
+        "encuadre": "lado-derecho-sintetico",
+        "descripcion": "Fixture sintético B (no es una foto real).",
+        "fecha": "2026-01-01",
+        "referencia_escala": false
+      },
+      {
+        "id": "sintetica-bajos-01",
+        "archivo": "sintetica-bajos-01.png",
+        "zona": "bajos",
+        "encuadre": "bajos-sinteticos",
+        "descripcion": "Fixture sintético C (no es una foto real).",
+        "fecha": "2026-01-01",
+        "referencia_escala": false
+      }
+    ],
+    "zonas_esperadas": [
+      "carroceria",
+      "vano",
+      "bajos",
+      "ruedas"
+    ],
+    "notas": "Fixture sintético para pruebas de F2: sin fotos reales ni datos personales."
+  },
+  "fuentes": [
+    {
+      "id": "f-manual-sintetico",
+      "tipo": "usuario",
+      "titulo": "Manual sintético de referencia A",
+      "procedencia": "Documento sintético de pruebas (sin contenido real)",
+      "licencia": "Uso interno de pruebas; sin licencia pública",
+      "uso": "interno",
+      "localizacion": "Fixture sintético, sección A.1"
+    },
+    {
+      "id": "f-catalogo-sintetico",
+      "tipo": "oficial",
+      "titulo": "Catálogo sintético de referencia B",
+      "procedencia": "Publicación sintética de pruebas (sin contenido real)",
+      "licencia": "Uso interno de pruebas",
+      "uso": "interno",
+      "localizacion": "Fixture sintético, tabla B.2"
+    }
+  ],
+  "medidas": [
+    {
+      "id": "m-largo-sintetico",
+      "label": "Largo de referencia sintético",
+      "zona": "carroceria",
+      "valor_mm": 4000,
+      "fuente": "f-catalogo-sintetico",
+      "localizacion": "Fixture sintético, tabla B.2"
+    },
+    {
+      "id": "m-vano-sintetico",
+      "label": "Ancho de vano sintético",
+      "zona": "vano",
+      "valor_mm": 900,
+      "fuente": "f-manual-sintetico",
+      "localizacion": "Fixture sintético, sección A.1"
+    }
+  ],
+  "piezas": [
+    {
+      "id": "p-tapa-sintetica",
+      "label": "Tapa sintética de llenado",
+      "zona": "vano",
+      "estado": "presente",
+      "evidencia": {
+        "foto": "sintetica-vano-01",
+        "preset": "plantilla_general",
+        "nota": "Visible en el fixture sintético A."
+      }
+    },
+    {
+      "id": "p-bandeja-sintetica",
+      "label": "Bandeja sintética inferior",
+      "zona": "bajos",
+      "estado": "aproximada",
+      "evidencia": {
+        "foto": "sintetica-bajos-01",
+        "preset": "plantilla_planta",
+        "nota": "Referencia sintética C."
+      }
+    },
+    {
+      "id": "p-carenado-sintetico",
+      "label": "Carenado sintético lateral",
+      "zona": "carroceria",
+      "estado": "ausente",
+      "evidencia": {
+        "foto": "sintetica-vano-02",
+        "nota": "Sin evidencia concluyente en el fixture sintético."
+      }
+    },
+    {
+      "id": "p-rueda-sintetica",
+      "label": "Rueda sintética delantera",
+      "zona": "ruedas",
+      "estado": "presente",
+      "evidencia": {
+        "preset": "plantilla_perfil"
+      }
+    }
+  ]
+}

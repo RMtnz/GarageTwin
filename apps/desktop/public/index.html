@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarageTwin · Taller 3D (sesión local)</title>
+  <!-- Favicon local propio: SVG de la marca ya servido por la app. Evita el 404 de /favicon.ico
+       sin recursos externos ni binarios nuevos; la CSP (img-src 'self' data:) lo permite. -->
+  <link rel="icon" type="image/svg+xml" href="/icons/gt-mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Estilos del visor 3D (paquete del visor). Si la ruta no está servida, la UI sigue en 2D. -->
+  <link rel="stylesheet" href="/viewer3d/viewer-3d.css">
+  <!-- Estilos del modo juego (HUD mínimo sobre la escena 3D). -->
+  <link rel="stylesheet" href="/juego.css">
+</head>
+<body data-modo="juego">
+  <!-- Vista única de la aplicación: modo juego 3D (GT-157). La escena 3D ocupa la ventana; aquí
+       solo hay HUD mínimo, cinturón de herramientas y paneles desplegables. No contiene reglas
+       de dominio: todo lo que se ve sale del estado que devuelve la API. -->
+  <div id="juego" class="juego">
+    <!-- Escena 3D a pantalla completa: nodos reubicados de la antigua pantalla Taller (GT-157).
+         La escena es una proyección de presentación; el procedimiento manda. -->
+    <div id="viewer3d-card" class="juego-escena" hidden>
+      <div id="viewer3d" class="viewer3d"></div>
+      <p id="viewer3d-status" class="viewer3d-status" role="status" aria-live="polite"></p>
+      <section id="viewer3d-panel" class="viewer3d-panel" aria-live="polite" hidden>
+        <p id="viewer3d-panel-kind" class="viewer3d-panel-kind"></p>
+        <h4 id="viewer3d-panel-title"></h4>
+        <p id="viewer3d-panel-state" class="viewer3d-panel-state" data-state="idle"></p>
+        <p id="viewer3d-panel-reason" class="viewer3d-panel-reason" hidden></p>
+        <p id="viewer3d-panel-note" class="hint"></p>
+        <p id="viewer3d-panel-node" class="hint mono"></p>
+        <button type="button" id="viewer3d-panel-close">Cerrar</button>
+      </section>
+      <nav id="viewer3d-presets" class="viewer3d-presets" aria-label="Vistas del modelo"></nav>
+      <div id="viewer3d-tools-box" class="viewer3d-tools-box" hidden>
+        <h4 class="viewer3d-tools-title">Herramientas de la escena de taller</h4>
+        <p class="hint">Formas ilustrativas: el carro, el gato, los soportes y los calzos no son una referencia de taller ni un dato del pack. La herramienta del paso activo se marca con texto, no solo con color.</p>
+        <ul id="viewer3d-tools" class="viewer3d-tools"></ul>
+      </div>
+      <p id="viewer3d-note" class="hint" hidden></p>
+      <p class="viewer3d-attribution-line">
+        «Toyota GT86 3D Model (Free)» de
+        <a href="https://sketchfab.com/mpgs.studio">Mpgs.studio3DModels</a> ·
+        licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        <a href="https://sketchfab.com/3d-models/toyota-gt86-3d-model-free-ec05296ddf2f4c22a570512245d1fba0">ficha en Sketchfab</a>.
+      </p>
+    </div>
+
+    <!-- Velo de carga: tapa la escena hasta que el modelo fiel está listo; el primer fotograma
+         visible usa ya el encuadre de juego (nunca un primer plano del coche). -->
+    <div id="juego-cargando" class="juego-cargando" role="status" aria-live="polite" hidden>
+      <span class="juego-cargando-texto">Cargando el vehículo…</span>
+    </div>
+    <div class="juego-top">
+      <div class="juego-top-left">
+        <span id="juego-pack" class="juego-pack">GT86</span>
+        <span id="juego-paso-pill" class="juego-pill">Paso 0/0</span>
+        <span id="juego-paso-titulo" class="juego-paso-titulo"></span>
+      </div>
+      <div id="juego-progress" class="juego-progress" role="progressbar" aria-label="Progreso del trabajo" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+        <span id="juego-progress-fill" class="juego-progress-fill"></span>
+      </div>
+      <!-- Marca de trabajo completado (celebración sobria; solo presentación). -->
+      <span id="juego-progress-check" class="juego-progress-check" aria-hidden="true" hidden>✓</span>
+      <div class="juego-top-right" role="group" aria-label="Controles de la escena">
+        <button id="juego-btn-capo" type="button" class="juego-btn" aria-pressed="false">Capó</button>
+        <button id="juego-btn-camara" type="button" class="juego-btn" aria-haspopup="true" aria-expanded="false" aria-label="Cámara: elegir vista">Cámara</button>
+        <button id="juego-btn-ayuda" type="button" class="juego-btn juego-btn-icon" aria-label="Ayuda del paso" aria-expanded="false">?</button>
+        <button id="juego-btn-menu" type="button" class="juego-btn juego-btn-icon" aria-label="Menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- Presets de cámara del juego: los botones los pinta app.js desde JUEGO_CAMARAS. -->
+    <div id="juego-camara-menu" class="juego-camara-menu" role="group" aria-label="Vistas de cámara" hidden></div>
+
+    <nav id="juego-menu" class="juego-menu" aria-label="Menú de la sesión" hidden>
+      <label class="juego-menu-label" for="juego-pack-select">Vehículo (pack)</label>
+      <select id="juego-pack-select" class="juego-menu-select" aria-label="Vehículo (pack)"></select>
+      <button id="juego-btn-info" type="button" class="juego-menu-item">Información y avisos</button>
+      <button id="juego-btn-replay" type="button" class="juego-menu-item">Comprobar replay</button>
+      <button id="juego-btn-export-md" type="button" class="juego-menu-item">Exportar informe (Markdown)</button>
+      <button id="juego-btn-export-json" type="button" class="juego-menu-item">Exportar checklist (JSON)</button>
+      <button id="juego-btn-nueva" type="button" class="juego-menu-item">Abrir sesión nueva</button>
+      <button id="juego-btn-abortar" type="button" class="juego-menu-item">Abortar sesión</button>
+      <button id="juego-btn-tecnico" type="button" class="juego-menu-item">Ver modelo técnico (respaldo)</button>
+      <button id="juego-btn-2d" type="button" class="juego-menu-item">Ver esquema 2D (respaldo)</button>
+      <button id="juego-btn-fiel" type="button" class="juego-menu-item">Volver al modelo fiel</button>
+    </nav>
+
+    <!-- Llave de contacto del habitáculo: solo aparece en los pasos de arrancar/parar motor y
+         ejecuta la misma acción del paso activo que el botón del HUD (la validez la decide el
+         núcleo). El indicador de motor en marcha sale de los domainStates de la sesión. -->
+    <button id="juego-contacto" type="button" class="juego-contacto" aria-label="Llave de contacto" data-motor="stopped" hidden>
+      <span class="juego-contacto-llave" aria-hidden="true"></span>
+      <span class="juego-contacto-texto">
+        <span id="juego-contacto-label" class="juego-contacto-label">Llave de contacto</span>
+        <span id="juego-contacto-motor" class="juego-contacto-motor">Motor parado</span>
+      </span>
+    </button>
+
+    <div class="juego-bottom">
+      <div id="juego-panel-paso" class="juego-panel">
+        <p id="juego-pista" class="juego-pista" role="status" aria-live="polite" data-kind="info"></p>
+        <h2 id="juego-titulo" class="juego-titulo" tabindex="-1"></h2>
+        <p id="juego-instruccion" class="juego-instruccion"></p>
+        <div id="juego-spec" class="juego-spec" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <div id="juego-acciones" class="juego-acciones"></div>
+        <!-- Resumen de resultados y logros al completar (solo presentación; data-firma evita
+             reconstruir la región viva sin cambios). Oculto hasta completar. -->
+        <div id="juego-resumen" class="juego-resumen" role="status" aria-live="polite" aria-label="Resumen de la sesión" hidden></div>
+      </div>
+      <div class="juego-cinturon-wrap">
+        <span class="juego-cinturon-label" id="juego-cinturon-label">Herramientas</span>
+        <button id="juego-cinturon-prev" type="button" class="juego-cinturon-scroll" aria-label="Desplazar herramientas a la izquierda" hidden>‹</button>
+        <div id="juego-cinturon" class="juego-cinturon" role="toolbar" aria-labelledby="juego-cinturon-label"></div>
+        <button id="juego-cinturon-next" type="button" class="juego-cinturon-scroll" aria-label="Desplazar herramientas a la derecha" hidden>›</button>
+      </div>
+      <!-- Línea de seguridad: fila propia con fondo oscuro dentro de la columna inferior (nunca
+           superpuesta al cinturón ni a la escena; ver juego.css). -->
+      <p class="juego-seguridad">
+        <button id="juego-btn-info-inline" type="button" class="juego-seguridad-link">Uso formativo · no sustituye al manual oficial · ver avisos</button>
+      </p>
+    </div>
+
+    <aside id="juego-info" class="juego-panel-lateral" role="dialog" aria-labelledby="juego-info-title" hidden>
+      <div class="juego-panel-head">
+        <h2 id="juego-info-title">Información y avisos</h2>
+        <button id="juego-info-cerrar" type="button" class="juego-btn">Cerrar</button>
+      </div>
+      <div id="juego-info-body" class="juego-panel-body"></div>
+    </aside>
+
+    <aside id="juego-ayuda" class="juego-panel-lateral" role="dialog" aria-labelledby="juego-ayuda-title" hidden>
+      <div class="juego-panel-head">
+        <h2 id="juego-ayuda-title">Ayuda del paso</h2>
+        <button id="juego-ayuda-cerrar" type="button" class="juego-btn">Cerrar</button>
+      </div>
+      <div id="juego-ayuda-body" class="juego-panel-body"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+tools:
+  - id: tool.example_stand
+    name: "Soportes de gato de ejemplo"
+    type: example_safety
+    size: "3 toneladas de ejemplo"
+    calibrated: false
+    safety_equipment: true
+  - id: tool.example_wrench
+    name: "Llave de vaso de ejemplo"
+    type: example_tool
+    size: "17 mm de ejemplo"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.example_torque_wrench
+    name: "Llave dinamométrica de ejemplo"
+    type: example_tool
+    size: null
+    calibrated: true
+    safety_equipment: false

@@ -1,0 +1,29 @@
+id: diag.example_bench_check
+title: "Caso de ejemplo de comprobación sintética"
+status: draft
+synthetic: true
+risk: low
+symptoms:
+  - "Síntoma sintético de ejemplo en el panel de instrumentos"
+dtcs:
+  - "P0123"
+hidden_fault: "Causa oculta sintética de ejemplo para pruebas del compilador."
+tests:
+  - id: example.test.read_signal
+    title: "Leer la señal de ejemplo"
+    detail: "Prueba sintética de ejemplo con un multímetro ficticio."
+    expected: "Valor de ejemplo dentro del rango ficticio."
+    data_refs:
+      - example.data.signal_value
+data_model:
+  - id: example.data.signal_value
+    title: "Valor de señal de ejemplo"
+    detail: "Dato sintético de ejemplo."
+repair_actions:
+  - id: example.repair.replace_sensor
+    title: "Sustituir el sensor de ejemplo"
+    detail: "Acción de reparación sintética de ejemplo."
+verification:
+  - id: example.verify.confirm_signal
+    title: "Confirmar la señal de ejemplo"
+    detail: "Comprobación sintética de ejemplo."

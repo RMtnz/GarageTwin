@@ -1,0 +1,35 @@
+schema: garage-twin/sources@0.2
+accessed: "2030-01-15"
+policy: >-
+  Política del pack de ejemplo: cada spec crítica requiere fuente local del
+  pack, edición, mercado, localización y notas; la fuente debe estar located y
+  con applies_to_unit: true para respaldar una spec verified.
+
+sources:
+  - id: S-001
+    type: maintenance_guide
+    title: "Guía de servicio de ejemplo (EX-100)"
+    publisher: "Editorial de Ejemplo"
+    edition: "1.ª edición de ejemplo"
+    market: "Mercado Ejemplo"
+    language: es
+    url: "https://example.invalid/guia-servicio-ejemplo"
+    accessed: "2030-01-15"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true
+    notes: "Fuente sintética de ejemplo para pruebas del compilador; no es documentación real de ningún vehículo."
+  - id: S-002
+    type: service_manual
+    title: "Manual de servicio de ejemplo (EX-200)"
+    publisher: "Editorial de Ejemplo"
+    edition: "2.ª edición de ejemplo"
+    market: "Mercado Ejemplo"
+    language: es
+    locator: "Biblioteca de ejemplo, estante 2, doc. EX-200"
+    review_level: metadata_and_snippets
+    full_text_reviewed: false
+    status: located
+    applies_to_unit: true
+    notes: "Manual sintético de ejemplo para pruebas del compilador; incluye puntos de apoyo ficticios."

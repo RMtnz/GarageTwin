@@ -1,0 +1,91 @@
+parts:
+  - id: engine.oil_filler_cap
+    name: "Tapa de llenado de aceite del motor (bajo ella está la boca de llenado)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filler_cap"
+  - id: engine.oil_drain_plug
+    name: "Tapón de vaciado del cárter de aceite"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.drain_plug_torque]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug"
+  - id: engine.oil_drain_plug_gasket
+    name: "Junta del tapón de vaciado (no reutilizable; sustituir por junta nueva)"
+    system: engine
+    parent: engine.oil_drain_plug
+    replaceable: true
+    spec_refs: [engine.oil.drain_plug_gasket]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug_gasket"
+  - id: engine.oil_filter
+    name: "Filtro de aceite de motor"
+    system: engine
+    parent: null
+    replaceable: true
+    spec_refs: [engine.oil.filter_torque, engine.oil.filter_sst]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: engine.oil_filter_union
+    name: "Unión del filtro de aceite (operación condicional, solo si es necesario)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.filter_union_torque]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: engine.oil_level_dipstick
+    name: "Varilla (medidor) del nivel de aceite"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.refill_low_to_full, engine.oil.level_check_wait_time]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_level_dipstick"
+  - id: engine.oil_pan
+    name: "Cárter de aceite (zona de trabajo para la comprobación de fugas)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.capacity_with_filter]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_pan"
+  - id: engine.oil_circuit
+    name: "Circuito de lubricación (contexto del arranque y parada del motor para nivel y fugas)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.start_and_leak_check_preconditions]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"
+  - id: lift.support_points
+    name: "Puntos de apoyo con soportes de gato (cuatro posiciones convalidadas por el usuario, ADR-0010; fuente no oficial S-017)"
+    system: lift
+    parent: null
+    replaceable: false
+    spec_refs: [lift.support_points.jack_stand_locations_s016]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "lift_support_generic_illustrative"

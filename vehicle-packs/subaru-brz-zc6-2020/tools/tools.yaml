@@ -1,0 +1,31 @@
+tools:
+  - id: tool.jack_stands
+    name: "Soportes de gato con accesorios de goma (cuatro posiciones de apoyo convalidadas)"
+    type: safety_stands
+    size: null
+    calibrated: false
+    safety_equipment: true
+  - id: tool.torque_wrench
+    name: "Llave dinamométrica"
+    type: torque_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.oil_filter_wrench_sst
+    name: "Llave especial SST 18332AA020 para desmontar y montar el filtro de aceite"
+    type: special_service_tool
+    size: "SST 18332AA020"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.wrench
+    name: "Llave genérica de mano para la unión del filtro (solo si es necesario; sin medida de vaso verificada)"
+    type: hand_tool
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.drain_tray
+    name: "Bandeja de recogida de aceite usado"
+    type: containment
+    size: null
+    calibrated: false
+    safety_equipment: false

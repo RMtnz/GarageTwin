@@ -1,0 +1,9 @@
+consumables:
+  - id: consumable.example_joint
+    name: "Junta de ejemplo"
+    system: example_system
+    spec_refs: []
+  - id: consumable.example_fluid
+    name: "Fluido de ejemplo"
+    system: example_system
+    spec_refs: [example.fluid.grade, example.fluid.quality]

@@ -1,0 +1,40 @@
+{
+  "pack": "toyota-gt86-zn6",
+  "unidad": "Unidad sintética de pruebas (sin datos reales ni personales)",
+  "carpeta": "carpeta-privada-sintetica",
+  "fecha_aportacion": "2026-01-01",
+  "autor_declaracion": "Fixture sintético para pruebas; no contiene fotos reales.",
+  "fotos": [
+    {
+      "id": "sintetica-frontal",
+      "archivo": "sintetica-frontal.jpg",
+      "zona": "frontal",
+      "encuadre": "frontal-capo-abierto",
+      "descripcion": "Fixture sintético A (no es una foto real).",
+      "fecha": "2026-01-01",
+      "referencia_escala": false
+    },
+    {
+      "archivo": "sintetica-lateral-01.jpg",
+      "zona": "lateral",
+      "encuadre": "lado-derecho",
+      "descripcion": "Fixture sintético B (no es una foto real).",
+      "fecha": "2026-01-01",
+      "referencia_escala": false
+    },
+    {
+      "archivo": "sintetica-lateral-02.jpg",
+      "zona": "lateral",
+      "encuadre": "lado-izquierdo",
+      "descripcion": "Fixture sintético C (no es una foto real).",
+      "fecha": "2026-01-01",
+      "referencia_escala": false
+    }
+  ],
+  "zonas_esperadas": [
+    "frontal",
+    "lateral",
+    "bajos"
+  ],
+  "notas": "Fixture sintético para pruebas de compare-session: sin fotos reales ni datos personales."
+}

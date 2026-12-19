@@ -1,0 +1,8 @@
+schema: garage-twin/assets@0.1
+assets:
+  - asset: "assets/lubrication-2d.svg"
+    origin: "Obra original del proyecto GarageTwin (esquema 2D didáctico de la vertical de aceite y filtro), creada el 2026-12-15 por el Diseñador de Taller 3D (workshop-ux-3d); sin elementos de terceros ni datos derivados de S-011; sin valores numéricos del vehículo. Ruta de origen: packages/viewer-2d/assets/lubrication-2d.svg (copia byte a byte en el pack)."
+    author: "Diseñador de Taller 3D (workshop-ux-3d) del proyecto GarageTwin"
+    license: "Obra original del proyecto GarageTwin; uso interno/local; licencia de publicación pendiente de decisión del usuario (sin licencia pública elegida; no redistribuir)"
+    notes: "Registro veraz conforme a P3-05 del dictamen previo QA 2026-12-15: el compilador no valida que la licencia sea real y no se inventa una licencia pública. El usuario no ha decidido todavía la licencia de publicación; hasta entonces el asset es solo de uso interno del proyecto, no se redistribuye fuera del workspace y se mantiene la reserva legal R-1. Es un esquema didáctico sin escala ni ubicación real; el nodo lift_support_generic_illustrative es ilustrativo y no verificado; no usar como guía de taller."
+    sha256: "cbb255f9a49e836ae1d4c199640d824f6b900269e5d0d4fc8f5b8970ae79389f"

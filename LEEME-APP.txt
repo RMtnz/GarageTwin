@@ -1,0 +1,49 @@
+GarageTwin · aplicación portable para Windows x64
+
+## Cómo se usa
+
+- Haz doble clic en GarageTwin.exe (en esta misma carpeta).
+- Se abre una ventana de consola con el servidor local y el navegador por defecto en http://127.0.0.1:4173/ (o el puerto indicado en GT_PORT).
+- Cierra la ventana de consola o pulsa Ctrl+C en ella para detener el servidor.
+- No hace falta instalar Node.js ni conexión a internet.
+
+## Requisitos
+
+- Windows x64 (64 bits).
+- Un navegador moderno (Edge, Chrome, Firefox...).
+- No requiere Node.js instalado en el equipo: la carpeta incluye runtime\node.exe (Node.js v26.3.0, licencia MIT en runtime\Node-LICENSE.txt).
+
+## Qué incluye
+
+- Copia completa del proyecto GarageTwin con la misma estructura de rutas: apps/desktop (aplicación), vehicle-packs/toyota-gt86-zn6 y vehicle-packs/subaru-brz-zc6-2020 (packs), packages/ (sim-core, pack-compiler, viewer-2d, viewer-3d con el modelo 3D en packages/viewer-3d/assets/models/mpgs/ y su atribución), docs/, visual/, tests/ y archivos de la raíz. La carpeta biblioteca-privada/ solo está si el proyecto local la incluye; el paquete público no lleva manuales.
+- GarageTwin.exe: lanzador nativo que arranca el servidor con runtime\node.exe y abre el navegador.
+- runtime\node.exe y runtime\Node-LICENSE.txt: runtime Node.js v26.3.0 incluido.
+- LEEME-APP.txt: este archivo.
+
+## Privacidad
+
+La app es local: sin cuentas, sin telemetría y sin nube. Por defecto escucha solo en 127.0.0.1 (este equipo). Las sesiones viven en memoria del servidor y en el almacenamiento local del navegador; los informes y checklists exportados se guardan donde elija el usuario. No escribe nada en la carpeta de la app ni en el proyecto.
+
+## Opciones (variables de entorno)
+
+- GT_PORT: otro puerto local (entero 1..65535; por defecto 4173). Ejemplo en PowerShell: $env:GT_PORT="4500"; .\GarageTwin.exe
+- GARAGE_TWIN_NO_BROWSER=1: no abre el navegador automáticamente (útil para pruebas o para abrirlo a mano).
+- Modo red opcional (mismas variables que el servidor): GT_HOST (dirección de escucha; 0.0.0.0 o :: para toda la red), GT_ACCESS_TOKEN (token de 16 o más caracteres) y GT_ALLOWED_HOSTS (hosts externos admitidos separados por comas).
+- Advertencia de seguridad: el modo red no tiene TLS ni cuentas de usuario. Úsalo solo en una red o VPN de confianza y no lo expongas directamente a internet abierta; para internet, usa un túnel o VPN con HTTPS.
+- Si el puerto ya está ocupado por un GarageTwin en marcha, GarageTwin.exe solo abre el navegador y no arranca otro servidor.
+
+## Avisos
+
+- GarageTwin es un simulador formativo local de reparación y mantenimiento de automóviles; el procedimiento guiado de la app es el cambio de aceite y filtro del Toyota GT86 (ZN6, 23 pasos). No sustituye al manual oficial del vehículo ni a un profesional cualificado ni es una guía de taller para la unidad real.
+- GarageTwin no está afiliado, patrocinado ni respaldado por Toyota, Subaru ni sus marcas asociadas. Las denominaciones Toyota, GT86, Subaru y BRZ se usan de forma nominativa para identificar los vehículos simulados.
+
+## Modelo 3D y atribución (CC BY 4.0)
+
+- El modelo 3D fiel «Toyota GT86 3D Model (Free)» es de Mpgs.studio3DModels (@mpgs.studio) y se distribuye bajo licencia Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- Fuente: https://sketchfab.com/3d-models/toyota-gt86-3d-model-free-ec05296ddf2f4c22a570512245d1fba0
+- Atribución y licencia completas: packages/viewer-3d/assets/models/mpgs/ATRIBUCION.md (también en el panel «Información y avisos» de la app). Mantener esta atribución es obligatorio por la licencia CC BY 4.0.
+
+## Nota técnica
+
+- GarageTwin.exe no es un único ejecutable autocontenido: necesita runtime\node.exe y el resto de la carpeta. No muevas GarageTwin.exe fuera de esta carpeta.
+- La ventana de consola permanece visible mientras el servidor está en marcha.

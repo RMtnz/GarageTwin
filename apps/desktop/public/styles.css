@@ -1,0 +1,257 @@
+/* apps/desktop/public/styles.css
+   GarageTwin · interfaz local en tema oscuro (vista única de modo juego sobre el visor 3D).
+   Sin dependencias, sin fuentes remotas, sin imágenes externas.
+   Accesibilidad: contraste calculado sobre la paleta declarada (tabla y método en
+   apps/desktop/README.md §6), foco visible, unidades
+   relativas (legible a zoom 200 %), ningún estado indicado solo por color (siempre icono + texto)
+   y animaciones que respetan prefers-reduced-motion. */
+:root {
+  --bg: #0f1319;
+  --panel: #171c25;
+  --panel-2: #1e2530;
+  --panel-3: #27303d;
+  --line: #36414f;
+  --line-strong: #6d7b8d;
+  --ink: #f3f6fa;
+  --ink-soft: #c5cfdb;
+  --ink-mute: #a3b0bf;
+  --accent: #ffb224;
+  --accent-ink: #17130a;
+  --accent-soft: #3a2c10;
+  --ok: #5fd4b1;
+  --ok-soft: #12332b;
+  --danger: #ff9c9c;
+  --danger-soft: #3b1b20;
+  --warn: #ffd166;
+  --warn-soft: #3a2f12;
+  --info: #8ecbff;
+  --info-soft: #132a40;
+  --focus: #7cc4ff;
+  --radius: 0.6rem;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.05rem; margin: 0 0 0.75rem 0; display: flex; align-items: center; gap: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+h3 { font-size: 0.95rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+h4 { font-size: 1rem; margin: 0.9rem 0 0.35rem 0; }
+p { margin: 0.35rem 0; }
+
+.mono { font-family: var(--mono); }
+
+/* ---------------------------------------------------------------- iconos (SVG propios vía mask) */
+.icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+  vertical-align: -0.16em;
+}
+.icon-alert { --i: url("/icons/alert.svg"); }
+.icon-available { --i: url("/icons/available.svg"); }
+.icon-bolt { --i: url("/icons/bolt.svg"); }
+.icon-book { --i: url("/icons/book.svg"); }
+.icon-cap { --i: url("/icons/cap.svg"); }
+.icon-car { --i: url("/icons/car.svg"); }
+.icon-check { --i: url("/icons/check.svg"); }
+.icon-chevron { --i: url("/icons/chevron.svg"); }
+.icon-clock { --i: url("/icons/clock.svg"); }
+.icon-cross { --i: url("/icons/cross.svg"); }
+.icon-dipstick { --i: url("/icons/dipstick.svg"); }
+.icon-engine { --i: url("/icons/engine.svg"); }
+.icon-export { --i: url("/icons/export.svg"); }
+.icon-filter { --i: url("/icons/filter.svg"); }
+.icon-filter-wrench { --i: url("/icons/filter-wrench.svg"); }
+.icon-flag { --i: url("/icons/flag.svg"); }
+.icon-funnel { --i: url("/icons/funnel.svg"); }
+.icon-gasket { --i: url("/icons/gasket.svg"); }
+.icon-info { --i: url("/icons/info.svg"); }
+.icon-list { --i: url("/icons/list.svg"); }
+.icon-lock { --i: url("/icons/lock.svg"); }
+.icon-oil { --i: url("/icons/oil.svg"); }
+.icon-pan { --i: url("/icons/pan.svg"); }
+.icon-play { --i: url("/icons/play.svg"); }
+.icon-plug { --i: url("/icons/plug.svg"); }
+.icon-plus { --i: url("/icons/plus.svg"); }
+.icon-replay { --i: url("/icons/replay.svg"); }
+.icon-shield { --i: url("/icons/shield.svg"); }
+.icon-skip { --i: url("/icons/skip.svg"); }
+.icon-stands { --i: url("/icons/stands.svg"); }
+.icon-stop { --i: url("/icons/stop.svg"); }
+.icon-target { --i: url("/icons/target.svg"); }
+.icon-torque-wrench { --i: url("/icons/torque-wrench.svg"); }
+.icon-tray { --i: url("/icons/tray.svg"); }
+.icon-union { --i: url("/icons/union.svg"); }
+.icon-wrench { --i: url("/icons/wrench.svg"); }
+@supports not ((mask-image: none) or (-webkit-mask-image: none)) {
+  .icon { display: none; }
+}
+
+/* ---------------------------------------------------------------- feedback */
+.feedback {
+  margin: 0.75rem 1.25rem 0 1.25rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-left-width: 5px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+}
+.feedback > .icon { font-size: 1.1rem; }
+.feedback p { margin: 0; }
+.feedback-title { font-weight: 700; }
+.feedback-empty { color: var(--ink-soft); }
+.feedback-accepted { border-color: var(--ok); background: var(--ok-soft); }
+.feedback-accepted .feedback-title, .feedback-accepted > .icon { color: var(--ok); }
+.feedback-rejected, .feedback-blocked { border-color: var(--danger); background: var(--danger-soft); }
+.feedback-rejected .feedback-title, .feedback-blocked .feedback-title,
+.feedback-rejected > .icon, .feedback-blocked > .icon { color: var(--danger); }
+.feedback-info { border-color: var(--info); background: var(--info-soft); }
+.feedback-info .feedback-title, .feedback-info > .icon { color: var(--info); }
+.feedback-inline { margin: 0.6rem 0; font-size: 0.92rem; }
+
+.hint { color: var(--ink-soft); font-size: 0.9rem; }
+
+/* ---------------------------------------------------------------- botones y controles */
+button, select, input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel-2);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.7rem;
+  min-height: 2.75rem;
+}
+button { cursor: pointer; font-weight: 600; }
+button:hover { background: var(--panel-3); border-color: var(--ink-soft); }
+button[disabled] { opacity: 0.55; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.primary:hover { background: #ffc552; border-color: #ffc552; }
+button.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+button.danger:hover { background: #4d2228; }
+
+/* ---------------------------------------------------------------- chips y estados */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--panel-2);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.chip-muted { color: var(--ink-soft); }
+.chip-spec-verified { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.chip-spec-unverified, .chip-spec-quarantine, .chip-spec-deprecated { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+
+/* ---------------------------------------------------------------- aproximaciones (ADR-0014) */
+/* Texto solo para lectores de pantalla: el chip «Aprox.» se anuncia como «Aproximación no verificada». */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* El estado no depende solo del color: el chip lleva icono y el texto «Aprox.», con borde discontinuo. */
+.chip-approx { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); border-style: dashed; }
+.caution-approx { border-color: var(--warn); background: var(--warn-soft); }
+.caution-approx .caution-title { color: var(--warn); }
+.approx-warning { font-weight: 700; }
+.approx-item, .approx-spec { margin: 0.35rem 0; }
+.approx-spec-list { margin: 0.25rem 0 0 0; }
+.approx-step { margin: 0.6rem 0; }
+
+.caution {
+  border: 1px solid var(--danger);
+  border-left-width: 5px;
+  background: var(--danger-soft);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.7rem;
+  margin: 0.5rem 0;
+}
+.caution p { margin: 0.2rem 0; }
+.caution-title { font-weight: 700; color: var(--danger); display: flex; align-items: center; gap: 0.35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- visor 3D */
+.viewer3d { min-height: 26rem; }
+.viewer3d .gtv3d-stage { min-height: 26rem; }
+.viewer3d-status { margin: 0.5rem 0; color: var(--ink-soft); }
+.viewer3d-panel {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+.viewer3d-panel[hidden] { display: none; }
+.viewer3d-panel-kind {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.viewer3d-panel h4 { margin: 0.15rem 0 0.35rem 0; }
+.viewer3d-panel-state { margin: 0.2rem 0; font-weight: 700; }
+.viewer3d-panel-state[data-state="blocked"] { color: var(--danger); }
+.viewer3d-panel-state[data-state="idle"] { color: var(--ink-soft); }
+.viewer3d-panel-reason { margin: 0.2rem 0; color: var(--danger); }
+.viewer3d-presets { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
+.viewer3d-presets button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+.viewer3d-presets button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.viewer3d-attribution-line { margin: 0.5rem 0 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.viewer3d-attribution-line a { color: var(--info); }
+
+/* ---------------------------------------------------------------- escena de taller del visor 3D */
+.viewer3d-tools-box { margin-top: 0.75rem; }
+.viewer3d-tools-title { margin: 0 0 0.25rem 0; font-size: 0.95rem; }
+.viewer3d-tools { list-style: none; margin: 0.5rem 0 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.viewer3d-tools li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; }
+.viewer3d-tools li[data-active="true"] { color: var(--ink); font-weight: 700; }
+.chip-tool-active { border-color: var(--accent); color: var(--accent); }

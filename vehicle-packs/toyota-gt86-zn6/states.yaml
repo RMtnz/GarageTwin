@@ -1,0 +1,152 @@
+# Estados de dominio del pack toyota-gt86-zn6 (contrato v0.2, ADR-0012/ADR-0013).
+# La spec de puntos de soporte lift.support_points.jack_stand_locations_rm2098 está verified tras la
+# re-auditoría de QA de 2026-12-17; el pack está validated / executable: true desde la promoción
+# controlada de 2026-12-17 y el procedimiento sigue siendo el único camino de activación del estado
+# protegido.
+# Todos booleanos. 1 estado protegido (vehicle.supported_on_jack_stands), 7 auxiliares de preparación
+# (los cinco gates del dictamen QA 2026-12-17 §7.7, vehicle.unloaded añadido por la corrección de la
+# auditoría de 2026-12-17 —RM2098-ES RM1000000011BNH, bnh:39: nunca elevar un vehículo cargado— y
+# vehicle.shift_in_reverse, separado para 6MT y no usado por la unidad 6AT) y 19 de progreso del
+# procedimiento maint.oil_and_filter (validated, executable: true desde 2026-12-17).
+schema: garage-twin/states@0.2
+pack_ref: pack.yaml
+states:
+  - id: vehicle.supported_on_jack_stands
+    type: boolean
+    initial: false
+    protected: true
+    description: "Estado protegido: el vehículo está apoyado sobre soportes de gato en las posiciones de lift.support_points.jack_stand_locations_rm2098 (spec verified tras la re-auditoría de QA de 2026-12-17; RM2098-ES RM1000000011BNH, ilustración D105260E01). Solo puede activarse mediante un efecto declarado en un paso de un procedimiento validated y executable: true, con parameters.support_points @spec(lift.support_points.jack_stand_locations_rm2098) verificado y aplicable, check tool_required de una herramienta con safety_equipment: true y precondiciones satisfechas; se desactiva solo con action_type: lower_vehicle y los mismos support_points. Nunca lo activa la UI, el mero uso del gato ni un dato sin verificar."
+    source_refs: [S-020]
+  # --- Estados auxiliares de preparación (no protegidos; initial: false para que prepare_vehicle los
+  # verifique y los active con efectos declarados). Dictamen QA 2026-12-17 §7.7.
+  - id: vehicle.parking_brake_set
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento firmemente accionado antes de elevar y mantenido durante toda la elevación (OM18092S p. 394; decisión QA 2026-12-17)."
+    source_refs: [S-012]
+  - id: vehicle.shift_in_park
+    type: boolean
+    initial: false
+    description: "Palanca de cambios en P (transmisión automática 6AT) antes de elevar y durante toda la elevación (OM18092S p. 394; decisión QA 2026-12-17; unidad 6AT)."
+    source_refs: [S-012]
+  - id: vehicle.shift_in_reverse
+    type: boolean
+    initial: false
+    description: "Palanca de cambios en R (transmisión manual 6MT) antes de elevar y durante toda la elevación (OM18092S p. 394: P para 6AT o R para 6MT). Estado separado de vehicle.shift_in_park porque un booleano no puede representar P y R (dictamen QA 2026-12-17 §7.7, P3-05). No lo usa el procedimiento de la unidad 6AT; 6MT no se habilita hasta verificar su aplicabilidad."
+    source_refs: [S-012]
+  - id: vehicle.engine_off
+    type: boolean
+    initial: false
+    description: "Condición verificada de motor apagado antes de elevar y durante la elevación (OM18092S p. 394; decisión QA 2026-12-17). No describe un estado permanente del motor ni sustituye a los estados de arranque/parada del procedimiento."
+    source_refs: [S-012]
+  - id: vehicle.level_hard_surface
+    type: boolean
+    initial: false
+    description: "Vehículo sobre terreno nivelado y estable (OM18092S p. 394) y superficie sólida, plana y nivelada / superficie llana (OM18092S p. 394; RM2098-ES RM1000000011BNH, bnh:64); verificado en prepare_vehicle."
+    source_refs: [S-012, S-020]
+  - id: vehicle.wheel_chocks_placed
+    type: boolean
+    initial: false
+    description: "Calzos colocados en las ruedas que permanezcan en el suelo, según las reglas de calzado al elevar y al bajar (RM2098-ES RM1000000011BNH, bnh:64 y bnh:101-134; decisión QA 2026-12-17). El simulador no puede comprobar la colocación física: se exige como gate."
+    source_refs: [S-020]
+  - id: vehicle.unloaded
+    type: boolean
+    initial: false
+    description: "Vehículo sin carga antes de elevarlo: nunca levantar ni elevar con un gato un vehículo cargado (RM2098-ES RM1000000011BNH, bnh:39; spec lift.rm2098_lift_precautions, verified). Verificado y activado como gate en prepare_vehicle; exigido como precondición y safety_gate en place_jack_stands."
+    source_refs: [S-020]
+  # --- Estados de progreso del procedimiento maint.oil_and_filter (validated, executable: true; initial: false).
+  - id: engine.oil_filler_cap_removed
+    type: boolean
+    initial: false
+    description: "Tapón de llenado de aceite extraído (RM2098-ES, tema RM1000000011C43, paso «VACÍE EL ACEITE DE MOTOR»)."
+    source_refs: [S-020]
+  - id: engine.oil_drained
+    type: boolean
+    initial: false
+    description: "Aceite usado vaciado por el tapón de drenaje del cárter en un recipiente (RM2098-ES, tema RM1000000011C43, paso «VACÍE EL ACEITE DE MOTOR»)."
+    source_refs: [S-020]
+  - id: engine.oil_drain_plug_gasket_installed
+    type: boolean
+    initial: false
+    description: "Junta nueva del tapón de drenaje del cárter instalada (RM2098-ES, tema RM1000000011C43: instalar el tapón con una nueva junta; spec engine.oil.drain_plug_gasket)."
+    source_refs: [S-020]
+  - id: engine.oil_drain_plug_installed
+    type: boolean
+    initial: false
+    description: "Tapón de drenaje del cárter instalado con junta nueva, enroscado a mano (RM2098-ES, tema RM1000000011C43)."
+    source_refs: [S-020]
+  - id: engine.oil_drain_plug_torqued
+    type: boolean
+    initial: false
+    description: "Tapón de drenaje del cárter apretado al par verificado de 42 N·m (RM2098-ES, tema RM1000000011C43; spec engine.oil.drain_plug_torque)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_removed
+    type: boolean
+    initial: false
+    description: "Subconjunto del filtro de aceite extraído con la SST 09228-22020 (RM2098-ES, tema RM1000000011C43, paso «EXTRAIGA EL SUBCONJUNTO DEL FILTRO DE ACEITE»)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_union_removed
+    type: boolean
+    initial: false
+    description: "Unión del filtro de aceite extraída (RM2098-ES, tema RM1000000011C43, paso «EXTRAIGA LA UNIÓN DEL FILTRO DE ACEITE»; paso ordinario, no condicional)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_union_installed
+    type: boolean
+    initial: false
+    description: "Unión del filtro de aceite instalada, antes de su apriete al par (RM2098-ES, tema RM1000000011C43, paso «INSTALE LA UNIÓN DEL FILTRO DE ACEITE»; paso ordinario, no condicional)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_union_torqued
+    type: boolean
+    initial: false
+    description: "Unión del filtro de aceite apretada al par verificado de 45 N·m (RM2098-ES, tema RM1000000011C43; spec engine.oil.filter_union_torque). Precondición de los pasos posteriores y de final_checks."
+    source_refs: [S-020]
+  - id: engine.oil_filter_seat_clean
+    type: boolean
+    initial: false
+    description: "Partículas extrañas eliminadas y superficie de instalación del motor limpia (RM2098-ES, tema RM1000000011C43, pasos «EXTRAIGA/INSTALE EL SUBCONJUNTO DEL FILTRO DE ACEITE»)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_gasket_lubricated
+    type: boolean
+    initial: false
+    description: "Fina capa de aceite de motor aplicada a la goma de sellado del filtro de aceite nuevo (RM2098-ES, tema RM1000000011C43; spec engine.oil.filter_seal_lubrication)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_installed
+    type: boolean
+    initial: false
+    description: "Filtro de aceite nuevo instalado y apretado primero con la mano, sin dañar la goma de sellado (RM2098-ES, tema RM1000000011C43; spec engine.oil.filter_seal_lubrication)."
+    source_refs: [S-020]
+  - id: engine.oil_filter_torqued
+    type: boolean
+    initial: false
+    description: "Filtro de aceite apretado con la SST 09228-22020 al par verificado de 14 N·m (RM2098-ES, tema RM1000000011C43; spec engine.oil.filter_torque)."
+    source_refs: [S-020]
+  - id: engine.oil_filled
+    type: boolean
+    initial: false
+    description: "Aceite de motor nuevo añadido, 5,4 L con cambio de filtro (OM18092S pp. 554 y 584; RM2098-ES, tema RM1000000011C43, tabla «Capacidad estándar»; specs engine.oil.capacity_with_filter, engine.oil.viscosity y engine.oil.quality). La capacidad en seco de 6,3 L no se usa como relleno."
+    source_refs: [S-012, S-020]
+  - id: engine.oil_filler_cap_installed
+    type: boolean
+    initial: false
+    description: "Tapón de llenado de aceite colocado tras añadir el aceite (RM2098-ES, tema RM1000000011C43, paso «AÑADA ACEITE DE MOTOR»)."
+    source_refs: [S-020]
+  - id: engine.oil_engine_started_for_leaks
+    type: boolean
+    initial: false
+    description: "Motor arrancado con el vehículo en el suelo para comprobar fugas (RM2098-ES, tema RM1000000011C43, paso «VERIFIQUE SI HAY FUGAS DE ACEITE DE MOTOR»; OM18092S p. 394 prohíbe arrancar con el vehículo sujeto por el gato)."
+    source_refs: [S-020, S-012]
+  - id: engine.oil_leaks_checked
+    type: boolean
+    initial: false
+    description: "Comprobado que no hay fugas en el punto de conexión del conjunto del filtro de aceite y en las zonas intervenidas (RM2098-ES, tema RM1000000011C43, paso «VERIFIQUE SI HAY FUGAS DE ACEITE DE MOTOR»)."
+    source_refs: [S-020]
+  - id: engine.oil_engine_stopped_for_level
+    type: boolean
+    initial: false
+    description: "Motor parado y espera completada para comprobar el nivel de aceite: motor a temperatura de funcionamiento y apagado, vehículo en terreno nivelado, más de 5 minutos (OM18092S pp. 396 y 554; spec engine.oil.level_check_wait)."
+    source_refs: [S-012]
+  - id: engine.oil_level_checked
+    type: boolean
+    initial: false
+    description: "Nivel de aceite comprobado en la varilla (ambos lados, medición inferior, entre L y F); si estaba bajo, se añadió aceite del mismo tipo (1,0 L de Low a Full) (OM18092S pp. 396 y 397; specs engine.oil.level_check_wait y engine.oil.level_add_low_to_full)."
+    source_refs: [S-012]

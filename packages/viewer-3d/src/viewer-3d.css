@@ -1,0 +1,300 @@
+/* packages/viewer-3d/src/viewer-3d.css
+   Estilos del visor 3D por zonas (tema oscuro de taller, coherente con apps/desktop).
+   Sin fuentes remotas ni dependencias. */
+
+.gtv3d {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #f3f6fa;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.gtv3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #6d7b8d;
+  border-radius: 0.5rem;
+  background: #0e131a;
+}
+
+.gtv3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gtv3d-canvas:active {
+  cursor: grabbing;
+}
+
+.gtv3d-canvas:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: -3px;
+}
+
+.gtv3d-canvas[hidden],
+.gtv3d-schematic[hidden] {
+  display: none;
+}
+
+.gtv3d-schematic {
+  position: absolute;
+  inset: 0;
+}
+
+.gtv3d-schematic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gtv3d-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gtv3d-marker {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #c5cfdb;
+  border-radius: 50%;
+  background: rgba(14, 19, 26, 0.85);
+  color: #f3f6fa;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gtv3d-marker:hover {
+  border-color: #ffb224;
+}
+
+.gtv3d-marker:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+.gtv3d-marker-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #c5cfdb;
+}
+
+.gtv3d-marker-chip {
+  position: absolute;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid #6d7b8d;
+  border-radius: 0.35rem;
+  background: rgba(14, 19, 26, 0.92);
+  color: #f3f6fa;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gtv3d-marker.gtv3d-selected {
+  border-color: #ffb224;
+  background: #3a2c10;
+}
+
+.gtv3d-marker.gtv3d-selected .gtv3d-marker-dot {
+  background: #ffb224;
+}
+
+.gtv3d-marker.gtv3d-selected .gtv3d-marker-chip {
+  border-color: #ffb224;
+  color: #ffb224;
+}
+
+.gtv3d-marker.gtv3d-occluded {
+  border-style: dashed;
+}
+
+.gtv3d-marker.gtv3d-occluded .gtv3d-marker-chip {
+  color: #a3b0bf;
+  border-style: dashed;
+}
+
+.gtv3d-zone-hotspot {
+  position: absolute;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #6d7b8d;
+  border-radius: 0.35rem;
+  background: rgba(23, 28, 37, 0.92);
+  color: #f3f6fa;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gtv3d-zone-hotspot[aria-pressed="true"] {
+  border-color: #ffb224;
+  background: #3a2c10;
+  color: #ffb224;
+}
+
+.gtv3d-zone-hotspot:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+.gtv3d-status {
+  margin: 0;
+  min-height: 1.45em;
+  color: #c5cfdb;
+}
+
+.gtv3d-help {
+  margin: 0;
+  color: #a3b0bf;
+  font-size: 0.82rem;
+}
+
+
+/* Hotspots del modelo fiel: pin + etiqueta. El estado de sesión solo cambia el aspecto. */
+.gtv3d-hotspot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(12, 16, 22, 0.55);
+  color: #f3f6fa;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gtv3d-hotspot:hover {
+  border-color: #ffb224;
+}
+
+.gtv3d-hotspot:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+.gtv3d-hotspot-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ffb224;
+}
+
+.gtv3d-hotspot-chip[hidden] {
+  display: none;
+}
+
+.gtv3d-hotspot-chip {
+  position: absolute;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(12, 16, 22, 0.8);
+  color: #f3f6fa;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gtv3d-hotspot.gtv3d-selected {
+  border-color: #ffb224;
+  background: rgba(58, 44, 16, 0.9);
+}
+
+/* Objetivo activo del paso que queda detrás de la carrocería: sigue siendo pulsable, pero se
+   atenúa y usa borde discontinuo (no depende solo del color) para indicar que está tapado. */
+.gtv3d-hotspot.gtv3d-shell-occluded {
+  opacity: 0.62;
+  border-style: dashed;
+}
+.gtv3d-hotspot.gtv3d-shell-occluded:hover,
+.gtv3d-hotspot.gtv3d-shell-occluded:focus-visible {
+  opacity: 1;
+}
+
+.gtv3d-hotspot[data-gt-state="available"] .gtv3d-hotspot-dot {
+  background: #ffd166;
+}
+
+.gtv3d-hotspot[data-gt-state="active"] .gtv3d-hotspot-dot {
+  background: #7cc4ff;
+  box-shadow: 0 0 0 4px rgba(124, 196, 255, 0.35);
+}
+
+.gtv3d-hotspot[data-gt-state="done"] .gtv3d-hotspot-dot {
+  background: #6fcf97;
+}
+
+.gtv3d-hotspot[data-gt-state="blocked"] .gtv3d-hotspot-dot {
+  background: #ef6f6c;
+}
+
+.gtv3d-hotspot[data-gt-state="blocked"] {
+  border-style: dashed;
+}
+
+/* Modo compacto (juego): marcadores discretos (punto pequeño, borde tenue) salvo el objetivo del
+   paso activo, que lleva halo y punto más grande. La etiqueta solo se ve en el objetivo único,
+   con el puntero o con el foco de teclado; el aria-label del botón no cambia. */
+.gtv3d-hotspot-compact {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(12, 16, 22, 0.38);
+}
+.gtv3d-hotspot-compact .gtv3d-hotspot-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+.gtv3d-hotspot-compact[data-gt-state="active"] {
+  border-color: #7cc4ff;
+  background: rgba(18, 42, 68, 0.8);
+  box-shadow: 0 0 0 5px rgba(124, 196, 255, 0.3);
+}
+.gtv3d-hotspot-compact[data-gt-state="active"] .gtv3d-hotspot-dot {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #7cc4ff;
+  box-shadow: none;
+}
+.gtv3d-hotspot-compact[data-gt-state="active"]:hover {
+  border-color: #ffb224;
+}
+.gtv3d-hotspot-compact[data-gt-state="done"] {
+  border-color: rgba(111, 207, 151, 0.7);
+}
+.gtv3d-hotspot-compact .gtv3d-hotspot-chip {
+  border-color: rgba(124, 196, 255, 0.6);
+  background: rgba(12, 16, 22, 0.92);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtv3d-canvas {
+    scroll-behavior: auto;
+  }
+}

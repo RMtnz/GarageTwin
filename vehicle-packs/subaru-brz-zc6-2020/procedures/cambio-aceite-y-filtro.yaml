@@ -1,0 +1,717 @@
+# GarageTwin · procedimiento estructurado (validated, executable: true) maint.oil_and_filter
+# Pack subaru-brz-zc6-2020 · unidad de referencia BRZ 2020 EE. UU. 6AT/FA20.
+# Estado: validated / executable: true (pack.yaml) tras la promoción controlada de 2026-12-15. NO es una guía de taller para la unidad real.
+# Contrato: garage-twin/vehicle-pack@0.2 (migración al contrato v0.2, ADR-0012 §9, aplicada el 2026-12-15;
+# re-auditoría de QA de la migración: PASS, 0 P0/P1/P2, y veredicto separado favorable en
+# docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256
+# 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; P2-01/P2-02 cerrados en el pack).
+# La verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15
+# (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256
+# 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes),
+# que habilita la sesión ejecutable de G1.
+# Fuentes: S-011 (pp. 13, 935, 1176, 1178-1180, 1188) y S-012 (pp. 172-173, 182, 357-358, 360, 453, 462, 492);
+# D-16/puntos de apoyo: S-017 (no oficial, convalidación acotada ADR-0010).
+#
+# Modelo de fases del contrato v0.2 (ADR-0012; P2-01/P2-02):
+# - place_jack_stands (paso 2) activa el estado protegido vehicle.supported_on_jack_stands con el efecto
+#   { state: vehicle.supported_on_jack_stands, value: true }; los pasos 3-17, bajo el vehículo apoyado,
+#   exigen la precondición vehicle.supported_on_jack_stands y el safety_gate del estado == true.
+# - lower_vehicle_and_remove_jack_stands (paso 18, action_type: lower_vehicle) es la transición modelada
+#   de bajada del vehículo y retirada de los soportes de gato exigida antes de start_engine: mismo
+#   support_points que la activación, efecto { state: vehicle.supported_on_jack_stands, value: false } y
+#   safety_gate de los 4 estados auxiliares.
+# - Los pasos 19-24 (posteriores a la bajada) ya no exigen la precondición protegida y llevan en checks
+#   safety_gate "vehicle.supported_on_jack_stands == false" (gate ejecutable «vehículo en el suelo»);
+#   final_checks incluye el mismo safety_gate.
+# - Sin check measurement (D-06, D-07, D-14 y D-15 no tienen tolerance y no debe inventarse).
+# - Unión del filtro: tres pasos optional: true ("solo si es necesario", S-011 p. 1179), effects: [],
+#   sin depender de estados producidos por opcionales.
+# - El procedimiento está validated / executable: true desde la promoción controlada de 2026-12-15: iniciar
+#   sesión y aplicar los 24 pasos con el gate de arranque en el suelo es posible en sim-core (fail-closed);
+#   no es guía de taller para la unidad real; la verificación de cierre de QA (§1.3.7) emitió PASS el
+#   2026-12-15 y habilita la sesión ejecutable de G1.
+id: maint.oil_and_filter
+title: "Cambio de aceite y filtro de aceite (referencia BRZ 2020)"
+system: engine
+risk: medium
+status: validated
+prerequisites: []
+tools:
+  - tool.jack_stands
+  - tool.drain_tray
+  - tool.torque_wrench
+  - tool.wrench
+  - tool.oil_filter_wrench_sst
+parts:
+  - lift.support_points
+  - engine.oil_filler_cap
+  - engine.oil_drain_plug
+  - engine.oil_drain_plug_gasket
+  - engine.oil_filter_union
+  - engine.oil_filter
+  - engine.oil_level_dipstick
+  - engine.oil_pan
+  - engine.oil_circuit
+consumables:
+  - consumable.engine_oil
+final_checks:
+  - type: state
+    state: engine.oil_drain_plug_torqued
+    equals: true
+  - type: state
+    state: engine.oil_filter_torqued
+    equals: true
+  - type: state
+    state: engine.oil_filled
+    equals: true
+  - type: state
+    state: engine.oil_filler_cap_installed
+    equals: true
+  - type: state
+    state: engine.oil_level_checked
+    equals: true
+  - type: state
+    state: engine.oil_leaks_checked
+    equals: true
+  - type: safety_gate
+    rule: "vehicle.parking_brake_set == true"
+  - type: safety_gate
+    rule: "vehicle.shift_in_park == true"
+  - type: safety_gate
+    rule: "vehicle.supported_on_jack_stands == false"
+steps:
+  # 1. Preparación previa a elevar (efectos sobre estados auxiliares no protegidos; sin estado protegido).
+  - id: maint.oil_and_filter.prepare_vehicle
+    title: "Preparar el vehículo antes de elevar: superficie, freno, P y motor apagado"
+    instruction: "Antes de elevar el vehículo, verifica y deja constancia de: vehículo sobre superficie dura, plana y nivelada; freno de estacionamiento aplicado; palanca selectora en P (transmisión automática 6AT); motor apagado. No eleves ni trabajes bajo el vehículo si alguna condición no se cumple."
+    action_type: verify
+    target: lift.support_points
+    tool: null
+    parameters: {}
+    preconditions: []
+    effects:
+      - vehicle.parking_brake_set
+      - vehicle.shift_in_park
+      - vehicle.engine_off
+      - vehicle.level_hard_surface
+    checks: []
+    hints:
+      - "S-012 p. 453 (antes de elevar con gato): lugar seguro en superficie dura y plana, freno de estacionamiento aplicado, palanca en P (AT) o R (MT), motor apagado y luces de emergencia."
+      - "S-011 p. 1176 (LU-2): vehículo aparcado en superficie nivelada para comprobar el nivel de aceite."
+      - "S-012 pp. 172-173 y 182 (arranque): comprobar que el freno de estacionamiento está aplicado y que la palanca selectora está en P."
+      - "Vista y layout del vehículo: el binding 2D apunta al nodo de contexto oil_circuit_overview; no representa una ubicación real de elevación."
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"
+  # 2. Colocación de soportes: activación del estado protegido vehicle.supported_on_jack_stands
+  # (contrato v0.2, ADR-0012 §9; migración aplicada el 2026-12-15, auditada PASS y promovida a validated/executable: true).
+  # Efecto { state: vehicle.supported_on_jack_stands, value: true }; exige tool_required de EPI,
+  # support_points del namespace reservado y las 4 precondiciones auxiliares.
+  - id: maint.oil_and_filter.place_jack_stands
+    title: "Colocar los soportes de gato en las cuatro posiciones convalidadas"
+    instruction: "Con el vehículo ya preparado (superficie dura, plana y nivelada; freno de estacionamiento aplicado; palanca en P; motor apagado), coloca los soportes de gato con accesorios de goma en las cuatro posiciones de apoyo convalidadas por el usuario para la unidad de referencia: dos delanteras y dos traseras, una a cada lado en los laterales de los bajos del vehículo. No trabajes ni dejes el vehículo sostenido solo por el gato. El esquema 2D de este paso es un pictograma genérico e ilustrativo y no representa ninguna ubicación real."
+    action_type: place_tool
+    target: lift.support_points
+    tool: tool.jack_stands
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_s016)"
+    preconditions:
+      - vehicle.parking_brake_set
+      - vehicle.shift_in_park
+      - vehicle.engine_off
+      - vehicle.level_hard_surface
+    effects:
+      - state: vehicle.supported_on_jack_stands
+        value: true
+    checks:
+      - type: tool_required
+        tool: tool.jack_stands
+      - type: safety_gate
+        rule: "vehicle.parking_brake_set == true"
+      - type: safety_gate
+        rule: "vehicle.shift_in_park == true"
+      - type: safety_gate
+        rule: "vehicle.engine_off == true"
+      - type: safety_gate
+        rule: "vehicle.level_hard_surface == true"
+    hints:
+      - "Cuatro posiciones de apoyo con soportes de gato con accesorios de goma según la ilustración D105260E01 de XF8S (dos delanteras y dos traseras, una a cada lado en los laterales de los bajos), convalidadas por el usuario para BRZ 2020 EE. UU. 6AT/FA20 (ADR-0010; dictamen QA T4 2026-12-15; fuente de alcance acotado S-017, no oficial). Reglas compatibles §3(a)-(d), (f)-(h) y §4."
+      - "Quedan excluidas la §3(e) de XF8S (soltar freno y palanca en N) y las posiciones A de §5/D105261E01; para elevar rigen las precondiciones de S-012 p. 453. No se inventan ubicaciones ni coordenadas: la geometría exacta solo está en la figura local de S-017 y no se copia."
+      - "El esquema 2D es genérico e ilustrativo (nodo lift_support_generic_illustrative): no representa ningún punto de apoyo real; texto de aviso del visor: «punto de apoyo no verificado; no usar como guía»."
+      - "Contrato v0.2 (ADR-0012 §9; migración aplicada el 2026-12-15 y auditada PASS): este paso activa el estado protegido vehicle.supported_on_jack_stands con el efecto { state: vehicle.supported_on_jack_stands, value: true }, con el tool_required de tool.jack_stands, el parámetro support_points @spec(lift.support_points.jack_stand_locations_s016) y el safety_gate de los 4 estados auxiliares. Es la activación que abre el intervalo bajo el vehículo apoyado (pasos 3-17); la bajada y retirada de soportes corresponde al paso 18 lower_vehicle_and_remove_jack_stands. El procedimiento está validated y executable: true desde la promoción controlada de 2026-12-15 (veredicto separado favorable de QA)."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "lift_support_generic_illustrative"
+  - id: maint.oil_and_filter.remove_filler_cap
+    title: "Retirar la tapa de llenado de aceite"
+    instruction: "Con el vehículo apoyado sobre los soportes de gato, retira la tapa de llenado de aceite del motor (la boca de llenado queda bajo la tapa)."
+    action_type: remove
+    target: engine.oil_filler_cap
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects:
+      - engine.oil_filler_cap_removed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 935 (EM-77, «Partial engine ASSY (FA20)», paso 10 «Engine oil draining») y p. 1188 (LU-14, «Oil pump ASSY (FA20)», paso 9): retirar la tapa de llenado de aceite."
+      - "S-011 p. 1178 (vista explosionada): identifica la tapa de llenado de aceite."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filler_cap"
+  - id: maint.oil_and_filter.drain_engine_oil
+    title: "Vaciar el aceite usado por el tapón de vaciado"
+    instruction: "Coloca la bandeja de recogida y retira el tapón de vaciado del cárter junto con su junta para vaciar el aceite usado. No reutilices la junta."
+    action_type: drain
+    target: engine.oil_drain_plug
+    tool: tool.drain_tray
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filler_cap_removed
+    effects:
+      - engine.oil_drained
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 pp. 935 y 1188 (paso «Engine oil draining»): retirar el tapón de vaciado del cárter y la junta y vaciar el aceite."
+      - "S-011 p. 1178: la junta del tapón de vaciado está marcada como no reutilizable (D-11); par del tapón 41,7 N·m (D-05)."
+      - "S-011 p. 13: la cantidad de llenado en el cambio de aceite es la del aceite vaciado por el tapón de vaciado."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug"
+  - id: maint.oil_and_filter.install_new_gasket
+    title: "Instalar una junta nueva del tapón de vaciado"
+    instruction: "Coloca una junta nueva en el tapón de vaciado. La junta es una pieza no reutilizable: no reutilices la antigua."
+    action_type: install
+    target: engine.oil_drain_plug_gasket
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_drained
+    effects:
+      - engine.oil_drain_plug_gasket_installed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1178: junta del tapón de vaciado marcada como no reutilizable («Non-reusable part»); D-11 exige sustituirla por junta nueva."
+      - "S-011 pp. 935 y 1188: instalación del tapón de vaciado con una junta nueva tras vaciar el aceite."
+      - "Número de pieza OEM de la junta bloqueado (no disponible); no se infiere."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug_gasket"
+  - id: maint.oil_and_filter.install_drain_plug
+    title: "Instalar el tapón de vaciado con la junta nueva"
+    instruction: "Instala el tapón de vaciado con la junta nueva y enróscalo a mano."
+    action_type: install
+    target: engine.oil_drain_plug
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_drain_plug_gasket_installed
+    effects:
+      - engine.oil_drain_plug_installed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 pp. 935 y 1188 (paso «Engine oil draining»): tras vaciar el aceite, instalar el tapón de vaciado con una junta nueva; valor estándar T = 41.7 N·m {425 kgf·cm} {30.8 ft·lbf}."
+      - "S-011 p. 1178 (vista explosionada): tapón de vaciado 41,7 N·m (D-05) y junta no reutilizable (D-11)."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug"
+  - id: maint.oil_and_filter.torque_drain_plug
+    title: "Apretar el tapón de vaciado al par verificado (41,7 N·m)"
+    instruction: "Con la llave dinamométrica, aprieta el tapón de vaciado al par indicado en la especificación: T = 41,7 N·m {425 kgf·cm} {30,8 ft·lbf} (D-05)."
+    action_type: torque
+    target: engine.oil_drain_plug
+    tool: tool.torque_wrench
+    parameters:
+      torque: "@spec(engine.oil.drain_plug_torque)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_drain_plug_installed
+    effects:
+      - engine.oil_drain_plug_torqued
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: tool_required
+        tool: tool.torque_wrench
+    hints:
+      - "S-011 p. 1178 (vista explosionada) y pp. 935 y 1188 (paso «Engine oil draining»): T = 41,7 N·m {425 kgf·cm} {30,8 ft·lbf}; D-05."
+      - "No se modela check measurement: D-05 no declara tolerance y no debe inventarse; el par se pasa como parámetro @spec del paso torque."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_drain_plug"
+  - id: maint.oil_and_filter.remove_oil_filter
+    title: "Retirar el filtro de aceite con el SST 18332AA020"
+    instruction: "Retira el filtro de aceite usando la herramienta especial SST 18332AA020."
+    action_type: remove
+    target: engine.oil_filter
+    tool: tool.oil_filter_wrench_sst
+    parameters:
+      sst: "@spec(engine.oil.filter_sst)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects:
+      - engine.oil_filter_removed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: desmontar el filtro con la SST 18332AA020 (D-08)."
+      - "S-011 p. 1179: si se combina el SST con un torquímetro, aplicar la fórmula T' = T × L2 / (L1 + L2) y alinear SST y torquímetro en una línea (D-09/D-10); apretar hasta que el torquímetro marque el par cuando la herramienta se alarga produce un par real excesivo."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter"
+  # 9-11. Unión del filtro: operación condicional tras retirar el filtro («Perform this operation as necessary», S-011 p. 1179).
+  # Tres pasos optional: true, effects: [], sin check measurement (D-06 sin tolerance).
+  - id: maint.oil_and_filter.loosen_filter_union
+    title: "Opcional (solo si es necesario): aflojar/retirar la unión del filtro de aceite"
+    instruction: "Paso condicional, solo si es necesario: afloja o retira la unión del filtro de aceite. No lo realices si la unión no necesita intervención; puede omitirse con skip_step."
+    action_type: loosen
+    target: engine.oil_filter_union
+    tool: tool.wrench
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects: []
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: tanto el desmontaje como el montaje de la unión del filtro llevan la nota «Perform this operation as necessary» (solo si es necesario); no es paso obligatorio del cambio."
+      - "S-011 p. 1178 (vista explosionada): unión del filtro con 45 N·m (D-06). No se usa la medida de vaso de D-22 (deprecated, no aplicable)."
+      - "Paso opcional: el motor admite omitirlo (skip_step) sin aplicar efectos."
+    safety_gate: true
+    optional: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: maint.oil_and_filter.install_filter_union
+    title: "Opcional (solo si es necesario): instalar la unión del filtro de aceite"
+    instruction: "Paso condicional, solo si es necesario: instala la unión del filtro de aceite. Puede omitirse con skip_step."
+    action_type: install
+    target: engine.oil_filter_union
+    tool: tool.wrench
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects: []
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: montaje de la unión del filtro con la nota «Perform this operation as necessary» (solo si es necesario)."
+      - "S-011 p. 1179: si se instala, el valor estándar es T = 45 N·m (D-06); el par se aplica en el paso opcional de apriete."
+    safety_gate: true
+    optional: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: maint.oil_and_filter.torque_filter_union
+    title: "Opcional (solo si es necesario): apretar la unión del filtro a 45 N·m"
+    instruction: "Paso condicional, solo si es necesario: aprieta la unión del filtro con la llave dinamométrica al par indicado en la especificación (45 N·m, D-06). Puede omitirse con skip_step."
+    action_type: torque
+    target: engine.oil_filter_union
+    tool: tool.torque_wrench
+    parameters:
+      torque: "@spec(engine.oil.filter_union_torque)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects: []
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: tool_required
+        tool: tool.torque_wrench
+    hints:
+      - "S-011 p. 1179 y p. 1178: unión del filtro T = 45 N·m {459 kgf·cm; 33,2 ft·lbf}; operación condicional «Perform this operation as necessary»; D-06."
+      - "No se modela check measurement: D-06 no declara tolerance y no debe inventarse."
+    safety_gate: true
+    optional: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: maint.oil_and_filter.clean_filter_seat
+    title: "Limpiar la superficie de asiento del filtro"
+    instruction: "Retira la suciedad y materias extrañas de la superficie de asiento del lado motor y de la zona interior."
+    action_type: clean
+    target: engine.oil_filter_union
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filter_removed
+    effects:
+      - engine.oil_filter_seat_clean
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1178: retirar la suciedad y materias extrañas de la superficie de asiento del lado motor."
+      - "S-011 p. 1179: retirar la suciedad de la superficie de asiento del lado motor y de la zona interior."
+      - "El asiento no tiene nodo propio en el esquema 2D: se resalta el nodo oil_filter_union (correspondencia propuesta en viewer-2d §3.3)."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: maint.oil_and_filter.lubricate_filter_gasket
+    title: "Lubricar la goma de sellado del filtro nuevo"
+    instruction: "Aplica una capa fina de aceite de motor a la goma de sellado del filtro nuevo."
+    action_type: lubricate
+    target: engine.oil_filter
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filter_seat_clean
+    effects:
+      - engine.oil_filter_gasket_lubricated
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: aplicar una capa fina de aceite de motor a la goma de sellado del filtro nuevo."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: maint.oil_and_filter.install_oil_filter
+    title: "Instalar el filtro nuevo apretándolo a mano"
+    instruction: "Enrosca e instala el filtro nuevo a mano, con cuidado de no dañar la goma de sellado."
+    action_type: install
+    target: engine.oil_filter
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filter_gasket_lubricated
+    effects:
+      - engine.oil_filter_installed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: apretar el filtro a mano con cuidado de no dañar la goma; después apretar con la SST 18332AA020 a T = 14 N·m."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: maint.oil_and_filter.torque_oil_filter
+    title: "Apretar el filtro con el SST 18332AA020 al par verificado (14 N·m)"
+    instruction: "Con el SST 18332AA020 y la llave dinamométrica, aprieta el filtro a T = 14 N·m. Si combinas SST y torquímetro, aplica la fórmula de lectura T' = T × L2 / (L1 + L2) con L1 = 0,080 m y ambos alineados en una línea."
+    action_type: torque
+    target: engine.oil_filter
+    tool: tool.oil_filter_wrench_sst
+    parameters:
+      torque: "@spec(engine.oil.filter_torque)"
+      formula: "@spec(engine.oil.torque_wrench_formula)"
+      l1: "@spec(engine.oil.torque_wrench_l1)"
+      sst: "@spec(engine.oil.filter_sst)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filter_installed
+    effects:
+      - engine.oil_filter_torqued
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: tool_required
+        tool: tool.oil_filter_wrench_sst
+    hints:
+      - "S-011 p. 1179: T = 14 N·m {143 kgf·cm; 10,3 ft·lbf} con SST 18332AA020 (D-07/D-08)."
+      - "S-011 p. 1179: fórmula de lectura T' = T × L2 / (L1 + L2), con T = 14 N·m, L1 = 0,080 m {3.150 in} y L2 = longitud efectiva del torquímetro, con SST y torquímetro alineados en una línea (D-09/D-10); apretar hasta el par marcado con la herramienta alargada produce un par real excesivo."
+      - "No se modela check measurement: D-07 no declara tolerance y no debe inventarse."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: maint.oil_and_filter.fill_engine_oil
+    title: "Llenar el aceite de motor por la boca de llenado"
+    instruction: "Llena el aceite de motor con la viscosidad y calidad verificadas y la cantidad indicada en la especificación (5,4 L con filtro). Añade el aceite despacio y comprueba el nivel en la varilla; evita sobrellenar y no viertas aceite sobre componentes."
+    action_type: fill
+    target: engine.oil_filler_cap
+    tool: null
+    parameters:
+      volume: "@spec(engine.oil.capacity_with_filter)"
+      viscosity: "@spec(engine.oil.viscosity)"
+      quality: "@spec(engine.oil.quality)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_drain_plug_torqued
+      - engine.oil_filter_torqued
+    effects:
+      - engine.oil_filled
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: paso de montaje «1 Fill the engine oil»."
+      - "S-011 p. 13 y S-012 p. 492: capacidad de servicio 5,4 L con filtro (5,2 L sin filtro, D-02); viscosidad SAE 0W-20 sintético (D-03); calidad API SN/SN PLUS «Resource Conserving» o ILSAC GF-5 (D-04). La cantidad es la del aceite vaciado por el tapón de vaciado (S-011 p. 13); si no hay 0W-20, S-012 p. 492 permite SAE 5W-20 y exige sustituirlo por 0W-20 en el siguiente cambio."
+      - "S-012 p. 360 (CAUTION al cambiar el aceite): no verter aceite sobre componentes del motor; evitar el sobrellenado; comprobar el nivel en la varilla cada vez que se añade aceite; asegurarse de que la tapa de llenado queda bien apretada."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filler_cap"
+  - id: maint.oil_and_filter.install_filler_cap
+    title: "Instalar la tapa de llenado de aceite"
+    instruction: "Instala la tapa de llenado de aceite y asegúrate de que queda bien apretada."
+    action_type: install
+    target: engine.oil_filler_cap
+    tool: null
+    parameters: {}
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - engine.oil_filled
+    effects:
+      - engine.oil_filler_cap_installed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "S-011 p. 1179: paso de montaje «2 Install the oil filler cap»."
+      - "S-012 p. 360: asegurarse de que la tapa de llenado queda bien apretada."
+      - "No consta par de apriete de la tapa de llenado en S-011 pp. 1178-1180; no se inventa."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_filler_cap"
+  # 18. Bajada/retirada: transición modelada de bajada del vehículo y retirada de los soportes de gato
+  # exigida antes de start_engine (contrato v0.2, ADR-0012 §9; P2-01/P2-02; auditado PASS y promovido a validated/executable: true).
+  - id: maint.oil_and_filter.lower_vehicle_and_remove_jack_stands
+    title: "Bajar el vehículo al suelo y retirar los soportes de gato"
+    instruction: "Con la tapa de llenado instalada, retira los soportes de gato y baja el vehículo al suelo. Antes de arrancar, el vehículo debe quedar en el suelo, sin gato ni soportes de gato bajo el vehículo, sobre superficie dura, plana y nivelada, con el freno de estacionamiento aplicado, la palanca en P y el motor apagado. No arranques el motor con el vehículo sostenido por el gato."
+    action_type: lower_vehicle
+    target: lift.support_points
+    tool: tool.jack_stands
+    parameters:
+      support_points: "@spec(lift.support_points.jack_stand_locations_s016)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - vehicle.parking_brake_set
+      - vehicle.shift_in_park
+      - vehicle.engine_off
+      - vehicle.level_hard_surface
+      - engine.oil_filler_cap_installed
+    effects:
+      - state: vehicle.supported_on_jack_stands
+        value: false
+    checks:
+      - type: tool_required
+        tool: tool.jack_stands
+      - type: safety_gate
+        rule: "vehicle.parking_brake_set == true"
+      - type: safety_gate
+        rule: "vehicle.shift_in_park == true"
+      - type: safety_gate
+        rule: "vehicle.engine_off == true"
+      - type: safety_gate
+        rule: "vehicle.level_hard_surface == true"
+    hints:
+      - "Transición modelada de bajada del vehículo y retirada de los soportes de gato exigida antes de start_engine (P2-01/P2-02; contrato v0.2, ADR-0012 §9). Desactiva el estado protegido vehicle.supported_on_jack_stands con el efecto { state: vehicle.supported_on_jack_stands, value: false } usando los mismos support_points que place_jack_stands: cuatro posiciones de apoyo con accesorios de goma según la ilustración D105260E01 de XF8S (dos delanteras y dos traseras, una a cada lado en los laterales de los bajos), convalidadas por el usuario para BRZ 2020 EE. UU. 6AT/FA20 (ADR-0010; dictamen QA T4 2026-12-15; fuente de alcance acotado S-017, no oficial)."
+      - "Precondiciones de arranque verificadas (spec engine.oil.start_and_leak_check_preconditions; dictamen previo QA 2026-12-15 §2.3.4): (1) vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo — S-012 p. 462 prohíbe literalmente arrancar o hacer funcionar el motor con el vehículo sostenido por el gato; por precaución conservadora el pack exige además retirar los soportes y bajar el vehículo al suelo —; (2) motor apagado antes del arranque; (3) freno de estacionamiento aplicado y palanca selectora en P (S-012 pp. 172-173, 182 y 453); (4) aceite llenado y tapa de llenado instalada (S-011 p. 1179; S-012 p. 360)."
+      - "S-012 p. 453 (antes de elevar con gato): lugar seguro en superficie dura y plana, freno de estacionamiento aplicado, palanca en P (AT) o R (MT), motor apagado y luces de emergencia; S-012 pp. 172-173 y 182 (arranque): comprobar que el freno de estacionamiento está aplicado y que la palanca selectora está en P; S-011 p. 1176 (LU-2): vehículo aparcado en superficie nivelada para comprobar el nivel de aceite."
+      - "El esquema 2D es genérico e ilustrativo (nodo lift_support_generic_illustrative): no representa ningún punto de apoyo real; texto de aviso del visor: «punto de apoyo no verificado; no usar como guía»."
+      - "Tras esta bajada, el estado protegido queda inactivo y los pasos posteriores (19-24) llevan el safety_gate ejecutable «vehicle.supported_on_jack_stands == false» (gate «vehículo en el suelo»; P2-02). Migración al contrato v0.2 aplicada el 2026-12-15 y auditada PASS; el procedimiento está validated y executable: true desde la promoción controlada de 2026-12-15."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "lift_support_generic_illustrative"
+  - id: maint.oil_and_filter.start_engine_for_level_check
+    title: "Arrancar el motor para hacer circular el aceite (comprobación de nivel)"
+    instruction: "Antes de arrancar: vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo; motor apagado antes del arranque; freno de estacionamiento aplicado y palanca en P; aceite llenado y tapa de llenado instalada; pisa firmemente el pedal del freno y acciona el botón de arranque (versión push-button) o gira la llave a START (versión con llave). Arranca el motor para hacer circular el aceite."
+    action_type: start_engine
+    target: engine.oil_circuit
+    tool: null
+    parameters:
+      safety_preconditions: "@spec(engine.oil.start_and_leak_check_preconditions)"
+    preconditions:
+      - engine.oil_filler_cap_installed
+    effects:
+      - engine.oil_engine_started_for_level
+    checks:
+      - type: safety_gate
+        rule: "vehicle.parking_brake_set == true"
+      - type: safety_gate
+        rule: "vehicle.shift_in_park == true"
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "Precondiciones verificadas (spec engine.oil.start_and_leak_check_preconditions; dictamen previo QA 2026-12-15 §2.3.4): (1) vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo — S-012 p. 462 prohíbe arrancar con el vehículo sostenido por el gato; por precaución conservadora el pack exige además retirar los soportes y bajar el vehículo al suelo —; (2) motor apagado antes del arranque; (3) freno de estacionamiento aplicado y palanca selectora en P (S-012 pp. 172-173, 182 y 453); (4) aceite llenado y tapa de llenado instalada (S-011 p. 1179; S-012 p. 360); (5) pisar firmemente el pedal del freno y accionar el botón de arranque (versión push-button) o girar la llave a START (versión con llave) (S-012 pp. 172-173 y 182)."
+      - "S-011 p. 1176 (LU-2, paso 5): arrancar el motor para hacer circular el aceite en el motor."
+      - "S-012 pp. 172-173 (arranque con botón, variante AT): freno de estacionamiento aplicado, palanca en P, pisar firmemente el pedal del freno y pulsar el botón de arranque; S-012 p. 182 (versión con llave, AT): freno aplicado, palanca en P, pisar el pedal del freno y girar la llave a START. El unit_profile no declara equipamiento: citar ambas variantes."
+      - "S-012 p. 462 (WARNING del gato): prohíbe literalmente arrancar o hacer funcionar el motor con el vehículo sostenido por el gato; exige jack stand si hay que ponerse bajo el vehículo. La extensión «sin soportes de gato» es una precaución conservadora del pack (no es cita literal de p. 462)."
+      - "Gate ejecutable «vehículo en el suelo» (P2-02; contrato v0.2, ADR-0012): este paso exige en checks safety_gate «vehicle.supported_on_jack_stands == false» tras el paso 18 lower_vehicle_and_remove_jack_stands; ya no lleva la precondición protegida porque el estado protegido queda inactivo tras la bajada. Migración al contrato v0.2 aplicada el 2026-12-15 y auditada PASS; el procedimiento está validated y executable: true desde la promoción controlada de 2026-12-15."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"
+  - id: maint.oil_and_filter.stop_engine_wait
+    title: "Parar el motor y esperar más de 5 minutos (umbral mínimo)"
+    instruction: "Para el motor y espera más de 5 minutos (umbral mínimo) antes de comprobar el nivel de aceite."
+    action_type: stop_engine
+    target: engine.oil_circuit
+    tool: null
+    parameters: {}
+    preconditions:
+      - engine.oil_engine_started_for_level
+    effects:
+      - engine.oil_engine_stopped_for_level
+    checks:
+      - type: safety_gate
+        rule: "vehicle.parking_brake_set == true"
+      - type: safety_gate
+        rule: "vehicle.shift_in_park == true"
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "S-011 p. 1176 (LU-2, paso 6): «Five minutes after stopping the engine, check that the engine oil level is between the L and F marks»."
+      - "S-012 p. 357: «After warming up the engine and turning it off, wait more than five minutes for the oil to drain back into the bottom of the engine»."
+      - "S-012 p. 492: «Warm up and turn off the engine, wait more than 5 minutes, and check the oil level on the dipstick»."
+      - "D-15 (verified) armoniza la espera en «más de 5 minutos (umbral mínimo)»."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"
+  - id: maint.oil_and_filter.check_oil_level
+    title: "Comprobar el nivel de aceite (LU-2) entre las marcas L y F"
+    instruction: "Con el vehículo en superficie nivelada y tras esperar más de 5 minutos desde que se paró el motor, saca la varilla, límpiala, insértala a fondo y orientada, vuelve a sacarla, mira ambos lados y usa la lectura inferior: el nivel debe quedar entre L y F. Si está por debajo de L, comprueba que no haya fugas y rellena hasta F comprobando la varilla; no sobrellenes por encima de F con el motor frío."
+    action_type: inspect
+    target: engine.oil_level_dipstick
+    tool: null
+    parameters:
+      wait_time: "@spec(engine.oil.level_check_wait_time)"
+      top_up_low_to_full: "@spec(engine.oil.refill_low_to_full)"
+    preconditions:
+      - engine.oil_engine_stopped_for_level
+    effects:
+      - engine.oil_level_checked
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "S-011 p. 1176 (LU-2): vehículo en superficie nivelada; sacar y limpiar la varilla; insertar a fondo y orientada; comprobar ambos lados y usar la lectura inferior; si está por debajo de L, revisar fugas y rellenar hasta F; entre L y F tras la espera; no rellenar por encima de F con motor frío; marcas L/F fijadas con motor frío; approx. 1.0 L de L a F (leyenda *6: «Approx. 1.0 L (1.1 US qt, 0.9 Imp qt)»; D-14)."
+      - "S-012 pp. 357-358 y 492: esperar más de 5 minutos tras parar el motor; cantidad Low → Full 1,1 qt (1,0 L, 0,9 Imp. qt.); añadir aceite despacio comprobando la varilla y colocar la tapa."
+      - "S-011 p. 1180 (paso 6): «Engine oil level check (Refer to LU - 2)»."
+      - "No se modela check measurement: no existe spec numérica de nivel con tolerance (solo marcas L/F); D-14 y D-15 se usan como parámetros de paso."
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_level_dipstick"
+  - id: maint.oil_and_filter.start_engine_leak_check
+    title: "Arrancar el motor para comprobar fugas"
+    instruction: "Antes de arrancar: vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo; motor apagado antes del arranque; freno de estacionamiento aplicado y palanca en P; aceite llenado, tapa de llenado instalada y nivel comprobado tras más de 5 minutos; pisa firmemente el pedal del freno y acciona el botón de arranque (versión push-button) o gira la llave a START (versión con llave). Arranca el motor y comprueba que no hay fugas en las uniones y partes apretadas donde se ha trabajado."
+    action_type: start_engine
+    target: engine.oil_circuit
+    tool: null
+    parameters:
+      safety_preconditions: "@spec(engine.oil.start_and_leak_check_preconditions)"
+    preconditions:
+      - engine.oil_level_checked
+      - engine.oil_filler_cap_installed
+    effects:
+      - engine.oil_engine_started_for_leaks
+    checks:
+      - type: safety_gate
+        rule: "vehicle.parking_brake_set == true"
+      - type: safety_gate
+        rule: "vehicle.shift_in_park == true"
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "Precondiciones verificadas (spec engine.oil.start_and_leak_check_preconditions; dictamen previo QA 2026-12-15 §2.3.4): (1) vehículo en el suelo, sin gato ni soportes de gato bajo el vehículo — S-012 p. 462 prohíbe arrancar con el vehículo sostenido por el gato; por precaución conservadora el pack exige además retirar los soportes y bajar el vehículo al suelo —; (2) motor apagado antes del arranque; (3) freno de estacionamiento aplicado y palanca selectora en P (S-012 pp. 172-173, 182 y 453); (4) aceite llenado y tapa de llenado instalada (S-011 p. 1179; S-012 p. 360); (5) pisar firmemente el pedal del freno y accionar el botón de arranque (versión push-button) o girar la llave a START (versión con llave) (S-012 pp. 172-173 y 182). Tras arrancar, comprobar que no hay fugas en las uniones y tapones intervenidos (S-011 p. 1180); tras parar el motor, esperar más de 5 minutos y comprobar el nivel (S-011 p. 1176; S-012 pp. 357 y 492)."
+      - "S-011 p. 1180 (paso 7 «Engine oil leakage check»): arrancar el motor y asegurarse de que no hay fugas de aceite en las zonas conectadas y apretadas donde se ha trabajado."
+      - "S-012 pp. 172-173 y 182: dos variantes de arranque (botón/keyless y llave), freno aplicado, P, pisar el pedal del freno y accionar botón o girar a START; S-012 p. 453: superficie dura y plana, freno, P y motor apagado antes de elevar; S-012 p. 462: prohibición literal de arrancar con el gato y uso de jack stand si hay que ponerse debajo (la extensión «sin soportes» es precaución conservadora del pack)."
+      - "S-012 p. 360: no sobrellenar, comprobar la varilla cada vez que se rellena y asegurar la tapa de llenado."
+      - "Gate ejecutable «vehículo en el suelo» (P2-02; contrato v0.2, ADR-0012): este paso exige en checks safety_gate «vehicle.supported_on_jack_stands == false» tras el paso 18 lower_vehicle_and_remove_jack_stands; ya no lleva la precondición protegida porque el estado protegido queda inactivo tras la bajada. Migración al contrato v0.2 aplicada el 2026-12-15 y auditada PASS; el procedimiento está validated y executable: true desde la promoción controlada de 2026-12-15."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"
+  - id: maint.oil_and_filter.inspect_oil_leaks
+    title: "Comprobar que no hay fugas de aceite tras el arranque"
+    instruction: "Inspecciona visualmente las uniones y zonas apretadas donde se ha trabajado (tapón de vaciado, filtro y unión del filtro) y confirma que no hay fugas de aceite."
+    action_type: inspect
+    target: engine.oil_pan
+    tool: null
+    parameters: {}
+    preconditions:
+      - engine.oil_engine_started_for_leaks
+    effects:
+      - engine.oil_leaks_checked
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "S-011 p. 1180 (paso 7): arrancar el motor y asegurarse de que no hay fugas de aceite en las zonas conectadas y apretadas donde se ha trabajado."
+      - "S-012 p. 360: comprobar el nivel en la varilla y evitar el sobrellenado; no invertir aceite sobre componentes."
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_pan"
+  - id: maint.oil_and_filter.final_verification
+    title: "Verificación final del cambio de aceite y filtro"
+    instruction: "Repasa la verificación final: tapón de vaciado apretado a 41,7 N·m con junta nueva; filtro apretado con SST a 14 N·m (y unión del filtro a 45 N·m solo si se intervino); aceite llenado y tapa de llenado instalada y apretada; nivel entre L y F comprobado tras más de 5 minutos; sin fugas tras el arranque. Cierra el paso solo si todo es correcto."
+    action_type: verify
+    target: lift.support_points
+    tool: null
+    parameters: {}
+    preconditions:
+      - engine.oil_leaks_checked
+      - engine.oil_level_checked
+      - engine.oil_drain_plug_torqued
+      - engine.oil_filter_torqued
+      - engine.oil_filler_cap_installed
+    effects: []
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "Resumen de verificación final: junta nueva (S-011 pp. 935, 1178 y 1188; D-11); tapón a 41,7 N·m (pp. 935, 1178 y 1188; D-05); filtro con SST 18332AA020 a 14 N·m y fórmula T' = T × L2 / (L1 + L2) con L1 = 0,080 m (p. 1179; D-07/D-08/D-09/D-10); unión del filtro a 45 N·m solo si es necesario (p. 1179; D-06); llenado 5,4 L con filtro, 0W-20, SN/SN PLUS Resource Conserving o ILSAC GF-5 (pp. 13 y 1179; S-012 p. 492; D-01/D-03/D-04); nivel LU-2 y más de 5 minutos (S-011 p. 1176; S-012 pp. 357-358 y 492; D-14/D-15); sin fugas (S-011 p. 1180; S-012 pp. 172-173, 182, 360, 453 y 462; spec engine.oil.start_and_leak_check_preconditions)."
+      - "Contrato v0.2 (ADR-0012 §9; migración aplicada el 2026-12-15 y auditada PASS): el procedimiento modela la activación del estado protegido en place_jack_stands, la bajada del vehículo y la retirada de soportes en lower_vehicle_and_remove_jack_stands (efecto { state: vehicle.supported_on_jack_stands, value: false }) y el gate ejecutable «vehículo en el suelo» (safety_gate «vehicle.supported_on_jack_stands == false») en los pasos 19-24 y en final_checks. Este procedimiento está validated y executable: true desde la promoción controlada de 2026-12-15 (veredicto separado favorable de QA); no es guía de taller para la unidad real."
+      - "El pack está validated y executable: true para formación en el simulador, pero no es una guía de taller para la unidad real ni una equivalencia técnica con el Toyota GT86 2019."
+    safety_gate: false
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/lubrication-2d.svg"
+        node_id: "oil_circuit_overview"

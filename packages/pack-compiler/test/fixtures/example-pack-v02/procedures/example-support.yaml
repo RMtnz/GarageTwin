@@ -1,0 +1,244 @@
+id: example.support_service
+title: "Servicio de ejemplo con soporte elevado"
+system: example_system
+risk: high
+status: validated
+prerequisites:
+  - example.parking_brake_set
+tools:
+  - tool.example_stand
+  - tool.example_wrench
+  - tool.example_torque_wrench
+parts:
+  - example.vehicle
+  - example.support_points
+  - example.drain_plug
+  - example.fill_port
+  - example.engine
+consumables:
+  - consumable.example_joint
+  - consumable.example_fluid
+final_checks:
+  - type: state
+    state: example.leak_checked
+    equals: true
+  - type: state
+    state: example.fluid_filled
+    equals: true
+  - type: safety_gate
+    rule: "vehicle.supported_on_jack_stands == false"
+  - type: measurement
+    spec: "@spec(example.axle.torque)"
+steps:
+  - id: example.step.secure_vehicle
+    title: "Apoyar el vehículo en los soportes de gato"
+    instruction: "Coloca los soportes de gato de ejemplo en los puntos de apoyo delanteros verificados."
+    action_type: place_tool
+    target: example.support_points
+    tool: tool.example_stand
+    parameters:
+      support_points: "@spec(lift.support_points.front)"
+    preconditions:
+      - example.parking_brake_set
+    effects:
+      - state: vehicle.supported_on_jack_stands
+        value: true
+    checks:
+      - type: tool_required
+        tool: tool.example_stand
+      - type: safety_gate
+        rule: "example.parking_brake_set == true"
+    hints:
+      - "Usa siempre soportes de gato de ejemplo en los puntos de apoyo verificados."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_support_points"
+  - id: example.step.drain_fluid
+    title: "Vaciar el fluido usado de ejemplo"
+    instruction: "Coloca la bandeja de ejemplo y vacía el fluido por el tapón de vaciado."
+    action_type: drain
+    target: example.drain_plug
+    tool: tool.example_wrench
+    parameters:
+      volume: "@spec(example.case.volume)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+    effects:
+      - example.fluid_drained
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "Trabaja siempre con el vehículo apoyado sobre soportes de gato de ejemplo."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.step.lubricate_gasket
+    title: "Lubricar la junta nueva de ejemplo"
+    instruction: "Aplica una película fina del fluido de ejemplo sobre la junta nueva."
+    action_type: lubricate
+    target: example.drain_plug
+    tool: null
+    parameters:
+      grade: "@spec(example.fluid.grade)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - example.fluid_drained
+    effects: []
+    checks: []
+    hints:
+      - "Paso opcional de ejemplo: puede omitirse con skip_step."
+    safety_gate: false
+    optional: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.step.install_plug
+    title: "Instalar el tapón de vaciado de ejemplo con junta nueva"
+    instruction: "Coloca la junta nueva de ejemplo y enrosca el tapón de vaciado a mano."
+    action_type: install
+    target: example.drain_plug
+    tool: tool.example_wrench
+    parameters:
+      threads: 4
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - example.fluid_drained
+    effects:
+      - example.drain_plug.installed
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "Sustituye siempre la junta de ejemplo; no la reutilices."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.step.torque_plug
+    title: "Apretar el tapón de vaciado de ejemplo al par verificado"
+    instruction: "Usa la llave dinamométrica de ejemplo y aprieta al par indicado en la especificación."
+    action_type: torque
+    target: example.drain_plug
+    tool: tool.example_torque_wrench
+    parameters:
+      torque: "@spec(example.axle.torque)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - example.drain_plug.installed
+    effects:
+      - example.drain_plug.torqued
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+      - type: measurement
+        spec: "@spec(example.axle.torque)"
+    hints:
+      - "Registra la lectura de la llave dinamométrica de ejemplo en N*m."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.step.fill_fluid
+    title: "Llenar el fluido nuevo de ejemplo"
+    instruction: "Añade el fluido de ejemplo por la boca de llenado hasta la cantidad verificada."
+    action_type: fill
+    target: example.fill_port
+    tool: null
+    parameters:
+      volume: "@spec(example.case.volume)"
+      grade: "@spec(example.fluid.grade)"
+      quality: "@spec(example.fluid.quality)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - example.drain_plug.torqued
+    effects:
+      - example.fluid_filled
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == true"
+    hints:
+      - "Comprueba el volumen y la calidad del fluido de ejemplo."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_fill_port"
+  - id: example.step.lower_vehicle
+    title: "Bajar el vehículo y retirar los soportes de gato"
+    instruction: "Retira los soportes de gato de ejemplo de los puntos de apoyo delanteros verificados y baja el vehículo al suelo."
+    action_type: lower_vehicle
+    target: example.support_points
+    tool: tool.example_stand
+    parameters:
+      support_points: "@spec(lift.support_points.front)"
+    preconditions:
+      - vehicle.supported_on_jack_stands
+      - example.parking_brake_set
+    effects:
+      - state: vehicle.supported_on_jack_stands
+        value: false
+    checks:
+      - type: tool_required
+        tool: tool.example_stand
+      - type: safety_gate
+        rule: "example.parking_brake_set == true"
+    hints:
+      - "Baja el vehículo solo con los mismos puntos de apoyo verificados y el freno de estacionamiento aplicado."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_support_points"
+  - id: example.step.start_engine
+    title: "Arrancar el motor de ejemplo con el vehículo en el suelo"
+    instruction: "Comprueba que el vehículo está en el suelo y arranca el motor de ejemplo."
+    action_type: start_engine
+    target: example.engine
+    tool: null
+    parameters: {}
+    preconditions:
+      - example.drain_plug.torqued
+      - example.fluid_filled
+    effects: []
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+      - type: safety_gate
+        rule: "example.parking_brake_set == true"
+    hints:
+      - "Nunca arranques el motor con el vehículo sobre soportes de gato."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.step.inspect_leak
+    title: "Comprobar fugas y cerrar la verificación de ejemplo"
+    instruction: "Inspecciona visualmente la zona del tapón de ejemplo y confirma que no hay fugas."
+    action_type: inspect
+    target: example.drain_plug
+    tool: null
+    parameters: {}
+    preconditions:
+      - example.drain_plug.torqued
+      - example.fluid_filled
+    effects:
+      - example.leak_checked
+    checks:
+      - type: safety_gate
+        rule: "vehicle.supported_on_jack_stands == false"
+    hints:
+      - "No arranques el motor con el vehículo sostenido solo por el gato de ejemplo."
+    safety_gate: true
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"

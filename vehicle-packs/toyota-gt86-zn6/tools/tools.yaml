@@ -1,0 +1,74 @@
+# Herramientas y EPI del pack toyota-gt86-zn6 (contrato v0.2).
+# SST 09228-22020: RM2098-ES, tema RM1000000011C43 (spec engine.oil.filter_sst, verified).
+# Gato, soportes y calzos: OM18092S p. 394 (S-012) y RM2098-ES RM1000000011BNH (lift.rm2098_lift_precautions, verified).
+# EPI: RM2098-ES, tema RM1000000011C43, PRECAUCIÓN (ropa y guantes protectores impermeables al aceite).
+# tool.wrench: requisito operativo del proyecto para los pasos de extracción e instalación de la unión del
+# filtro de aceite; el RM2098-ES no indica herramienta ni medida de vaso para la unión (no es dato del
+# manual ni spec verificada; ver P3-06 de la auditoría QA de 2026-12-17).
+tools:
+  - id: tool.jack
+    name: "Gato hidráulico de taller (no el gato suministrado con el vehículo; OM18092S p. 394)"
+    type: lifting_equipment
+    size: null
+    calibrated: false
+    safety_equipment: true
+  - id: tool.jack_stands
+    name: "Soportes de gato con protecciones de goma (cuatro posiciones en los faldones laterales, delanteras y traseras; RM2098-ES RM1000000011BNH)"
+    type: safety_stands
+    size: null
+    calibrated: false
+    safety_equipment: true
+  - id: tool.wheel_chocks
+    name: "Calzos de rueda (obligatorios en las ruedas que permanezcan en el suelo)"
+    type: wheel_chocks
+    size: null
+    calibrated: false
+    safety_equipment: true
+  - id: tool.torque_wrench
+    name: "Llave dinamométrica"
+    type: torque_tool
+    size: null
+    calibrated: true
+    safety_equipment: false
+  - id: tool.oil_filter_wrench_sst
+    name: "Llave especial SST 09228-22020 para extraer y apretar el subconjunto del filtro de aceite"
+    type: special_service_tool
+    size: "SST 09228-22020"
+    calibrated: false
+    safety_equipment: false
+  - id: tool.wrench
+    name: "Llave de mano para la unión del filtro de aceite (requisito operativo del proyecto para los pasos ordinarios de extracción e instalación de la unión; el RM2098-ES no indica herramienta ni medida de vaso: no es dato del manual)"
+    type: hand_tool
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.drain_tray
+    name: "Bandeja o recipiente de recogida de aceite usado"
+    type: containment
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.funnel
+    name: "Embudo limpio (solo para añadir aceite; OM18092S p. 397)"
+    type: funnel
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.rag
+    name: "Trapo o toallita limpia (OM18092S pp. 388 y 396)"
+    type: cleaning_cloth
+    size: null
+    calibrated: false
+    safety_equipment: false
+  - id: tool.oil_resistant_gloves
+    name: "Guantes protectores impermeables al aceite (RM2098-ES, PRECAUCIÓN del tema del cambio de aceite)"
+    type: ppe
+    size: null
+    calibrated: false
+    safety_equipment: true
+  - id: tool.protective_clothing
+    name: "Ropa protectora (RM2098-ES, PRECAUCIÓN del tema del cambio de aceite)"
+    type: ppe
+    size: null
+    calibrated: false
+    safety_equipment: true

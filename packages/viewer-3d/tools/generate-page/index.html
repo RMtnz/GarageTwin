@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarageTwin · Generar vehículo (herramienta local)</title>
+  <link rel="icon" href="/generate/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/generate/generate.css">
+</head>
+<body>
+  <a class="salto" href="#resultado">Saltar al resultado de la propuesta</a>
+  <header class="cabecera">
+    <h1>Generar vehículo · propuesta asistida</h1>
+    <p class="sub">Herramienta local de desarrollo (GT-153 · F2 de ADR-0015). Convierte metadatos locales de fotos, fuentes, medidas y piezas en una propuesta de escena de presentación y su checklist de fidelidad.</p>
+    <p class="etiqueta-fija"><strong>Etiqueta:</strong> generado asistido — ilustrativo · <strong>Estado:</strong> propuesta (requiere revisión humana; nunca se autoverifica)</p>
+    <p id="aviso-visor" class="aviso">Cargando el visor…</p>
+    <p id="licencia-visor" class="nota"></p>
+    <p class="nota">Privacidad: las entradas se cargan o escriben solo en este navegador (memoria). No se suben, no se copian al proyecto, no se guardan en disco y este servidor no lee tu carpeta privada. Las fotos se referencian solo por id y metadatos; no se cargan binarios de imagen.</p>
+  </header>
+
+  <main class="rejilla">
+    <div class="panel" aria-label="Entradas de la propuesta">
+      <section aria-labelledby="t-vehiculo">
+        <h2 id="t-vehiculo">1. Vehículo</h2>
+        <div class="campo">
+          <label for="veh-id">Id del vehículo (slug: minúsculas, números y guiones)</label>
+          <input id="veh-id" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="p. ej. vehiculo-sintetico-a">
+        </div>
+        <div class="campo">
+          <label for="veh-label">Nombre visible del vehículo</label>
+          <input id="veh-label" type="text" autocomplete="off" maxlength="120" placeholder="Nombre de presentación (sin datos personales)">
+        </div>
+        <div class="campo">
+          <label for="input-vehiculo">Cargar vehículo desde JSON local (opcional)</label>
+          <input id="input-vehiculo" type="file" accept=".json,application/json">
+          <p class="ayuda">Objeto <code>{ "id": "...", "label": "..." }</code>. Rellena los dos campos anteriores.</p>
+          <p id="vehiculo-estado" class="estado" role="status" aria-live="polite">Sin JSON de vehículo cargado.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-manifiesto">
+        <h2 id="t-manifiesto">2. Manifiesto de fotos (solo metadatos)</h2>
+        <div class="campo">
+          <label for="input-manifiesto">Cargar manifiesto local desde JSON (formato de F1)</label>
+          <input id="input-manifiesto" type="file" accept=".json,application/json">
+          <p class="ayuda">Objeto con <code>fotos[]</code> (id o archivo, zona, encuadre, descripción) y <code>zonas_esperadas[]</code> opcional. Zonas admitidas: <span id="zonas-ayuda"></span>. Sin VIN, matrícula ni rutas.</p>
+          <p id="manifiesto-estado" class="estado" role="status" aria-live="polite">Sin manifiesto cargado: 0 fotos.</p>
+        </div>
+        <fieldset>
+          <legend>Añadir foto manual (metadatos)</legend>
+          <div class="fila"><label for="foto-id">Id (opcional)</label><input id="foto-id" type="text" autocomplete="off" spellcheck="false" maxlength="60"></div>
+          <div class="fila"><label for="foto-archivo">Archivo (nombre sin rutas)</label><input id="foto-archivo" type="text" autocomplete="off" spellcheck="false" maxlength="120"></div>
+          <div class="fila"><label for="foto-zona">Zona</label><select id="foto-zona"></select></div>
+          <div class="fila"><label for="foto-encuadre">Encuadre (opcional)</label><input id="foto-encuadre" type="text" autocomplete="off" maxlength="120"></div>
+          <div class="fila"><label for="foto-descripcion">Descripción (opcional)</label><input id="foto-descripcion" type="text" autocomplete="off" maxlength="200"></div>
+          <div class="botones"><button id="btn-add-foto" type="button">Añadir foto</button></div>
+          <p id="foto-estado" class="estado" role="status" aria-live="polite"></p>
+        </fieldset>
+        <table id="tabla-fotos" class="tabla">
+          <caption>Fotos del manifiesto (referencia por id y metadatos)</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Archivo</th><th scope="col">Zona</th><th scope="col">Encuadre</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="cuerpo-fotos"><tr><td colspan="5">Sin fotos todavía.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">3. Fuentes registradas</h2>
+        <div class="campo">
+          <label for="input-fuentes">Cargar fuentes desde JSON local (array)</label>
+          <input id="input-fuentes" type="file" accept=".json,application/json">
+          <p class="ayuda">Cada fuente: <code>{ id, tipo: oficial|abierta|usuario, titulo, procedencia, licencia, uso: "interno", localizacion }</code>. Solo metadatos y citas breves; nunca el contenido del manual.</p>
+          <p id="fuentes-estado" class="estado" role="status" aria-live="polite">Sin fuentes cargadas: 0.</p>
+        </div>
+        <fieldset>
+          <legend>Añadir fuente manual</legend>
+          <div class="fila"><label for="fuente-id">Id</label><input id="fuente-id" type="text" autocomplete="off" spellcheck="false" maxlength="60"></div>
+          <div class="fila"><label for="fuente-tipo">Tipo</label><select id="fuente-tipo"></select></div>
+          <div class="fila"><label for="fuente-titulo">Título</label><input id="fuente-titulo" type="text" maxlength="200"></div>
+          <div class="fila"><label for="fuente-procedencia">Procedencia</label><input id="fuente-procedencia" type="text" maxlength="200"></div>
+          <div class="fila"><label for="fuente-licencia">Licencia</label><input id="fuente-licencia" type="text" maxlength="200"></div>
+          <div class="fila"><label for="fuente-localizacion">Localización (sección o página)</label><input id="fuente-localizacion" type="text" maxlength="200"></div>
+          <p class="ayuda">El uso es siempre «interno».</p>
+          <div class="botones"><button id="btn-add-fuente" type="button">Añadir fuente</button></div>
+          <p id="fuente-form-estado" class="estado" role="status" aria-live="polite"></p>
+        </fieldset>
+        <table id="tabla-fuentes" class="tabla">
+          <caption>Fuentes registradas</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Tipo</th><th scope="col">Título</th><th scope="col">Localización</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="cuerpo-fuentes"><tr><td colspan="5">Sin fuentes todavía.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-medidas">
+        <h2 id="t-medidas">4. Medidas de referencia (mm)</h2>
+        <div class="campo">
+          <label for="input-medidas">Cargar medidas desde JSON local (array)</label>
+          <input id="input-medidas" type="file" accept=".json,application/json">
+          <p class="ayuda">Cada medida: <code>{ id, label, zona, valor_mm &gt; 0, fuente, localizacion }</code>. Son cotas de referencia de presentación; nunca valores de seguridad.</p>
+          <p id="medidas-estado" class="estado" role="status" aria-live="polite">Sin medidas cargadas: 0.</p>
+        </div>
+        <fieldset>
+          <legend>Añadir medida manual</legend>
+          <div class="fila"><label for="medida-id">Id</label><input id="medida-id" type="text" autocomplete="off" spellcheck="false" maxlength="60"></div>
+          <div class="fila"><label for="medida-label">Etiqueta</label><input id="medida-label" type="text" maxlength="120"></div>
+          <div class="fila"><label for="medida-zona">Zona</label><select id="medida-zona"></select></div>
+          <div class="fila"><label for="medida-valor">Valor (mm)</label><input id="medida-valor" type="number" min="0.01" step="0.01"></div>
+          <div class="fila"><label for="medida-fuente">Fuente</label><select id="medida-fuente"></select></div>
+          <div class="fila"><label for="medida-localizacion">Localización</label><input id="medida-localizacion" type="text" maxlength="200"></div>
+          <div class="botones"><button id="btn-add-medida" type="button">Añadir medida</button></div>
+          <p id="medida-form-estado" class="estado" role="status" aria-live="polite"></p>
+        </fieldset>
+        <table id="tabla-medidas" class="tabla">
+          <caption>Medidas de referencia</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Etiqueta</th><th scope="col">Zona</th><th scope="col">Valor (mm)</th><th scope="col">Fuente</th><th scope="col">Localización</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="cuerpo-medidas"><tr><td colspan="7">Sin medidas todavía.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-piezas">
+        <h2 id="t-piezas">5. Piezas candidatas</h2>
+        <div class="campo">
+          <label for="input-piezas">Cargar piezas desde JSON local (array)</label>
+          <input id="input-piezas" type="file" accept=".json,application/json">
+          <p class="ayuda">Cada pieza: <code>{ id, label, zona, estado: presente|ausente|aproximada, evidencia?: { foto?, preset?, nota? } }</code>.</p>
+          <p id="piezas-estado" class="estado" role="status" aria-live="polite">Sin piezas cargadas: 0.</p>
+        </div>
+        <fieldset>
+          <legend>Añadir pieza manual</legend>
+          <div class="fila"><label for="pieza-id">Id</label><input id="pieza-id" type="text" autocomplete="off" spellcheck="false" maxlength="60"></div>
+          <div class="fila"><label for="pieza-label">Etiqueta</label><input id="pieza-label" type="text" maxlength="120"></div>
+          <div class="fila"><label for="pieza-zona">Zona</label><select id="pieza-zona"></select></div>
+          <div class="fila"><label for="pieza-estado">Estado</label><select id="pieza-estado"></select></div>
+          <div class="fila"><label for="pieza-evidencia-foto">Foto de evidencia</label><select id="pieza-evidencia-foto"></select></div>
+          <div class="fila"><label for="pieza-evidencia-preset">Preset de presentación</label><select id="pieza-evidencia-preset"></select></div>
+          <div class="fila"><label for="pieza-evidencia-nota">Nota de evidencia</label><input id="pieza-evidencia-nota" type="text" maxlength="240"></div>
+          <div class="botones"><button id="btn-add-pieza" type="button">Añadir pieza</button></div>
+          <p id="pieza-form-estado" class="estado" role="status" aria-live="polite"></p>
+        </fieldset>
+        <table id="tabla-piezas" class="tabla">
+          <caption>Piezas candidatas</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Etiqueta</th><th scope="col">Zona</th><th scope="col">Estado</th><th scope="col">Evidencia</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="cuerpo-piezas"><tr><td colspan="6">Sin piezas todavía.</td></tr></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="t-generar">
+        <h2 id="t-generar">6. Generar</h2>
+        <div class="botones">
+          <button id="btn-generar" type="button" class="primaria">Generar propuesta</button>
+          <button id="btn-limpiar" type="button">Limpiar todo</button>
+        </div>
+        <p class="ayuda">La propuesta se valida fail-closed: si algo falta o no es válido, se rechaza con el motivo y no se rellena por aproximación.</p>
+        <p id="generar-estado" class="estado" role="status" aria-live="polite">Sin propuesta todavía. Carga o añade entradas y pulsa «Generar propuesta».</p>
+      </section>
+    </div>
+
+    <section id="resultado" class="resultado" tabindex="-1" aria-labelledby="t-resultado">
+      <h2 id="t-resultado">Resultado</h2>
+      <p id="resultado-estado" class="estado" role="status" aria-live="polite">Sin propuesta todavía.</p>
+      <h3>Resumen</h3>
+      <div id="propuesta-resumen"><p class="vacio">Aquí aparecerán la etiqueta, el estado de revisión, el vehículo, la plantilla y los totales cuando generes una propuesta.</p></div>
+      <h3>Avisos</h3>
+      <ul id="propuesta-avisos" class="avisos"><li class="vacio">Sin avisos todavía.</li></ul>
+      <h3>Checklist de fidelidad por zona</h3>
+      <p id="checklist-totales" class="estado">Sin datos todavía.</p>
+      <div id="checklist-zonas"><p class="vacio">Sin checklist todavía.</p></div>
+      <h3>Huellas deterministas (SHA-256 canónico)</h3>
+      <p id="propuesta-hashes" class="hashes">Sin huellas todavía.</p>
+      <h3>Exportar</h3>
+      <p class="ayuda">La herramienta no escribe en el proyecto. La descarga va a la carpeta de descargas del navegador; también puedes copiar el bloque de texto.</p>
+      <div class="botones">
+        <button id="btn-copiar-json" type="button" disabled>Copiar propuesta JSON</button>
+        <button id="btn-descargar-json" type="button" disabled>Descargar propuesta-vehiculo.json</button>
+        <button id="btn-copiar-md" type="button" disabled>Copiar checklist Markdown</button>
+        <button id="btn-descargar-md" type="button" disabled>Descargar checklist-fidelidad.md</button>
+      </div>
+      <p id="export-estado" class="estado" role="status" aria-live="polite"></p>
+      <label for="propuesta-json">Propuesta (solo lectura)</label>
+      <textarea id="propuesta-json" rows="8" readonly spellcheck="false"></textarea>
+      <label for="checklist-md">Checklist Markdown (solo lectura)</label>
+      <textarea id="checklist-md" rows="8" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="/demo/viewer-3d.bundle.js"></script>
+  <script src="/generate/generate.js"></script>
+</body>
+</html>

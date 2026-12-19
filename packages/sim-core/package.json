@@ -1,0 +1,14 @@
+{
+  "name": "@garage-twin/sim-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Núcleo de dominio determinista y fail-closed de GarageTwin (TypeScript puro, sin dependencias externas)",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.ts\""
+  }
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="gt-scene-title gt-scene-desc" lang="es">
+  <title id="gt-scene-title">Ilustración esquemática del cambio de aceite y filtro con el vehículo en el suelo</title>
+  <desc id="gt-scene-desc">Ilustración original de GarageTwin, sin escala y sin posiciones reales de montaje. Vista lateral en rayos X: bloque motor, tapa de llenado, varilla de nivel, unión y filtro de aceite, cárter, junta y tapón de vaciado. Los soportes de gato y la bandeja son ilustrativos y no representan ningún punto de apoyo real. Los valores, pares y la secuencia no están en esta ilustración: salen del pack.</desc>
+  <defs>
+    <linearGradient id="gt-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151c26"/><stop offset="1" stop-color="#0e131a"/></linearGradient>
+    <pattern id="gt-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d2734" stroke-width="1.5"/></pattern>
+    <pattern id="gt-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#222d3b" stroke-width="3"/></pattern>
+    <g id="stand">
+      <path d="M-42 0 L-20 -48 H20 L42 0 Z" fill="#2a3644" stroke="#e6edf5" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="-9" y="-190" width="18" height="142" fill="#2a3644" stroke="#e6edf5" stroke-width="3"/>
+      <path d="M-22 -190 H22 L14 -204 H-14 Z" fill="#2a3644" stroke="#e6edf5" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="760" fill="url(#gt-bg)"/>
+  <rect width="1200" height="760" fill="url(#gt-grid)"/>
+  <rect x="0" y="660" width="1200" height="100" fill="url(#gt-hatch)"/>
+  <path d="M0 660H1200" stroke="#5b6879" stroke-width="4"/>
+  <ellipse cx="610" cy="666" rx="490" ry="9" fill="#000000" fill-opacity="0.5"/>
+  <!-- carrocería y piezas (vista lateral en rayos X, sin escala) -->
+  <g transform="translate(0 158)">
+    <path d="M140 455 L132 405 Q134 355 160 345 L300 312 L330 305 L480 200 Q500 192 520 192 L700 196 Q730 198 755 210 L870 295 L1010 310 Q1060 318 1075 350 L1080 455 Z" fill="#1b2430" fill-opacity="0.9" stroke="#c7d3e2" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M350 300 L490 212 L700 208 L845 292 Z" fill="#243243" stroke="#8fa3b8" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M600 210 V296" stroke="#8fa3b8" stroke-width="2.5"/>
+    <path d="M600 300 V455" stroke="#8fa3b8" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M198 455 A62 62 0 0 1 322 455" fill="none" stroke="#8fa3b8" stroke-width="2.5"/>
+    <path d="M838 455 A62 62 0 0 1 962 455" fill="none" stroke="#8fa3b8" stroke-width="2.5"/>
+    <circle cx="260" cy="440" r="62" fill="#10161e" stroke="#c7d3e2" stroke-width="4"/>
+    <circle cx="260" cy="440" r="24" fill="#1f2a37" stroke="#8fa3b8" stroke-width="3"/>
+    <circle cx="900" cy="440" r="62" fill="#10161e" stroke="#c7d3e2" stroke-width="4"/>
+    <circle cx="900" cy="440" r="24" fill="#1f2a37" stroke="#8fa3b8" stroke-width="3"/>
+    <rect x="300" y="322" width="172" height="133" rx="10" fill="#2a3949" fill-opacity="0.82" stroke="#9db2c8" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <rect x="322" y="296" width="52" height="22" rx="6" fill="#3d5266" stroke="#e6edf5" stroke-width="3"/>
+    <path d="M334 301 V313 M348 301 V313 M362 301 V313" stroke="#e6edf5" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M432 302 L440 400" stroke="#e6edf5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="431" cy="292" r="11" fill="#c97b3f" stroke="#e6edf5" stroke-width="3"/>
+    <path d="M300 455 V470 Q300 486 316 486 H454 Q470 486 470 470 V455 Z" fill="#33485c" stroke="#e6edf5" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="385" cy="489" rx="18" ry="5" fill="none" stroke="#ff9e9e" stroke-width="4"/>
+    <path d="M376 492 h18 l4 5 -4 5 h-18 l-4 -5 z" fill="#e6edf5" stroke="#10161e" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="470" y="378" width="22" height="42" rx="4" fill="#4a5f74" stroke="#e6edf5" stroke-width="3"/>
+    <rect x="492" y="370" width="98" height="58" rx="12" fill="#2f5d55" stroke="#e6edf5" stroke-width="3"/>
+    <path d="M510 384 V414 M524 384 V414 M538 384 V414" stroke="#e6edf5" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
+    <path d="M570 384 V414" stroke="#5fd4b1" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- soportes de gato y bandeja: ilustrativos, no son puntos de apoyo reales -->
+  <use href="#stand" transform="translate(60 660) scale(0.55)"/>
+    <use href="#stand" transform="translate(110 660) scale(0.55)"/>
+    <circle cx="85" cy="560" r="16" fill="#b06367" stroke="#e6edf5" stroke-width="2.5"/>
+    <text x="85" y="568" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif">?</text>
+  <!-- líneas de llamada a los marcadores interactivos de la interfaz -->
+  <g>
+    <path d="M385 300 L385 498" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="385" cy="498" r="5.5" fill="#7f8fa3"/>
+    <path d="M300 300 L348 458" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="348" cy="458" r="5.5" fill="#7f8fa3"/>
+    <path d="M470 300 L431 450" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="431" cy="450" r="5.5" fill="#7f8fa3"/>
+    <path d="M560 300 L541 528" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="541" cy="528" r="5.5" fill="#7f8fa3"/>
+    <path d="M650 300 L481 536" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="481" cy="536" r="5.5" fill="#7f8fa3"/>
+    <path d="M250 705 L320 636" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="320" cy="636" r="5.5" fill="#7f8fa3"/>
+    <path d="M350 705 L367 647" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="367" cy="647" r="5.5" fill="#7f8fa3"/>
+    <path d="M450 705 L385 658" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="385" cy="658" r="5.5" fill="#7f8fa3"/>
+    <path d="M100 705 L60 600" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="60" cy="600" r="5.5" fill="#7f8fa3"/>
+    <path d="M100 705 L110 600" stroke="#7f8fa3" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="110" cy="600" r="5.5" fill="#7f8fa3"/>
+  </g>
+</svg>

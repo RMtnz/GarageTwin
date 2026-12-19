@@ -1,0 +1,182 @@
+# GarageTwin Vehicle Pack · manifiesto del pack de trabajo inicial (origen ADR-0007)
+# ADR-0007 · No es la unidad real ni declara equivalencia técnica con el Toyota GT86.
+# Historial: pasada T6 del Archivista (2026-12-15; dictamen previo de QA y ADR-0011) y registro
+# del PASS de G0-BRZ (2026-12-15; docs/reviews/2026-12-15-reauditoria-final-g0-brz.md, SHA-256
+# 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1; estado auditado pack_hash
+# 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d).
+# PROMOCIÓN CONTROLADA a validated / executable: true (2026-12-15): conforme al veredicto separado
+# favorable de QA en docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md
+# (SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; re-auditoría de la
+# migración §9: PASS, 0 P0/P1/P2; P2-01/P2-02 modelados y cerrados en el pack). El pack pasa a
+# status: validated y maint.oil_and_filter a status: validated, executable: true, document:
+# procedures/cambio-aceite-y-filtro.yaml y blocked_by: []. La verificación de cierre de QA (§1.3.7
+# del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md,
+# SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3
+# no bloqueantes), que habilita la sesión ejecutable de G1.
+# Estado: 7 fuentes; 24 specs = 15 verified (D-01…D-11, D-14, D-15, D-16 y la spec textual
+# engine.oil.start_and_leak_check_preconditions) / 2 unverified (D-12, D-13) / 0 quarantine /
+# 7 deprecated (D-17…D-23, ADR-0011); 1 estado protegido + 4 auxiliares + 17 de progreso en
+# states.yaml; 9 partes, 5 herramientas, 1 consumible; 1 procedimiento estructurado validated
+# (procedures/cambio-aceite-y-filtro.yaml, 24 pasos, 3 opcionales); asset 2D
+# assets/lubrication-2d.svg con licencia registrada en assets/licenses.yaml.
+# Contrato v0.2 (ADR-0012 §9; migración aplicada el 2026-12-15, auditada PASS): etiquetas @0.2 en
+# pack.yaml, vehicle.yaml, sources.yaml y states.yaml (assets/licenses.yaml conserva
+# garage-twin/assets@0.1); place_jack_stands activa vehicle.supported_on_jack_stands,
+# lower_vehicle_and_remove_jack_stands lo desactiva y los pasos 19-24 más final_checks llevan
+# safety_gate "vehicle.supported_on_jack_stands == false"; 24 specs (salvo la edición editorial
+# P3-01 de conditions.reservation (d) de la spec textual de precondiciones) y 22 estados sin cambios.
+# Cautelas vigentes: no es guía de taller para la unidad real ni sustituye al manual oficial; R-1 y
+# licencia externa de S-011 pendientes; S-016/S-017 no oficiales sin redistribución; licencia de
+# publicación del SVG pendiente; piezas OEM no disponibles; D-12/D-13 unverified; Brembo G2;
+# revisión documental parcial; G0 real GT86 PARTIAL.
+# pack_hash de la promoción controlada (2026-12-15), antes de la edición editorial del 2026-12-16:
+# 237b0967bbb2db2a98cb5f111174bf5f768f1d883eb1459d760e604e7d38a627; el pack_hash vigente es el que
+# reporta `npm run validate:packs`.
+schema: garage-twin/vehicle-pack@0.2
+id: subaru-brz-zc6-2020
+version: 0.1.0-plan
+status: validated       # draft | review | validated | deprecated
+language: es-ES
+title: "Subaru BRZ 2020 (ZC6) · pack de trabajo inicial (origen ADR-0007) — Modelo de trabajo inicial Subaru BRZ 2020 (ZC6, EE. UU., 6AT/FA20). No es tu Toyota GT86 2019 ni sustituye al manual de tu coche. Paquete de formación/desarrollo fail-closed: no se declara equivalencia técnica ni aplicabilidad a la unidad real. Uso interno/local; R-1 no es una licencia; sin autorización de comercialización ni redistribución."
+description: >-
+  Pack de trabajo inicial (origen ADR-0007) para formación y desarrollo fail-closed.
+  Modelo de trabajo inicial Subaru BRZ 2020 (ZC6, EE. UU., 6AT/FA20). No es tu
+  Toyota GT86 2019 ni sustituye al manual de tu coche. Paquete de
+  formación/desarrollo fail-closed: no se declara equivalencia técnica ni
+  aplicabilidad a la unidad real. Uso interno/local; R-1 no es una licencia;
+  sin autorización de comercialización ni redistribución.
+
+  Pasada T6 del Archivista (2026-12-15) y registro del PASS de G0-BRZ (2026-12-15):
+  aplicados el dictamen previo de QA de 2026-12-15
+  (docs/reviews/2026-12-15-dictamen-g0-lu2-precondiciones-quarantine.md) y la
+  ADR-0011. Unidad de referencia: Subaru BRZ 2020 (ZC6, primera generación),
+  mercado Estados Unidos, motor FA20 y transmisión 6AT (TX6A). Fuentes registradas
+  (7): S-011 «2020 Subaru BRZ Service Manual (G4470BE)» (PDF local aportado por el
+  usuario, 4.202 páginas, revisión selectiva; base de las 11 specs de aceite y
+  filtro D-01…D-11) y fuentes oficiales complementarias S-012 Manual del
+  propietario 2020 EE. UU. (MSA5M2006A / A4470BE-A), S-013 hoja oficial de
+  especificaciones 2020 (Subaru of America), S-014 2020 Warranty & Maintenance
+  Booklet (Subaru of America) y S-015 catálogo oficial Subaru Japón (solo código
+  de chasis ZC6, mercado Japón, aplicabilidad parcial); S-016 (app local
+  t3Portal-GT86.app, copia local no oficial aportada por el usuario, derivada de
+  documentación de servicio de Toyota/TIS, RM2760U 86 MY 2017 EE. UU.; ADR-0009;
+  admitida solo como fuente no oficial para candidatos y pendientes, uso
+  interno/local, sin redistribución; aplicabilidad al BRZ 2020 no, applies_to_unit:
+  false; su readme declara rip sin permiso) y S-017 (registro de alcance acotado
+  derivado de S-016: extracto XF8S RM100000000XF8S con las 4 posiciones de apoyo
+  con soportes de gato convalidadas por el usuario para
+  lift.support_points.jack_stand_locations_s016, ADR-0010 y dictamen QA T4 de
+  2026-12-15; applies_to_unit: true solo para ese extracto; fuente no oficial
+  aportada por el usuario, uso interno/local, sin redistribución ni copia de
+  texto/ilustraciones). Dictamen previo QA de 2026-12-15 aplicado en T6: D-14
+  (cantidad aproximada L→F, 1,0 L; S-011 p. 1176 y S-012 p. 358) y D-15 (espera
+  «más de 5 minutos (umbral mínimo)»; S-011 p. 1176 y S-012 pp. 357 y 492) pasan a
+  verified; nueva spec textual verified engine.oil.start_and_leak_check_preconditions
+  (S-011 p. 1180, p. 1179, p. 1176; S-012 pp. 172-173, 182, 360, 453, 462, 357 y
+  492; distingue la prohibición literal de arrancar con el gato de S-012 p. 462 de
+  la precaución conservadora «sin gato ni soportes»); D-16 sigue verified por
+  convalidación acotada del usuario (ADR-0010/T4; S-017); D-17…D-23 pasan a
+  deprecated por ADR-0011 (no se borran ni se usan; S-016 no aplicable); D-12 y
+  D-13 siguen unverified (no se usan; no bloquean G0-BRZ-09). Recuento: 24 specs =
+  15 verified (D-01…D-11, D-14, D-15, D-16 y la nueva spec) / 2 unverified /
+  0 quarantine / 7 deprecated. States.yaml declara el estado protegido
+  vehicle.supported_on_jack_stands (source_refs [S-017]), 4 estados auxiliares de
+  preparación (verificar antes de elevar) y 17 estados de progreso del
+  procedimiento. Se crean además parts/*.yaml (9 partes), tools/*.yaml (5
+  herramientas, incluida tool.jack_stands con safety_equipment: true),
+  consumables/*.yaml (consumable.engine_oil), assets/lubrication-2d.svg (copia
+  byte a byte del SVG original del proyecto, packages/viewer-2d/assets/
+  lubrication-2d.svg; licencia de publicación pendiente de decisión del usuario;
+  uso interno/local, no redistribuir) y procedures/cambio-aceite-y-filtro.yaml
+  (Procedure estructurado validated y executable: true tras la promoción
+  controlada de 2026-12-15, 24 pasos con 3 pasos opcionales para la unión
+  condicional del filtro «solo si es necesario», sin check measurement; contrato
+  v0.2 tras la migración §9 de ADR-0012 aplicada el 2026-12-15: place_jack_stands
+  activa vehicle.supported_on_jack_stands con efecto { state:
+  vehicle.supported_on_jack_stands, value: true }; el paso 18
+  lower_vehicle_and_remove_jack_stands (action_type: lower_vehicle) lo desactiva
+  con efecto { state: vehicle.supported_on_jack_stands, value: false } y el mismo
+  support_points; los pasos 19-24 ya no exigen la precondición protegida y llevan
+  en checks safety_gate «vehicle.supported_on_jack_stands == false»; final_checks
+  incluye el mismo safety_gate). La re-auditoría de QA de la migración emitió PASS
+  (0 P0/P1/P2) y veredicto separado favorable (docs/reviews/
+  2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256
+  9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff): P2-01/P2-02
+  quedan modelados y cerrados en el pack; el pack y maint.oil_and_filter pasan a
+  validated / executable: true con document procedures/cambio-aceite-y-filtro.yaml
+  y blocked_by: []. La verificación de cierre de QA (condición §1.3.7 del informe)
+  emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md,
+  SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3
+  no bloqueantes) y habilitó la sesión ejecutable de G1. Sigue sin ser
+  guía de taller para la unidad real y no declara equivalencia técnica con el
+  Toyota GT86 2019. R-1 sigue vigente y visible: la licencia de S-011 para uso
+  externo/distribución está pendiente; el usuario declara (2026-12-15) que S-011
+  se obtuvo por vía legítima y autoriza su uso interno en el proyecto
+  (declaración registrada, no verificada de forma independiente ni asesoría
+  legal; no autoriza comercialización ni redistribución; R-1 no es una licencia).
+  Sin números de pieza OEM, sin plan de mantenimiento usable (D-12/D-13
+  unverified) y sin Brembo (pospuesto a G2; p. 27 y secciones BR/FB/RB/PB aprox.
+  pp. 2089–2199, no revisado). G0-BRZ-05 quedó cumplido en la re-auditoría QA T3
+  de 2026-12-15 (ADR-0010). Re-auditoría final de G0-BRZ (G0-BRZ-10): PASS de QA
+  emitido el 2026-12-15 en docs/reviews/2026-12-15-reauditoria-final-g0-brz.md
+  (SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1; estado
+  auditado pack_hash 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d),
+  sin P0/P1 abiertos; en aquel momento el PASS no equivalía a validated ni a
+  executable: true y P2-01/P2-02 se modelaron después en el contrato v0.2
+  (ADR-0012), se verificaron en la re-auditoría de la migración (PASS; 0 P0/P1/P2)
+  y quedan cerrados en el pack con la promoción controlada de 2026-12-15. Este pack
+  no modifica el pack toyota-gt86-zn6 ni su G0 (PARTIAL, sin cambio) ni se usa
+  para valores críticos de la unidad real.
+vehicle_ref: vehicle.yaml
+sources_ref: sources.yaml
+
+applies_to:
+  make: Subaru
+  model: BRZ
+  chassis_code: ZC6
+  generation: primera
+  market: Estados Unidos
+  years: "2020"
+  engines: [FA20]
+  transmissions: [6AT]   # unidad de referencia 6AT/TX6A; 6MT fuera de alcance por ahora
+
+scope:
+  stem: "Pack de trabajo inicial (origen ADR-0007) para formación y desarrollo fail-closed (vertical de aceite y filtro); no es la unidad real ni declara equivalencia técnica con el Toyota GT86. Pasada T6 (2026-12-15) aplicada; PASS de G0-BRZ emitido por QA el 2026-12-15 (docs/reviews/2026-12-15-reauditoria-final-g0-brz.md, SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1) y registrado en el pack; migración al contrato v0.2 (ADR-0012 §9) aplicada el 2026-12-15 y auditada PASS; promoción controlada a pack validated y procedimiento validated/executable: true el 2026-12-15 conforme al veredicto separado favorable de QA (docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff), con P2-01/P2-02 cerrados en el pack; verificación de cierre de QA PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes), que habilitó la sesión ejecutable de G1; no es guía de taller para la unidad real."
+  risk_policy:
+    fail_closed: true
+    simulation_requires_verified_specs: true
+    require_unit_profile_for_critical_conditions: true
+    require_visual_2d_binding: true
+    visual_3d_optional: true
+    personal_data_in_pack: false
+    full_manuals_in_pack: false
+
+procedures:
+  - id: maint.oil_and_filter
+    title: "Cambio de aceite y filtro de aceite (referencia BRZ 2020)"
+    status: validated
+    executable: true
+    risk: medium
+    document: "procedures/cambio-aceite-y-filtro.yaml"   # Procedure estructurado (validated, executable: true); la guía narrativa es procedures/cambio-aceite-y-filtro.md
+    blocked_by: []   # el esquema manifestProcedure rechaza validated/executable con blocked_by no vacío; las cautelas vigentes siguen en quality.open_blockers y en description
+    note: "Procedimiento validated y executable: true tras la promoción controlada de 2026-12-15 (veredicto separado favorable de QA: docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; re-auditoría de la migración: PASS; P2-01/P2-02 cerrados en el pack). No es guía de taller para el Toyota GT86 2019 ni para la unidad real. El YAML estructurado (procedures/cambio-aceite-y-filtro.yaml) es la fuente del procedimiento y procedures/cambio-aceite-y-filtro.md es la guía narrativa. La verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes), que habilita la sesión ejecutable de G1."
+
+diagnostics: []
+
+quality:
+  source_policy: "Política del pack de referencia subaru-brz-zc6-2020 (actualizada 2026-12-15, T6): cada spec crítica requiere source_id local del pack, edición, mercado, localización (página) y aplicabilidad a la unidad de referencia; sin dictamen favorable del Verificador ninguna spec se usa en simulación/examen. Dictamen QA 2026-12-15: R-1 admisible con condiciones solo para este pack de referencia, uso interno/local, sin comercialización ni redistribución; R-1 no es una licencia. Declaración del usuario (2026-12-15): S-011 se obtuvo por vía legítima según el usuario y su uso interno en el proyecto está autorizado (declaración registrada, no verificada de forma independiente ni asesoría legal; la licencia sigue sin verificar; no autoriza comercialización ni redistribución); queda pendiente la licencia de S-011 para uso externo/distribución. Fuentes (2026-12-15): S-011 (servicio, local, aportado por el usuario), S-012 (Manual del propietario 2020 EE. UU., MSA5M2006A/A4470BE-A; respalda D-14, D-15 y la spec de precondiciones de arranque), S-013 (2020 Subaru BRZ Specifications), S-014 (2020 Warranty & Maintenance Booklet; D-12/D-13 unverified) y S-015 (catálogo oficial Subaru Japón, solo ZC6, aplicabilidad parcial); excepciones acotadas ADR-0009 y ADR-0010: S-016, app local t3Portal-GT86.app (copia local no oficial aportada por el usuario derivada de documentación de servicio de Toyota, RM2760U 86 MY 2017 EE. UU.; su readme declara rip sin permiso), admitida solo como fuente no oficial (user_provided_adaptation) para candidatos y pendientes en este pack, uso interno/local, sin redistribución ni copia de texto/ilustraciones, applies_to_unit: false (sus candidatos D-17…D-23 quedan deprecated por ADR-0011 y no se usan; D-16 se respalda por S-017), y S-017, registro de alcance acotado derivado de S-016 (extracto XF8S RM100000000XF8S; applies_to_unit: true solo para las 4 posiciones de D105260E01 y reglas compatibles §3/§4 convalidadas por el usuario para lift.support_points.jack_stand_locations_s016, ADR-0010 y dictamen QA T4 de 2026-12-15), no oficial y sin licencia ni autorización de Toyota. No se admiten espejos no autorizados, foros, Scribd, ManualsLib ni otras copias no autorizadas; los PDF oficiales descargados viven solo en biblioteca privada local fuera del workspace, con URL, fecha de acceso y SHA-256; uso interno de consulta y resumen con cita, sin licencia de redistribución verificada. Dictamen previo QA de 2026-12-15 aplicado en T6: D-14 y D-15 verified (S-011 p. 1176; S-012 p. 358 y pp. 357/492; D-14 sin tolerance y no usable en measurement; D-15 «más de 5 minutos (umbral mínimo)», parámetro de paso, no measurement); nueva spec textual verified engine.oil.start_and_leak_check_preconditions (S-011 pp. 1176, 1179 y 1180; S-012 pp. 172-173, 182, 357, 360, 453, 462 y 492; sin tolerance; distingue la prohibición literal del gato de S-012 p. 462 de la precaución conservadora del pack); D-17…D-23 deprecated (ADR-0011; no se usan); D-12 y D-13 siguen unverified (no se usan; no bloquean G0-BRZ-09); D-16 sigue verified por convalidación acotada del usuario (ADR-0010/T4; S-017). States.yaml declara el estado protegido vehicle.supported_on_jack_stands (source_refs [S-017]), 4 estados auxiliares de preparación justificados con página y 17 estados de progreso. assets/lubrication-2d.svg es obra original del proyecto copiada byte a byte con registro veraz en assets/licenses.yaml (uso interno/local; licencia de publicación pendiente de decisión del usuario; no redistribuir). procedures/cambio-aceite-y-filtro.yaml es un Procedure validated y executable: true (24 pasos; 3 opcionales de la unión del filtro; sin measurement; contrato v0.2 tras la migración §9 de ADR-0012 aplicada el 2026-12-15 y auditada PASS: place_jack_stands activa vehicle.supported_on_jack_stands, lower_vehicle_and_remove_jack_stands lo desactiva con efecto false y el mismo support_points, y los pasos 19-24 y final_checks llevan safety_gate vehicle.supported_on_jack_stands == false; P2-01/P2-02 modelados y cerrados en el pack por el veredicto de QA de 2026-12-15). Promoción controlada a validated / executable: true el 2026-12-15 conforme al veredicto separado favorable de QA (docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; re-auditoría de la migración: PASS, 0 P0/P1/P2); la verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes), que habilita la sesión ejecutable de G1. La re-auditoría final de G0-BRZ (G0-BRZ-10) emitió PASS de G0-BRZ el 2026-12-15 (docs/reviews/2026-12-15-reauditoria-final-g0-brz.md, SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1; estado auditado pack_hash 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d; G0-BRZ-05 cumplido en la re-auditoría T3 de 2026-12-15), sin P0/P1 abiertos, con P2-01/P2-02 entonces abiertos y después modelados en ADR-0012 y cerrados en el pack, y con los P3 documentales F-P3-A…F-P3-E atendidos en la pasada T6 (F-P3-A…F-P3-D corregidos; F-P3-E resuelto al existir el informe). Revisión QA de cierre 2026-12-15 (docs/reviews/2026-12-15-pack-referencia-brz-2020-revision-cierre.md): PARTIAL, sin P0/P1/P2 abiertos. Siguen vigentes los bloqueos sustantivos: licencia para uso externo/distribución y licencia de publicación del SVG; rótulo de mercado EE. UU. en S-011 sin confirmar (G0-BRZ-02 cumplido con reservas registradas); piezas OEM; plan/intervalo D-12/D-13 unverified; Brembo G2; ausencia de fuente oficial Subaru para puntos de apoyo (S-017 no oficial); cobertura documental parcial. Los IDs de fuente son locales al pack y toda cita cruzada entre packs debe indicar pack_id + source_id; no se importan fuentes ni datos del pack toyota-gt86-zn6 (incluidas las que allí tienen IDs S-010, S-012 o S-013); los IDs S-012…S-017 son locales a este pack. El G0 de la unidad real (pack toyota-gt86-zn6) sigue PARTIAL sin cambio y no se modifica por este pack."
+  review_required_by: qa-safety-verifier
+  last_reviewed: "2026-12-15"
+  last_review_report: "docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md"
+  open_blockers:
+    - "G0-BRZ: PASS de QA emitido el 2026-12-15 (docs/reviews/2026-12-15-reauditoria-final-g0-brz.md, SHA-256 78b4c5c8cf6d19f23d674b05f9c89900e2471b8be1002d766980897cb7626ff1; estado auditado pack_hash 4b5036deed36ee9ca887bf3344188dc6443b0750701dddaf71abebfe84c36d6d), sin P0/P1 abiertos y registrado en el pack; el cierre formal conforme a ADR-0008 §3 se completa con el registro de Mavis en docs/04 y docs/08. Estado actual: pack validated y maint.oil_and_filter validated / executable: true tras la promoción controlada de 2026-12-15 (re-auditoría de la migración: PASS, 0 P0/P1/P2; veredicto separado favorable de QA en docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff; P2-01/P2-02 modelados y cerrados en el pack). La verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes) y habilitó la sesión ejecutable de G1."
+    - "R-1 vigente + declaración del usuario (2026-12-15): S-011 es un PDF aportado por el usuario; el usuario declara que se obtuvo por vía legítima y autoriza su uso interno en el proyecto (declaración registrada, no verificada de forma independiente ni asesoría legal; la licencia sigue sin verificar; no autoriza comercialización ni redistribución; R-1 no es una licencia). El uso interno está admitido con condiciones por QA 2026-12-15 solo para este pack de referencia; lo que sigue pendiente es la licencia de S-011 para uso externo/distribución."
+    - "Excepciones ADR-0009/ADR-0010 (S-016/S-017, copia local no oficial de t3Portal-GT86.app aportada por el usuario, derivada de documentación de servicio de Toyota, RM2760U 86 MY 2017 EE. UU.; rip de TIS sin permiso según su readme): admitidas solo como fuentes no oficiales en los términos acotados de las ADR y del dictamen QA T4, uso interno/local, sin redistribución ni copia de texto/ilustraciones, sin licencia ni autorización de Toyota. D-16 (lift.support_points.jack_stand_locations_s016) es la única spec lift.support_points.* verificada (ADR-0010/T4; S-017; 4 posiciones de D105260E01 y reglas compatibles §3/§4; excluidas §3(e) y las posiciones A de §5/D105261E01); S-016 conserva applies_to_unit: false y sus candidatos D-17…D-23 quedan deprecated por ADR-0011. Falta fuente oficial Subaru aplicable que sustituya o revise S-017 y la convalidación."
+    - "Licencia de publicación del asset 2D assets/lubrication-2d.svg pendiente de decisión del usuario (obra original del proyecto GarageTwin, Diseñador de Taller 3D, 2026-12-15, copiada byte a byte desde packages/viewer-2d/assets/lubrication-2d.svg; uso interno/local; sin licencia pública elegida; no redistribuir). Registro veraz en assets/licenses.yaml con sha256 cbb255f9a49e836ae1d4c199640d824f6b900269e5d0d4fc8f5b8970ae79389f (P3-05)."
+    - "Números de pieza OEM no disponibles (sin catálogo oficial accesible; parts.subaru.com devolvió 403/desafío Cloudflare el 2026-12-15; incluido el de la junta del tapón); no se infieren."
+    - "Plan de mantenimiento, intervalo y recordatorio: plan oficial localizado en S-014 (pp. 27–29) y registrado solo como candidatos unverified D-12/D-13, que siguen unverified tras el dictamen previo QA 2026-12-15 §2.4 y ADR-0011; no se usan en pasos ni en simulación/checklist/examen y no bloquean G0-BRZ-09; el recordatorio no está implementado."
+    - "Rótulo impreso «Estados Unidos» de S-011 sin confirmar en el ejemplar (mercado tomado del registro de S-011; cautela vigente en conditions.reservation de las 11 specs); la edición EE. UU. 2020 está acreditada por S-012, S-013 y S-014 según el dictamen QA 2026-12-15 (G0-BRZ-02 cumplido con reservas registradas). S-012 respalda D-14, D-15 y la spec de precondiciones; S-013…S-015 y D-12/D-13 (S-014) siguen pendientes de dictamen QA solo para la promoción de sus propias specs."
+    - "Brembo pospuesto a G2: p. 27 y secciones de frenos BR / FB / RB / PB (aprox. pp. 2089–2199) localizadas pero no revisadas; pp. 1761–1776 son Axle / differential (AD), no la sección de frenos; sin uso en este alcance."
+    - "Cobertura documental parcial: S-011 (4.202 páginas) y S-012 (560 páginas) con revisión selectiva; S-014, S-015, S-016 y S-017 con revisión parcial; solo S-013 (2 páginas) leída completa. Identidad con reservas: ZC6 solo por S-015 (mercado Japón, aplicabilidad parcial); «primera generación» no consta en fuente."
+    - "Manual de servicio oficial europeo del Toyota GT86 ZN6 2019 (o confirmación OEM equivalente) para la unidad real: cuando se obtenga, migrar y reverificar en el pack toyota-gt86-zn6 y marcar este pack de referencia como deprecated. El G0 de la unidad real sigue PARTIAL sin cambio."
+    - "Contrato v0.2 (ADR-0012 §9) y migración: RESUELTO (2026-12-15). La re-auditoría de QA de la migración emitió PASS (0 P0/P1/P2) y veredicto separado favorable (docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md, SHA-256 9edafedb87639ec469058b118e2d6f1d7d17a1a9abf215414cb22211dcfc20ff); la promoción controlada de 2026-12-15 deja el pack en status: validated y maint.oil_and_filter en status: validated / executable: true con document procedures/cambio-aceite-y-filtro.yaml y blocked_by: []; P2-01/P2-02 quedan modelados y cerrados en el pack; el nuevo pack_hash se registra en README.md y en la cabecera de pack.yaml. La verificación de cierre de QA (§1.3.7 del informe) emitió PASS el 2026-12-15 (docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md, SHA-256 33c1254ef518d4ca7e7ee254c5c24b71a3e4e13aece881d4da5b103490447d05; 0 P0/P1/P2; 3 P3 no bloqueantes) y habilitó la sesión ejecutable de G1."

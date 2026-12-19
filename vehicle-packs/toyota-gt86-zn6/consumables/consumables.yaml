@@ -1,0 +1,24 @@
+# Consumibles del pack toyota-gt86-zn6 (contrato v0.2).
+# Los números de pieza OEM son aproximaciones de identificación (vehicle.yaml, ADR-0014) y se declaran
+# en parts/parts.yaml (spec_refs); aquí solo se referencian specs verified.
+consumables:
+  - id: consumable.engine_oil
+    name: "Aceite de motor nuevo (SAE 0W-20 preferido; 5W-30 alternativa; calidad API/ILSAC; 5,4 L con filtro)"
+    system: engine
+    spec_refs: [engine.oil.viscosity, engine.oil.quality, engine.oil.capacity_with_filter]
+  - id: consumable.oil_filter_new
+    name: "Subconjunto del filtro de aceite nuevo"
+    system: engine
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: consumable.drain_plug_gasket_new
+    name: "Junta nueva del tapón de drenaje del cárter (sustituir; no reutilizar)"
+    system: engine
+    spec_refs: [engine.oil.drain_plug_gasket]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_drain_plug_gasket"

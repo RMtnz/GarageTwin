@@ -1,0 +1,8 @@
+schema: garage-twin/assets@0.1
+assets:
+  - asset: "assets/gt86-lubrication-2d.svg"
+    origin: "Obra original del proyecto GarageTwin (esquema 2D de relaciones del cambio de aceite y filtro del Toyota GT86 ZN6), creada el 2026-12-17 por el Diseñador de Taller 3D (workshop-ux-3d). Dibujo, composición y estilo propios: no reutiliza el SVG del BRZ ni reproduce ilustraciones de la biblioteca Toyota TechDoc; sin elementos de terceros y sin valores numéricos del vehículo. Ruta de origen: packages/viewer-2d/assets/gt86-lubrication-2d.svg (copia byte a byte en el pack)."
+    author: "Diseñador de Taller 3D (workshop-ux-3d) del proyecto GarageTwin"
+    license: "Obra original del proyecto GarageTwin; uso interno/local; licencia de publicación pendiente de decisión del usuario (sin licencia pública elegida; no redistribuir)"
+    notes: "Registro veraz: el compilador no valida que la licencia sea real y no se inventa una licencia pública. Esquema sin escala, sin posiciones reales de montaje, sin puntos de apoyo ni de gato y sin valores técnicos; el recorrido del nodo oil_circuit es esquemático y no describe el circuito real; no usar como guía de taller. Hasta que el usuario decida la licencia de publicación, el asset es solo de uso interno del proyecto y no se redistribuye."
+    sha256: "4e2ec14cc02a8abfc3cac61d3c490e06db2921a1492b15b2ca372cb4b1c8c988"

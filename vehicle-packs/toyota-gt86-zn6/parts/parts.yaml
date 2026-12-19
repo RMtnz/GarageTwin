@@ -1,0 +1,94 @@
+# Piezas y puntos de apoyo del pack toyota-gt86-zn6 (contrato v0.2).
+# Bindings 2D a los node_id del esquema original assets/gt86-lubrication-2d.svg.
+# spec_refs incluye las 4 aproximaciones de identificación de piezas OEM (ADR-0014; unverified con bloque
+# approximation en vehicle.yaml): usables en simulación con aviso, no en el taller real.
+parts:
+  - id: lift.support_points
+    name: "Puntos de gato y de apoyo con soportes de gato (spec lift.support_points.jack_stand_locations_rm2098, verified tras la re-auditoría de QA de 2026-12-17)"
+    system: lift
+    parent: null
+    replaceable: false
+    spec_refs: [lift.support_points.jack_stand_locations_rm2098]
+    # Sin visual_bindings: el esquema 2D original del GT86 no dibuja puntos de apoyo ni de gato
+    # (decisión de UX; el compilador admite una spec de puntos de soporte sin binding 2D y la spec
+    # verificada no declara visual_bindings).
+  - id: engine.oil_filler_cap
+    name: "Tapón de llenado de aceite del motor"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_filler_cap"
+  - id: engine.oil_drain_plug
+    name: "Tapón de drenaje del cárter de aceite (par 42 N·m con junta nueva; n.º de pieza aproximado)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.drain_plug_torque, engine.oil.drain_plug_part_number]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_drain_plug"
+  - id: engine.oil_drain_plug_gasket
+    name: "Junta del tapón de drenaje del cárter (junta nueva; n.º de pieza aproximado)"
+    system: engine
+    parent: engine.oil_drain_plug
+    replaceable: true
+    spec_refs: [engine.oil.drain_plug_gasket, engine.oil.drain_plug_gasket_part_number]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_drain_plug_gasket"
+  - id: engine.oil_filter
+    name: "Subconjunto del filtro de aceite (SST 09228-22020; par 14 N·m; n.º de pieza aproximado)"
+    system: engine
+    parent: null
+    replaceable: true
+    spec_refs: [engine.oil.filter_torque, engine.oil.filter_sst, engine.oil.filter_seal_lubrication, engine.oil.filter_part_number]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_filter"
+  - id: engine.oil_filter_union
+    name: "Unión del filtro de aceite (paso ordinario; par 45 N·m; n.º de pieza aproximado)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.filter_union_torque, engine.oil.filter_union_part_number]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_filter_union"
+  - id: engine.oil_level_dipstick
+    name: "Varilla (medidor) del nivel de aceite"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.level_check_wait, engine.oil.level_add_low_to_full]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_level_dipstick"
+  - id: engine.oil_pan
+    name: "Cárter de aceite (zona de trabajo para la comprobación de fugas)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.capacity_with_filter, engine.oil.capacity_without_filter, engine.oil.capacity_dry]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_pan"
+  - id: engine.oil_circuit
+    name: "Circuito de lubricación (contexto del arranque, la parada y las comprobaciones finales)"
+    system: engine
+    parent: null
+    replaceable: false
+    spec_refs: [engine.oil.change_sequence]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/gt86-lubrication-2d.svg"
+        node_id: "oil_circuit"

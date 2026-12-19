@@ -1,0 +1,123 @@
+schema: garage-twin/states@0.2
+pack_ref: pack.yaml
+states:
+  - id: vehicle.supported_on_jack_stands
+    type: boolean
+    initial: false
+    protected: true
+    description: "Estado protegido: el vehículo de referencia está apoyado sobre soportes de gato en las cuatro posiciones de lift.support_points.jack_stand_locations_s016 (convalidadas por el usuario, ADR-0010; fuente no oficial S-017). Solo puede activarse mediante un efecto declarado en un paso de un procedimiento validated y executable: true, con check tool_required de una herramienta con safety_equipment: true, parámetro support_points @spec(lift.support_points.jack_stand_locations_s016) y precondiciones satisfechas; nunca lo activa la UI, el mero uso del gato ni un dato sin verificar."
+    source_refs: [S-017]
+  # --- Estados auxiliares de preparación (no protegidos; initial: false para que el
+  # paso previo de preparación los verifique y los active con efectos declarados).
+  # Justificados con página: S-012 pp. 172-173, 182 y 453; S-011 p. 1176 (superficie nivelada).
+  - id: vehicle.parking_brake_set
+    type: boolean
+    initial: false
+    description: "Freno de estacionamiento aplicado antes de elevar el vehículo (verificado en el paso de preparación; condición de seguridad, no estado permanente). S-012 pp. 172-173, 182 y 453."
+    source_refs: [S-012]
+  - id: vehicle.shift_in_park
+    type: boolean
+    initial: false
+    description: "Palanca selectora en P (transmisión automática 6AT) antes de elevar el vehículo (verificado en el paso de preparación). S-012 p. 453."
+    source_refs: [S-012]
+  - id: vehicle.engine_off
+    type: boolean
+    initial: false
+    description: "Condición verificada de motor apagado antes de elevar el vehículo (S-012 p. 453); no describe un estado permanente del motor ni sustituye a los estados de motor arrancado/parado del procedimiento."
+    source_refs: [S-012]
+  - id: vehicle.level_hard_surface
+    type: boolean
+    initial: false
+    description: "Vehículo sobre superficie dura y plana (S-012 p. 453) y nivelada (S-011 p. 1176); verificado en el paso de preparación."
+    source_refs: [S-011, S-012]
+  # --- Estados de progreso del procedimiento maint.oil_and_filter (validated/executable: true; initial: false).
+  # Nota (contrato v0.2, ADR-0012 §9; migración aplicada el 2026-12-15, auditada PASS y promovida a
+  # validated/executable: true el 2026-12-15): en v0.2 los efectos admiten valor booleano; el estado protegido se activa en
+  # place_jack_stands (value: true) y se desactiva en lower_vehicle_and_remove_jack_stands
+  # (value: false). Catálogo sin cambios de contenido: 22 estados (1 protegido, 4 auxiliares,
+  # 17 de progreso).
+  - id: engine.oil_filler_cap_removed
+    type: boolean
+    initial: false
+    description: "Tapa de llenado de aceite retirada (S-011 pp. 935, 1188 y 1178)."
+    source_refs: [S-011]
+  - id: engine.oil_drained
+    type: boolean
+    initial: false
+    description: "Aceite usado drenado por el tapón de vaciado del cárter (S-011 pp. 935, 1188 y 1178)."
+    source_refs: [S-011]
+  - id: engine.oil_drain_plug_gasket_installed
+    type: boolean
+    initial: false
+    description: "Junta nueva del tapón de vaciado instalada (la junta es no reutilizable; S-011 pp. 935, 1178 y 1188)."
+    source_refs: [S-011]
+  - id: engine.oil_drain_plug_installed
+    type: boolean
+    initial: false
+    description: "Tapón de vaciado instalado con junta nueva, roscado a mano (S-011 pp. 935, 1188 y 1178)."
+    source_refs: [S-011]
+  - id: engine.oil_drain_plug_torqued
+    type: boolean
+    initial: false
+    description: "Tapón de vaciado apretado al par verificado de 41,7 N·m (D-05; S-011 pp. 935, 1178 y 1188)."
+    source_refs: [S-011]
+  - id: engine.oil_filter_removed
+    type: boolean
+    initial: false
+    description: "Filtro de aceite retirado con el SST 18332AA020 (S-011 p. 1179)."
+    source_refs: [S-011]
+  - id: engine.oil_filter_seat_clean
+    type: boolean
+    initial: false
+    description: "Superficie de asiento del lado motor limpia (S-011 pp. 1178-1179)."
+    source_refs: [S-011]
+  - id: engine.oil_filter_gasket_lubricated
+    type: boolean
+    initial: false
+    description: "Junta (goma de sellado) del filtro nuevo lubricada con una película fina de aceite (S-011 p. 1179)."
+    source_refs: [S-011]
+  - id: engine.oil_filter_installed
+    type: boolean
+    initial: false
+    description: "Filtro de aceite nuevo instalado y apretado a mano (S-011 p. 1179)."
+    source_refs: [S-011]
+  - id: engine.oil_filter_torqued
+    type: boolean
+    initial: false
+    description: "Filtro de aceite apretado con el SST 18332AA020 al par verificado de 14 N·m (D-07; S-011 p. 1179)."
+    source_refs: [S-011]
+  - id: engine.oil_filled
+    type: boolean
+    initial: false
+    description: "Aceite de motor llenado por la boca de llenado (S-011 p. 1179; S-012 p. 360)."
+    source_refs: [S-011, S-012]
+  - id: engine.oil_filler_cap_installed
+    type: boolean
+    initial: false
+    description: "Tapa de llenado de aceite instalada y bien apretada (S-011 p. 1179; S-012 p. 360)."
+    source_refs: [S-011, S-012]
+  - id: engine.oil_engine_started_for_level
+    type: boolean
+    initial: false
+    description: "Motor arrancado para hacer circular el aceite antes de comprobar el nivel (S-011 p. 1176 paso 5)."
+    source_refs: [S-011]
+  - id: engine.oil_engine_stopped_for_level
+    type: boolean
+    initial: false
+    description: "Motor parado y espera para comprobar el nivel de aceite (S-011 p. 1176 paso 6; S-012 pp. 357 y 492)."
+    source_refs: [S-011, S-012]
+  - id: engine.oil_level_checked
+    type: boolean
+    initial: false
+    description: "Nivel de aceite comprobado según LU-2 entre las marcas L y F (S-011 p. 1176; S-012 pp. 357-358 y 492)."
+    source_refs: [S-011, S-012]
+  - id: engine.oil_engine_started_for_leaks
+    type: boolean
+    initial: false
+    description: "Motor arrancado para la comprobación de fugas tras el cambio (S-011 p. 1180 paso 7)."
+    source_refs: [S-011]
+  - id: engine.oil_leaks_checked
+    type: boolean
+    initial: false
+    description: "Fugas comprobadas en las uniones y zonas apretadas donde se ha trabajado (S-011 p. 1180 paso 7)."
+    source_refs: [S-011]

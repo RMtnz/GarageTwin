@@ -1,0 +1,134 @@
+{
+  "anchors": {
+    "centro": [
+      0,
+      0.5,
+      0
+    ]
+  },
+  "axes": "x-front,y-up,z-right",
+  "comparison": {
+    "aspect": 1.7777777777777777,
+    "note": "Fixture sintético de presentación; sin fotos ni datos reales.",
+    "points": [
+      {
+        "id": "p1",
+        "label": "Punto sintético A",
+        "photo": [
+          0.2,
+          0.3
+        ],
+        "render": [
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "Punto sintético B",
+        "photo": [
+          0.8,
+          0.6
+        ],
+        "render": [
+          0.8,
+          0.615
+        ]
+      }
+    ]
+  },
+  "license": "Geometría procedural sintética de prueba (fixture); sin datos de terceros.",
+  "notice": "Escena sintética de prueba, ilustrativa y sin relación con ningún vehículo real.",
+  "parts": [
+    {
+      "anchor": "centro",
+      "builder": "caja",
+      "id": "caja_base",
+      "label": "Caja base (ilustrativa)",
+      "material": {
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "metallic": 0.1,
+        "name": "grisSintetico",
+        "roughness": 0.7,
+        "surface": 0
+      },
+      "pick_id": "caja",
+      "zone": "zona_a"
+    },
+    {
+      "anchor": null,
+      "builder": "cilindro",
+      "flags": [
+        "hide_below_ground",
+        "no_lift"
+      ],
+      "id": "cilindro_apoyo",
+      "label": "Cilindro de apoyo (ilustrativo)",
+      "material": {
+        "color": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "metallic": 0.2,
+        "name": "azulSintetico",
+        "roughness": 0.5,
+        "surface": 1
+      },
+      "states": {
+        "alto": {
+          "label": "Cilindro de apoyo alto (ilustrativo)",
+          "material": {
+            "color": [
+              0.2,
+              0.3,
+              0.4
+            ],
+            "metallic": 0.2,
+            "name": "azulSintetico",
+            "roughness": 0.5,
+            "surface": 1
+          }
+        }
+      },
+      "zone": "zona_b"
+    }
+  ],
+  "presets": [
+    {
+      "distance": 2.5,
+      "id": "vista_a",
+      "key": "a",
+      "label": "Vista A",
+      "pitch": 0.2,
+      "shiftX": 0.05,
+      "shiftY": 0.02,
+      "target": [
+        0,
+        0.4,
+        0
+      ],
+      "yaw": 0.6
+    }
+  ],
+  "schema": "garagetwin/scene-presentation@0.1",
+  "triangle_budget": 100,
+  "vehicle": {
+    "id": "synthetic-test",
+    "label": "Vehículo sintético de prueba"
+  },
+  "zones": [
+    {
+      "id": "zona_a",
+      "label": "Zona A"
+    },
+    {
+      "id": "zona_b",
+      "label": "Zona B"
+    }
+  ]
+}

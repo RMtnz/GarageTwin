@@ -1,0 +1,7 @@
+schema: garage-twin/assets@0.1
+assets:
+  - asset: "assets/example-support.svg"
+    origin: "Dibujo propio de ejemplo para pruebas del compilador"
+    author: "Equipo de ejemplo"
+    license: "CC0-1.0 (ejemplo)"
+    notes: "Activo sintético de ejemplo; no representa ningún vehículo real."

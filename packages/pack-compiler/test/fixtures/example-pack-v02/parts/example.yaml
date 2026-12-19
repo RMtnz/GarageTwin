@@ -1,0 +1,51 @@
+parts:
+  - id: example.vehicle
+    name: "Vehículo de ejemplo"
+    system: example_system
+    parent: null
+    replaceable: false
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_vehicle"
+  - id: example.support_points
+    name: "Puntos de apoyo de ejemplo"
+    system: example_system
+    parent: example.vehicle
+    replaceable: false
+    spec_refs: [lift.support_points.front]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_support_points"
+  - id: example.drain_plug
+    name: "Tapón de vaciado de ejemplo"
+    system: example_system
+    parent: example.vehicle
+    replaceable: true
+    spec_refs: [example.axle.torque]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_drain_plug"
+  - id: example.fill_port
+    name: "Boca de llenado de ejemplo"
+    system: example_system
+    parent: example.vehicle
+    replaceable: false
+    spec_refs: [example.case.volume]
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_fill_port"
+  - id: example.engine
+    name: "Motor de ejemplo"
+    system: example_system
+    parent: example.vehicle
+    replaceable: false
+    spec_refs: []
+    visual_bindings:
+      schematic_2d:
+        asset: "assets/example-support.svg"
+        node_id: "example_vehicle"

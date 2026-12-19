@@ -1,0 +1,15 @@
+id: example.part.pending
+label: "Número de pieza de ejemplo pendiente de verificación"
+value: "PN-EJEMPLO-000"
+unit: P/N
+status: unverified
+origin: "Pista sintética de ejemplo sin fuente verificada"
+reason_not_usable: "Pendiente de verificación en el ejemplo; no usar en simulación."
+conditions:
+  year: "2030"
+  market: "Mercado Ejemplo"
+  transmission: "6AT"
+  engine: "EX20"
+  applies_to_unit: false
+  note: "Candidato sin verificar del ejemplo"
+source_refs: []

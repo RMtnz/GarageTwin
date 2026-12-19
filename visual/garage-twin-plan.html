@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GarageTwin: plan, arquitectura, equipo y ruta para un simulador de reparación multi-vehículo con el Subaru BRZ 2020 como modelo de trabajo inicial.">
+  <meta name="color-scheme" content="light">
+  <title>GarageTwin · Plan, arquitectura y ruta del simulador multi-vehículo (BRZ 2020 inicial)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --paper: #fffdf8;
+      --ink: #14171e;
+      --body: #3a4256;
+      --muted: #7c7a72;
+      --line: #e4ddd0;
+      --line-soft: #eee8dc;
+      --primary: #2f6f5e;
+      --primary-deep: #24584a;
+      --primary-soft: rgba(47, 111, 94, .085);
+      --accent: #c97b3f;
+      --accent-deep: #955723;
+      --accent-soft: rgba(201, 123, 63, .12);
+      --danger: #b06367;
+      --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+      --sans: "Outfit", "Gill Sans", "Trebuchet MS", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      --shadow-card: 0 24px 50px -40px rgba(20, 23, 30, .38), 0 2px 8px rgba(20, 23, 30, .035);
+      --shadow-soft: 0 12px 28px -24px rgba(20, 23, 30, .35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(47, 111, 94, .075), transparent 32rem),
+        radial-gradient(circle at 94% 12%, rgba(201, 123, 63, .06), transparent 26rem),
+        var(--bg);
+    }
+    ::selection { background: rgba(47, 111, 94, .2); }
+    a { color: inherit; }
+    button { font: inherit; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    [hidden] { display: none !important; }
+
+    .skip {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--ink); color: var(--paper); text-decoration: none;
+      padding: 10px 14px; border-radius: 8px; font-size: 13px;
+      transition: top .18s ease;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 245, 240, .86);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(228, 221, 208, .8);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark {
+      width: 29px; height: 29px; border-radius: 9px; background: var(--primary); color: var(--paper);
+      display: grid; place-items: center; flex: none;
+    }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
+    .brand-sub {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); padding-left: 11px; border-left: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a {
+      position: relative; padding: 4px 0; text-decoration: none;
+      font-size: 13.5px; font-weight: 500; color: var(--body); transition: color .18s ease;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px;
+      background: var(--primary); transition: right .22s ease;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a:hover::after, .nav a:focus-visible::after { right: 0; }
+
+    /* ---------- Shared type ---------- */
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 20px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1.5px; background: currentColor; flex: none; }
+    .eyebrow .num { color: var(--accent-deep); }
+    h1, h2, h3 { text-wrap: balance; }
+    h1 {
+      font-family: var(--serif); font-weight: 400; letter-spacing: -.018em;
+      font-size: clamp(46px, 6.4vw, 78px); line-height: .98; margin: 0 0 24px;
+    }
+    h1 em { font-style: italic; color: var(--primary); }
+    h2 {
+      font-family: var(--serif); font-weight: 400; letter-spacing: -.012em;
+      font-size: clamp(33px, 4.4vw, 49px); line-height: 1.04; margin: 0 0 16px;
+    }
+    h2 em { font-style: italic; color: var(--primary); }
+    .sec { margin-top: clamp(76px, 9.5vw, 116px); scroll-margin-top: 84px; }
+    .sec-head { max-width: 780px; margin-bottom: 34px; }
+    .sec-head .eyebrow { margin-bottom: 16px; }
+    .sec-lead { margin: 0; max-width: 64ch; font-size: 17.5px; line-height: 1.66; color: var(--body); }
+    .ico { width: 18px; height: 18px; flex: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: clamp(42px, 6.5vw, 72px); }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px 40px; align-items: start; }
+    .hero-copy { grid-column: span 7; }
+    .hero-lead { margin: 0 0 26px; max-width: 55ch; font-size: clamp(17px, 1.55vw, 19.5px); line-height: 1.62; color: var(--body); }
+    .hero-lead strong { color: var(--ink); font-weight: 600; }
+    .hero-rule {
+      display: flex; gap: 10px; align-items: flex-start; max-width: 52ch;
+      font-size: 13.5px; line-height: 1.55; color: var(--muted);
+    }
+    .hero-rule svg { width: 16px; height: 16px; color: var(--primary); margin-top: 3px; }
+
+    .loop-card {
+      grid-column: span 5; margin-top: 8px; padding: 22px 22px 18px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .loop-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line-soft);
+    }
+    .loop-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .loop-version {
+      font-family: var(--mono); font-size: 10px; color: var(--primary);
+      background: var(--primary-soft); padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .loop-steps { list-style: none; margin: 0; padding: 0; }
+    .loop-steps li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 8px 0; }
+    .loop-steps li:not(:last-child)::before {
+      content: ""; position: absolute; left: 13px; top: 34px; bottom: -8px; width: 1px;
+      background: linear-gradient(var(--line), rgba(47, 111, 94, .34));
+    }
+    .loop-num {
+      width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--paper); border: 1px solid rgba(47, 111, 94, .35); color: var(--primary);
+      font-family: var(--mono); font-size: 10px; position: relative; z-index: 1;
+    }
+    .loop-step-title { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .loop-step-desc { margin-top: 1px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+    .loop-foot {
+      display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; padding-top: 13px;
+      border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--body);
+    }
+    .loop-foot svg { width: 15px; height: 15px; color: var(--primary); margin-top: 2px; }
+    .loop-foot strong { color: var(--ink); font-weight: 600; }
+
+    .hero-meta {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px;
+      margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--line);
+    }
+    .meta-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+    .meta-value { margin-top: 5px; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+
+    /* ---------- Product / modes ---------- */
+    .mode-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; align-items: stretch; }
+    .mode-tabs { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; }
+    .mode-tab {
+      width: 100%; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center;
+      padding: 14px 15px; text-align: left; cursor: pointer; color: var(--ink);
+      background: rgba(255, 253, 248, .58); border: 1px solid var(--line); border-radius: 16px;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .mode-tab:hover { background: var(--paper); border-color: rgba(47, 111, 94, .36); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+    .mode-tab[aria-selected="true"] { background: var(--paper); border-color: var(--primary); box-shadow: 0 14px 28px -24px rgba(47, 111, 94, .65); }
+    .mode-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); transition: background .2s ease, color .2s ease; }
+    .mode-ico svg { width: 18px; height: 18px; }
+    .mode-tab[aria-selected="true"] .mode-ico { background: var(--primary); color: var(--paper); }
+    .mode-tab:nth-child(2) .mode-ico { background: var(--accent-soft); color: var(--accent-deep); }
+    .mode-tab:nth-child(2)[aria-selected="true"] .mode-ico { background: var(--accent); color: var(--paper); }
+    .mode-name { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+    .mode-desc { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+    .mode-panel {
+      grid-column: span 8; min-height: 424px; display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 34px); background: var(--paper); border: 1px solid var(--line);
+      border-radius: 24px; box-shadow: var(--shadow-card);
+    }
+    .mode-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .panel-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .mode-panel h3 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; letter-spacing: -.01em; }
+    .mode-panel > p { margin: 0 0 20px; max-width: 59ch; font-size: 15px; line-height: 1.66; color: var(--body); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 24px; padding: 0; list-style: none; }
+    .flow li { padding: 6px 9px; border-radius: 8px; background: rgba(20, 23, 30, .045); color: var(--body); font-family: var(--mono); font-size: 10.5px; white-space: nowrap; }
+    .flow li.flow-arrow { padding: 0 1px; background: transparent; color: var(--muted); display: flex; align-items: center; }
+    .flow li.flow-arrow svg { width: 12px; height: 12px; }
+    .panel-bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: auto; }
+    .deliverable { display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border-radius: 14px; background: var(--primary-soft); border: 1px solid rgba(47, 111, 94, .17); }
+    .deliverable svg { width: 16px; height: 16px; color: var(--primary); margin-top: 2px; }
+    .mini-label { margin-bottom: 4px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+    .deliverable-text { font-size: 13px; font-weight: 500; line-height: 1.48; color: var(--ink); }
+    .panel-note { padding: 13px 14px; border-radius: 14px; border: 1px dashed var(--line); }
+    .panel-note .mini-label { color: var(--muted); }
+    .panel-note p { margin: 0; font-size: 13px; line-height: 1.52; color: var(--body); }
+
+    .scope-band {
+      display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; overflow: hidden;
+      background: rgba(255, 253, 248, .64); border: 1px solid var(--line); border-radius: 20px;
+    }
+    .scope-col { padding: 20px 24px 22px; }
+    .scope-col + .scope-col { border-left: 1px solid var(--line); }
+    .scope-title { display: flex; align-items: center; gap: 9px; margin: 0 0 11px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .scope-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex: none; }
+    .scope-col.out .scope-title .dot { background: var(--muted); }
+    .scope-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .scope-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--body); }
+    .scope-list svg { width: 14px; height: 14px; margin-top: 3px; color: var(--primary); }
+    .scope-col.out .scope-list svg { color: var(--muted); }
+
+    /* ---------- Trust ---------- */
+    .trust-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px 38px; align-items: start; }
+    .truth-flow { grid-column: span 7; position: relative; list-style: none; margin: 0; padding: 0; }
+    .truth-flow::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 1.5px; background: linear-gradient(var(--primary), rgba(47, 111, 94, .14)); }
+    .truth-step { position: relative; padding: 0 0 24px 50px; }
+    .truth-step:last-child { padding-bottom: 0; }
+    .truth-dot {
+      position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--paper); border: 1.5px solid var(--primary);
+      color: var(--primary); font-family: var(--mono); font-size: 10.5px; z-index: 1;
+    }
+    .truth-step h3 { margin: 5px 0 4px; font-size: 16.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .truth-step p { margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.62; color: var(--body); }
+
+    .spec-card {
+      grid-column: span 5; position: relative; overflow: hidden; padding: 22px;
+      background: var(--ink); color: #f3efe6; border-radius: 22px;
+      box-shadow: 0 28px 52px -36px rgba(20, 23, 30, .7);
+    }
+    .spec-card::after { content: ""; position: absolute; right: -64px; top: -64px; width: 190px; height: 190px; border-radius: 50%; background: rgba(201, 123, 63, .17); filter: blur(8px); pointer-events: none; }
+    .spec-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 25px; }
+    .spec-kicker { font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(243, 239, 230, .58); }
+    .status-unverified {
+      padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase;
+      color: #efb890; background: rgba(201, 123, 63, .18); border: 1px solid rgba(201, 123, 63, .34);
+    }
+    .spec-id { position: relative; z-index: 1; margin-bottom: 8px; font-family: var(--mono); font-size: 10.5px; line-height: 1.5; color: rgba(243, 239, 230, .58); overflow-wrap: anywhere; }
+    .spec-title { position: relative; z-index: 1; margin: 0 0 17px; font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.14; }
+    .spec-value-row { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 12px; margin-bottom: 15px; }
+    .spec-value { font-family: var(--serif); font-size: 54px; line-height: 1; color: rgba(243, 239, 230, .34); text-decoration: line-through; text-decoration-color: rgba(201, 123, 63, .9); text-decoration-thickness: 2px; }
+    .spec-value-note { font-family: var(--mono); font-size: 9.5px; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; color: #efb890; }
+    .spec-card p { position: relative; z-index: 1; margin: 0 0 15px; font-size: 13px; line-height: 1.64; color: rgba(243, 239, 230, .8); }
+    .spec-lock { position: relative; z-index: 1; display: flex; gap: 9px; align-items: flex-start; padding-top: 13px; border-top: 1px solid rgba(243, 239, 230, .16); font-size: 12.5px; line-height: 1.52; color: #f3efe6; }
+    .spec-lock svg { width: 15px; height: 15px; margin-top: 2px; color: #efb890; }
+
+    /* ---------- Architecture ---------- */
+    .arch-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px 26px; align-items: stretch; }
+    .layer-stack { grid-column: span 8; display: flex; flex-direction: column; }
+    .layer {
+      display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center;
+      padding: 15px 17px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 2px 8px rgba(20, 23, 30, .025);
+    }
+    .layer[data-tone="truth"] { background: rgba(47, 111, 94, .07); border-color: rgba(47, 111, 94, .25); }
+    .layer-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.45; color: var(--primary); }
+    .layer-label strong { display: block; margin-top: 3px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.3; color: var(--ink); }
+    .layer-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 6px 9px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line-soft); font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+    .chip.accent { color: var(--primary); font-weight: 600; background: rgba(47, 111, 94, .06); border-color: rgba(47, 111, 94, .18); }
+    .arch-arrow { display: flex; align-items: center; gap: 9px; padding: 7px 0 7px 16px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .arch-arrow svg { width: 14px; height: 14px; color: var(--primary); }
+    .arch-arrow .line { flex: 1; min-width: 18px; height: 1px; background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 10px); }
+
+    .rules-card {
+      grid-column: span 4; display: flex; flex-direction: column; padding: 22px 21px;
+      background: var(--primary); color: #f7f2e9; border-radius: 22px;
+      box-shadow: 0 26px 48px -36px rgba(47, 111, 94, .85);
+    }
+    .rules-card .kicker { margin-bottom: 13px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(247, 242, 233, .64); }
+    .rules-card h3 { margin: 0 0 16px; font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.1; }
+    .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .rules-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: rgba(247, 242, 233, .92); }
+    .rules-list svg { width: 14px; height: 14px; margin-top: 3px; color: #f3c59f; }
+    .rules-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(247, 242, 233, .16); font-size: 12px; line-height: 1.55; color: rgba(247, 242, 233, .72); }
+
+    .data-path {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin-top: 18px; padding: 13px 16px;
+      background: rgba(255, 253, 248, .64); border: 1px solid var(--line); border-radius: 15px;
+      font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    }
+    .data-path .node { padding: 4px 7px; border-radius: 7px; background: var(--paper); border: 1px solid var(--line-soft); color: var(--body); white-space: nowrap; }
+    .data-path .arr { display: flex; align-items: center; color: var(--primary); }
+    .data-path .arr svg { width: 12px; height: 12px; }
+
+    /* ---------- Route ---------- */
+    .route-top { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px 36px; align-items: end; margin-bottom: 28px; }
+    .route-chart { grid-column: span 7; }
+    .chart-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; margin-bottom: 9px; }
+    .chart-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .chart-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--muted); }
+    .phase-bar { display: flex; gap: 2px; height: 36px; padding: 3px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; }
+    .phase-seg { height: 100%; border-radius: 6px; min-width: 4px; transition: filter .2s ease; }
+    .phase-seg:hover { filter: brightness(1.12); }
+    .seg-0 { flex: 1; background: rgba(47, 111, 94, .26); }
+    .seg-1 { flex: 3; background: rgba(47, 111, 94, .5); }
+    .seg-2 { flex: 3; background: rgba(47, 111, 94, .74); }
+    .seg-3 { flex: 3; background: var(--primary); }
+    .seg-4 { flex: 2; background: var(--accent); }
+    .phase-legend { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 9px; font-size: 11px; color: var(--muted); }
+    .phase-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .phase-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .route-effort { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .effort-box { padding: 13px 14px; background: rgba(255, 253, 248, .62); border: 1px solid var(--line); border-radius: 14px; }
+    .effort-box .num { margin-bottom: 4px; font-family: var(--serif); font-size: 29px; line-height: 1; color: var(--ink); }
+    .effort-box .lab { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+    .timeline { position: relative; list-style: none; margin: 0; padding: 0; }
+    .timeline::before { content: ""; position: absolute; left: 12px; top: 16px; bottom: 16px; width: 1.5px; background: linear-gradient(var(--primary), var(--line) 88%); }
+    .tl-item { position: relative; padding: 0 0 14px 46px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: 2px; top: 17px; width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--paper); border: 2px solid var(--primary);
+      color: var(--primary); z-index: 1;
+    }
+    .tl-dot svg { width: 10px; height: 10px; }
+    .tl-item:last-child .tl-dot { border-color: var(--accent); color: var(--accent); }
+    .tl-card {
+      padding: 17px 19px; background: rgba(255, 253, 248, .7); border: 1px solid var(--line); border-radius: 18px;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .tl-card:hover { background: var(--paper); transform: translateX(3px); box-shadow: 0 14px 30px -24px rgba(20, 23, 30, .35); }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin-bottom: 7px; }
+    .tl-week { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .gate { padding: 4px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .05em; white-space: nowrap; }
+    .tl-item:last-child .gate { background: var(--accent-soft); color: var(--accent-deep); }
+    .tl-card h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.14; letter-spacing: -.005em; }
+    .tl-card > p { margin: 0 0 10px; max-width: 74ch; font-size: 13.8px; line-height: 1.65; color: var(--body); }
+    .tl-exit { display: flex; gap: 10px; align-items: flex-start; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.52; color: var(--ink); }
+    .tl-exit strong { flex: none; padding-top: 2px; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+
+    .route-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .route-note { padding: 15px 17px; background: rgba(255, 253, 248, .5); border: 1px solid var(--line); border-radius: 16px; }
+    .rn-label { margin-bottom: 5px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+    .route-note p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--body); }
+    .route-note strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Team ---------- */
+    .orchestrator { display: flex; align-items: center; gap: 15px; padding: 15px 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 8px rgba(20, 23, 30, .025); }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--paper); font-family: var(--serif); font-size: 19px; flex: none; }
+    .o-role { margin-bottom: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+    .o-text { font-size: 14px; line-height: 1.5; color: var(--body); }
+    .o-text strong { color: var(--ink); font-weight: 600; }
+    .org-link { display: flex; justify-content: center; padding: 5px 0; color: var(--muted); }
+    .org-link svg { width: 15px; height: 15px; }
+    .team-card { overflow: hidden; background: rgba(255, 253, 248, .68); border: 1px solid var(--line); border-radius: 20px; }
+    .agent { display: grid; grid-template-columns: 42px 1.05fr 1.55fr auto; gap: 14px; align-items: center; padding: 15px 19px; transition: background .2s ease; }
+    .agent + .agent { border-top: 1px solid var(--line-soft); }
+    .agent:hover { background: var(--paper); }
+    .a-avatar { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-family: var(--mono); font-size: 10.5px; font-weight: 500; }
+    .agent:nth-child(2) .a-avatar { background: var(--accent-soft); color: var(--accent-deep); }
+    .agent:nth-child(4) .a-avatar { background: var(--accent-soft); color: var(--accent-deep); }
+    .agent:nth-child(5) .a-avatar { background: rgba(20, 23, 30, .075); color: var(--ink); }
+    .a-name { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+    .a-role { margin-top: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; line-height: 1.45; color: var(--muted); }
+    .a-mission { font-size: 13px; line-height: 1.55; color: var(--body); }
+    .a-tag { padding: 4px 7px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line-soft); font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+    .team-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 13px; font-size: 12.8px; line-height: 1.58; color: var(--muted); }
+    .team-note svg { width: 15px; height: 15px; margin-top: 3px; color: var(--primary); }
+
+    /* ---------- Next ---------- */
+    .next-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px 38px; align-items: start; }
+    .next-list { grid-column: span 7; list-style: none; margin: 0; padding: 0; }
+    .next-item { display: grid; grid-template-columns: 38px 1fr; gap: 13px; padding: 15px 0; border-top: 1px solid var(--line); }
+    .next-item:last-child { border-bottom: 1px solid var(--line); }
+    .next-num { padding-top: 2px; font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--accent-deep); }
+    .next-item h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .next-item p { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--body); }
+    .decision-card { grid-column: span 5; padding: 22px 22px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-card); }
+    .d-kicker { margin-bottom: 11px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+    .decision-card h3 { margin: 0 0 11px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.07; letter-spacing: -.01em; }
+    .decision-card > p { margin: 0 0 15px; font-size: 13.5px; line-height: 1.65; color: var(--body); }
+    .decision-steps { list-style: none; margin: 0 0 15px; padding: 0; display: grid; gap: 8px; }
+    .decision-steps li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.8px; line-height: 1.5; color: var(--ink); }
+    .mini-n { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; margin-top: 1px; background: var(--primary-soft); color: var(--primary); font-family: var(--mono); font-size: 9px; }
+    .d-foot { padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.58; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: clamp(78px, 9vw, 112px); background: var(--ink); color: #efeae0; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1.45fr; gap: 30px 52px; align-items: start; padding: 44px 0 26px; }
+    .footer-brand { margin: 0 0 11px; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; color: #fbf7ee; }
+    .footer p { margin: 0 0 13px; max-width: 44ch; font-size: 12.5px; line-height: 1.66; color: rgba(239, 234, 224, .66); }
+    .f-note { max-width: 52ch; font-family: var(--mono); font-size: 10px; letter-spacing: .01em; line-height: 1.65; color: rgba(239, 234, 224, .45); }
+    .f-sources-title { margin: 3px 0 11px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(239, 234, 224, .5); }
+    .f-sources { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+    .f-sources li { display: grid; grid-template-columns: 38px 1fr; gap: 7px; align-items: baseline; }
+    .sid { font-family: var(--mono); font-size: 9.5px; color: #e2ae82; }
+    .f-sources a { font-size: 12px; line-height: 1.5; color: rgba(239, 234, 224, .82); text-decoration: none; border-bottom: 1px solid transparent; overflow-wrap: anywhere; transition: color .18s ease, border-color .18s ease; }
+    .f-sources a:hover { color: #fffdf8; border-color: rgba(239, 234, 224, .5); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 14px 0 22px; border-top: 1px solid rgba(239, 234, 224, .12); font-size: 11px; color: rgba(239, 234, 224, .46); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hero-copy, .loop-card { grid-column: 1 / -1; }
+      .loop-card { margin-top: 2px; }
+      .hero-meta { grid-template-columns: repeat(2, 1fr); }
+      .mode-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .mode-panel { grid-column: 1 / -1; min-height: 0; }
+      .truth-flow, .spec-card { grid-column: 1 / -1; }
+      .layer-stack, .rules-card { grid-column: 1 / -1; }
+      .route-chart, .route-effort { grid-column: 1 / -1; }
+      .next-list, .decision-card { grid-column: 1 / -1; }
+      .footer-inner { grid-template-columns: 1fr; gap: 26px; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .wrap { width: min(100% - 32px, 1040px); }
+      .brand-sub { display: none; }
+      .hero { padding-top: 36px; }
+      h1 { font-size: clamp(42px, 12.2vw, 60px); }
+      .hero-copy .eyebrow { font-size: 9.5px; letter-spacing: .1em; }
+      .scope-band { grid-template-columns: 1fr; }
+      .scope-col + .scope-col { border-left: 0; border-top: 1px solid var(--line); }
+      .mode-tabs { grid-template-columns: 1fr; }
+      .mode-desc { display: none; }
+      .panel-bottom { grid-template-columns: 1fr; }
+      .layer { grid-template-columns: 1fr; gap: 9px; align-items: start; }
+      .arch-arrow { padding-left: 0; }
+      .route-foot { grid-template-columns: 1fr; }
+      .timeline::before { left: 9px; }
+      .tl-item { padding-left: 36px; }
+      .tl-dot { left: -1px; }
+      .tl-card { padding: 15px 15px; }
+      .tl-exit { flex-direction: column; gap: 4px; }
+      .tl-exit strong { padding-top: 0; }
+      .orchestrator { align-items: flex-start; }
+      .agent { grid-template-columns: 38px 1fr; row-gap: 8px; align-items: start; padding: 15px 16px; }
+      .a-mission { grid-column: 2; }
+      .a-tag { grid-column: 2; justify-self: start; white-space: normal; }
+      .f-sources { grid-template-columns: 1fr; }
+      .route-effort { grid-template-columns: 1fr 1fr; }
+      .spec-top { align-items: flex-start; flex-wrap: wrap; }
+      .hero-meta { gap: 14px 16px; }
+    }
+    @media (max-width: 420px) {
+      .hero-meta { grid-template-columns: 1fr; }
+      .spec-value { font-size: 46px; }
+      .effort-box .num { font-size: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="GarageTwin, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        <span class="brand-name">GarageTwin</span>
+        <span class="brand-sub">BRZ 2020 · plan</span>
+      </a>
+      <nav class="nav" aria-label="Secciones del documento">
+        <a href="#producto">Producto</a>
+        <a href="#confianza">Confianza</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#ruta">Ruta</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="wrap hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">GarageTwin · documento de arranque · BRZ 2020 ZC6 · modelo de trabajo inicial</p>
+          <h1 id="titulo">El BRZ 2020, <em>ensayado</em> antes de tocar el taller.</h1>
+          <p class="hero-lead">Un simulador de reparación que convierte documentación fiable en <strong>práctica guiada</strong>, diagnóstico y una <strong>checklist para el coche real</strong>. Plan, arquitectura, equipo y ruta en una sola página. Primer modelo de trabajo: <strong>Subaru BRZ 2020</strong>; el objetivo es una plataforma multi-vehículo que aprenda de manuales oficiales o abiertos para cualquier coche.</p>
+          <p class="hero-rule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>La regla que ordena todo el proyecto: <strong>sin fuente verificada, el paso se bloquea</strong>. La seguridad es una regla del motor, no un banner.</span>
+          </p>
+          <p class="hero-rule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><strong>Actualización 2026-12-15 (ADR-0008):</strong> el GT86 2019 queda aparcado (su G0 sigue PARTIAL; <strong>reanudado el 2026-12-17 con la biblioteca Toyota TechDoc, ADR-0013</strong>) y el <strong>Subaru BRZ 2020 (ZC6, EE. UU., 6AT/FA20)</strong> pasa a ser el modelo de trabajo inicial. S-011 se declara de obtención legítima con uso interno autorizado; la captura en internet se limita a fuentes oficiales o abiertas. La app local aportada por el usuario (<code>t3Portal-GT86.app</code>) solo se admite como fuente no oficial para candidatos <code>unverified</code> (ADR-0009, S-016), nunca como fuente oficial; la convalidación acotada por el usuario de las cuatro posiciones de apoyo con soportes de gato de XF8S se rige por ADR-0010 (S-017; dictamen QA T4 favorable y re-auditoría PASS con observaciones P3).</span>
+          </p>
+          <p class="hero-rule">
+            <span><strong>Actualización 2026-12-16:</strong> vertical slice 2D de G1 entregada y verificada (<code>apps/desktop</code>, app web local sin dependencias; <code>npm test</code> 159/159, <code>test:ui</code> 35/35 y <code>validate:packs</code> 0/0 con <code>pack_hash 37ce3352…</code>; O-06 cerrada); auditoría QA independiente de G1 <strong>PARTIAL</strong> (0 P0/P1, 4 P2 y 8 P3; informe <code>docs/reviews/2026-12-15-auditoria-g1-vertical-slice-2d.md</code>, <code>e7796e59…</code>) con correcciones aplicadas, re-auditoría de correcciones del 2026-12-16 <strong>PARTIAL</strong> (0 P0/P1/P2; P2-N1, P3-02, P3-N1/N2/N3 cerrados; <code>docs/reviews/2026-12-16-reauditoria-correcciones-g1-vertical-slice-2d.md</code>, <code>2533e091…</code>) y edición editorial controlada del pack BRZ del 2026-12-16 (<code>pack_hash</code> vigente <code>37ce3352…</code>, P2-N1/P3-02); verificación final de QA del 2026-12-16 <strong>PARTIAL</strong> (0 P0/P1/P2; <code>docs/reviews/2026-12-16-verificacion-final-edicion-editorial-y-p3.md</code>, <code>2b00ee81…</code>; P3-N4 y P3-N5 corregidos en la sincronización documental de Mavis; Puerta G1 pendiente de los criterios humanos 1 y 5 y del render real); rediseño visual del taller 2D (tema oscuro, escena ilustrada del vehículo elevado, 37 iconos propios) verificado en navegador; reparto de los nueve agentes al proveedor OpenKodo (5 MiniMax-M4 + 4 deepseek-v4.1-flash-1214; <code>docs/agent-model-routing.md</code>); decisión del usuario: el visor 3D partirá del coche completo por zonas (<code>docs/02</code> y <code>docs/04</code> §5); VIN del GT86 solo en almacenamiento privado, decodificado en Toyota TechDoc como GT86 ZN6 de producción 9 ene 2019 (<code>docs/06</code>).</span>
+          </p>
+        </div>
+
+        <aside class="loop-card" aria-label="Cómo funciona GarageTwin en cinco pasos">
+          <div class="loop-head">
+            <span class="loop-kicker">Cómo funciona · el bucle</span>
+            <span class="loop-version">vertical slice</span>
+          </div>
+          <ol class="loop-steps">
+            <li>
+              <span class="loop-num">01</span>
+              <div><div class="loop-step-title">Documentación oficial</div><div class="loop-step-desc">Manual, boletín o medición de tu unidad.</div></div>
+            </li>
+            <li>
+              <span class="loop-num">02</span>
+              <div><div class="loop-step-title">Vehicle Pack trazable</div><div class="loop-step-desc">Especificaciones, piezas y pasos con fuente y estado.</div></div>
+            </li>
+            <li>
+              <span class="loop-num">03</span>
+              <div><div class="loop-step-title">Motor determinista</div><div class="loop-step-desc">Reglas, gates y mediciones que explican cada resultado.</div></div>
+            </li>
+            <li>
+              <span class="loop-num">04</span>
+              <div><div class="loop-step-title">Taller 2D → 3D</div><div class="loop-step-desc">Ensayo guiado, modo examen y errores comprensibles.</div></div>
+            </li>
+            <li>
+              <span class="loop-num">05</span>
+              <div><div class="loop-step-title">Checklist para el taller real</div><div class="loop-step-desc">Informe con fuentes y avisos para el taller real.</div></div>
+            </li>
+          </ol>
+          <div class="loop-foot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            <span><strong>Bucle real:</strong> lo que aprendes en el taller vuelve al pack y mejora la siguiente práctica.</span>
+          </div>
+        </aside>
+
+        <div class="hero-meta" aria-label="Datos clave del proyecto">
+          <div><div class="meta-label">Vehículo</div><div class="meta-value">Subaru BRZ 2020 ZC6 · modelo de trabajo inicial (GT86 en reactivación)</div></div>
+          <div><div class="meta-label">MVP v0.1</div><div class="meta-value">Aceite · Frenos delanteros · Caso P0301</div></div>
+          <div><div class="meta-label">Ruta base · full-time eq.</div><div class="meta-value">12 semanas · 360–480 h</div></div>
+          <div><div class="meta-label">Equipo</div><div class="meta-value">5 agentes + Mavis orquestando</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="wrap sec" id="producto" aria-labelledby="titulo-producto">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> Producto</p>
+        <h2 id="titulo-producto">Tres modos. Un mismo vehículo <em>verificado</em>.</h2>
+        <p class="sec-lead">El simulador no es un catálogo de vídeos ni un juego de conducción. Es un taller de práctica donde cada acción tiene una razón, una consecuencia y una forma de comprobarla.</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-tabs" role="tablist" aria-label="Modos del simulador" aria-orientation="vertical">
+          <button class="mode-tab" id="tab-aprender" role="tab" aria-selected="true" aria-controls="panel-aprender" tabindex="0" type="button">
+            <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <span><span class="mode-name">Aprender</span><span class="mode-desc">Ensaya con guía y feedback explicado.</span></span>
+          </button>
+          <button class="mode-tab" id="tab-diagnosticar" role="tab" aria-selected="false" aria-controls="panel-diagnosticar" tabindex="-1" type="button">
+            <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <span><span class="mode-name">Diagnosticar</span><span class="mode-desc">De síntoma a causa, con evidencia.</span></span>
+          </button>
+          <button class="mode-tab" id="tab-taller" role="tab" aria-selected="false" aria-controls="panel-taller" tabindex="-1" type="button">
+            <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <span><span class="mode-name">Taller real</span><span class="mode-desc">Llega al coche con la lista clara.</span></span>
+          </button>
+        </div>
+
+        <div class="mode-panel" id="panel-aprender" role="tabpanel" aria-labelledby="tab-aprender" tabindex="0">
+          <div class="mode-panel-top">
+            <span class="panel-kicker">Modo 01 · Aprender</span>
+            <span class="pill">Guiado · pistas graduales</span>
+          </div>
+          <h3>Repite el trabajo hasta que la secuencia te salga sola.</h3>
+          <p>El taller te acompaña paso a paso, te bloquea si falta un soporte seguro o una especificación verificada, y explica cada error con su consecuencia real. Puedes deshacer, repetir y entender el porqué antes de tocar el coche.</p>
+          <ul class="flow" aria-label="Secuencia de una sesión guiada">
+            <li>Preparar y asegurar</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Elegir herramienta</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Actuar</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Medir / apretar</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Verificar</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Informe</li>
+          </ul>
+          <div class="panel-bottom">
+            <div class="deliverable">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+              <div><div class="mini-label">Entregable</div><div class="deliverable-text">Sesión completa + checklist para el taller real, con fuentes y avisos.</div></div>
+            </div>
+            <div class="panel-note">
+              <div class="mini-label">Empieza por</div>
+              <p>Cambio de aceite y filtro. Un trabajo, bien hecho, de principio a fin.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel" id="panel-diagnosticar" role="tabpanel" aria-labelledby="tab-diagnosticar" tabindex="0" hidden>
+          <div class="mode-panel-top">
+            <span class="panel-kicker">Modo 02 · Diagnosticar</span>
+            <span class="pill">Escenario simulado · P0301</span>
+          </div>
+          <h3>De síntoma a causa, con evidencia.</h3>
+          <p>Una ECU simulada y un caso formativo te obligan a elegir pruebas, leer datos y registrar por qué descartas cada hipótesis. El origen «simulado» siempre está visible: no es una lectura real de tu coche ni pretende serlo.</p>
+          <ul class="flow" aria-label="Secuencia de diagnóstico">
+            <li>Síntoma / DTC</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Datos</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Pruebas</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Hipótesis</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Reparar</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Verificar</li>
+          </ul>
+          <div class="panel-bottom">
+            <div class="deliverable">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+              <div><div class="mini-label">Entregable</div><div class="deliverable-text">Informe del caso: evidencias, hipótesis descartadas, causa y verificación.</div></div>
+            </div>
+            <div class="panel-note">
+              <div class="mini-label">Límite claro</div>
+              <p>El caso P0301 es sintético hasta validación. No enseña a borrar códigos ni a cambiar piezas al azar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel" id="panel-taller" role="tabpanel" aria-labelledby="tab-taller" tabindex="0" hidden>
+          <div class="mode-panel-top">
+            <span class="panel-kicker">Modo 03 · Taller real</span>
+            <span class="pill">Checklist exportable</span>
+          </div>
+          <h3>Llega al coche con la lista clara.</h3>
+          <p>Exporta el procedimiento como checklist con herramientas, especificaciones verificadas, avisos de seguridad y espacio para anotar mediciones. La app no toca el coche: te prepara para hacerlo con criterio y para saber cuándo parar.</p>
+          <ul class="flow" aria-label="Secuencia de preparación para el taller real">
+            <li>Consulta</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Checklist</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Mediciones</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Fuentes</li>
+            <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+            <li>Ejecución real</li>
+          </ul>
+          <div class="panel-bottom">
+            <div class="deliverable">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+              <div><div class="mini-label">Entregable</div><div class="deliverable-text">Checklist imprimible/exportable con fuentes, avisos y campos para mediciones.</div></div>
+            </div>
+            <div class="panel-note">
+              <div class="mini-label">Uso previsto</div>
+              <p>Tener el trabajo ordenado antes de abrir el capó y registrar lo que realmente ocurrió en el coche.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scope-band" aria-label="Alcance del MVP">
+        <div class="scope-col">
+          <h3 class="scope-title"><span class="dot" aria-hidden="true"></span>Dentro de v0.1</h3>
+          <ul class="scope-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Cambio de aceite y filtro, guiado y con gates de seguridad.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Pastillas y discos delanteros, con especificaciones verificadas.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Caso P0301 formativo con ECU simulada y causa oculta.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Biblioteca offline con fuentes, estados y búsqueda.</span></li>
+          </ul>
+        </div>
+        <div class="scope-col out">
+          <h3 class="scope-title"><span class="dot" aria-hidden="true"></span>Fuera de v0.1</h3>
+          <ul class="scope-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Física de cuerpo rígido fotorrealista y VR.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Airbags/SRS, alto voltaje, A/C o combustible a presión.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>OBD-II real en escritura, borrado de códigos o actuadores.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Multijugador, cuentas en la nube y telemetría.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="wrap sec" id="confianza" aria-labelledby="titulo-confianza">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">02</span> Confianza</p>
+        <h2 id="titulo-confianza">Ningún número entra al simulador <em>sin procedencia</em>.</h2>
+        <p class="sec-lead">El activo diferencial no es el modelo 3D: es un Vehicle Pack donde cada par, capacidad u holgura sabe de qué manual viene, a qué unidad aplica y si ya se puede usar.</p>
+      </div>
+
+      <div class="trust-grid">
+        <ol class="truth-flow" aria-label="Flujo de verificación de un dato">
+          <li class="truth-step">
+            <span class="truth-dot">01</span>
+            <h3>Fuente primaria</h3>
+            <p>Manual oficial, boletín o medición de la unidad, con edición, mercado y localización. Un foro o un vídeo no fijan un par de apriete.</p>
+          </li>
+          <li class="truth-step">
+            <span class="truth-dot">02</span>
+            <h3>Extracción con condiciones</h3>
+            <p>Año, motor, transmisión y mercado viajan con el dato. Lo de EE. UU. no se mezcla con Europa; lo de otro año no se da por igual.</p>
+          </li>
+          <li class="truth-step">
+            <span class="truth-dot">03</span>
+            <h3>Spec con estado</h3>
+            <p>Primero <em>unverified</em>. Solo tras contraste y aplicabilidad a tu unidad pasa a <em>verified</em>; si hay conflicto, va a <em>quarantine</em>.</p>
+          </li>
+          <li class="truth-step">
+            <span class="truth-dot">04</span>
+            <h3>Revisión independiente</h3>
+            <p>El Verificador de Seguridad y Calidad audita fuentes, gates y pruebas. No edita lo que juzga y no aprueba por cortesía.</p>
+          </li>
+          <li class="truth-step">
+            <span class="truth-dot">05</span>
+            <h3>Paso simulado o bloqueado</h3>
+            <p>Si el dato está verificado y aplica, el motor habilita el paso. Si falta o hay conflicto, lo bloquea y explica exactamente qué falta.</p>
+          </li>
+        </ol>
+
+        <aside class="spec-card" aria-label="Ejemplo de especificación bloqueada">
+          <div class="spec-top">
+            <span class="spec-kicker">Expediente de una spec</span>
+            <span class="status-unverified">unverified</span>
+          </div>
+          <div class="spec-id">engine.oil.capacity_with_filter</div>
+          <h3 class="spec-title">Capacidad de aceite con filtro</h3>
+          <div class="spec-value-row">
+            <span class="spec-value">5,4 L</span>
+            <span class="spec-value-note">candidato<br>no usable</span>
+          </div>
+          <p>Valor candidato procedente de una referencia secundaria. No se usa para simular, medir ni rellenar la checklist hasta que el manual de servicio o la fuente oficial aplicable al vehículo del pack confirme el valor y sus condiciones.</p>
+          <div class="spec-lock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span><strong>Bloqueado por diseño.</strong> El mismo patrón se aplica a cada par, capacidad, holgura y número de pieza del pack.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="wrap sec" id="arquitectura" aria-labelledby="titulo-arquitectura">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">03</span> Arquitectura</p>
+        <h2 id="titulo-arquitectura">El coche es dato. El motor, <em>reglas puras</em>.</h2>
+        <p class="sec-lead">Cuatro capas con una frontera clara: la interfaz y el 3D pueden cambiar sin tocar la verdad del vehículo; el núcleo puede probarse sin abrir una ventana.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="layer-stack" aria-label="Capas de la arquitectura">
+          <div class="layer">
+            <div class="layer-label">Capa 01<strong>Experiencia</strong></div>
+            <div class="layer-chips">
+              <span class="chip">React + TypeScript</span>
+              <span class="chip accent">Visor 2D · siempre</span>
+              <span class="chip">Visor 3D · progresivo</span>
+              <span class="chip">Aprender / Examen</span>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <span>acciones ↓ · estado ↑</span><span class="line"></span>
+          </div>
+          <div class="layer">
+            <div class="layer-label">Capa 02<strong>Aplicación</strong></div>
+            <div class="layer-chips">
+              <span class="chip">Tauri 2 · Windows</span>
+              <span class="chip">Sesiones e informes</span>
+              <span class="chip">Biblioteca FTS5</span>
+              <span class="chip">SQLite local</span>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <span>llamadas puras · sin UI</span><span class="line"></span>
+          </div>
+          <div class="layer">
+            <div class="layer-label">Capa 03<strong>Núcleo puro</strong></div>
+            <div class="layer-chips">
+              <span class="chip accent">sim-core determinista</span>
+              <span class="chip">pack-compiler fail-closed</span>
+              <span class="chip">diag-engine · ECU simulada</span>
+              <span class="chip">replay + tests</span>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <span>datos versionados · spec + fuente</span><span class="line"></span>
+          </div>
+          <div class="layer" data-tone="truth">
+            <div class="layer-label">Capa 04<strong>Verdad</strong></div>
+            <div class="layer-chips">
+              <span class="chip">Vehicle Packs · BRZ 2020 inicial</span>
+              <span class="chip">Specs con fuente y estado</span>
+              <span class="chip">Assets + licencias</span>
+              <span class="chip">Checklist real</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rules-card" aria-label="Reglas de la casa">
+          <div class="kicker">Reglas de la casa</div>
+          <h3>Lo que no se negocia.</h3>
+          <ul class="rules-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El núcleo no conoce la UI ni el motor 3D.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>2D siempre funcional; 3D opcional y con fallback.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Offline por defecto; datos y VIN se quedan en tu equipo.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>OBD-II real: solo lectura, separado de la simulación.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>IA opcional con citas; nunca genera valores críticos.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Replay determinista: misma sesión, mismo resultado.</span></li>
+          </ul>
+          <div class="rules-foot">Cada decisión de arquitectura se registra como ADR. El MVP no usa física de cuerpo rígido: usa acciones, estado y reglas explicables.</div>
+        </aside>
+      </div>
+
+      <div class="data-path" aria-label="Camino del contenido hasta el informe">
+        <span class="node">YAML / Markdown</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">compilador</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">bundle + hash</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">sesión</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">eventos</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">replay</span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="node">informe / checklist</span>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="wrap sec" id="ruta" aria-labelledby="titulo-ruta">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">04</span> Ruta</p>
+        <h2 id="titulo-ruta">Doce semanas. <em>Cinco puertas</em>. Cero atajos con los datos.</h2>
+        <p class="sec-lead">La ruta está organizada por resultados demostrables, no por ganas de añadir funciones. Cada tramo termina en una puerta que se abre con evidencia.</p>
+      </div>
+
+      <div class="route-top">
+        <div class="route-chart">
+          <div class="chart-label">
+            <span class="chart-title">Distribución del calendario base</span>
+            <span class="chart-meta">12 semanas · jornada completa equivalente</span>
+          </div>
+          <div class="phase-bar" role="img" aria-label="Semana 1: Fase 0; semanas 2 a 4: Tramo 1; semanas 5 a 7: Tramo 2; semanas 8 a 10: Tramo 3; semanas 11 a 12: Tramo 4.">
+            <div class="phase-seg seg-0" title="Fase 0 · Verdad mínima (semana 1)"></div>
+            <div class="phase-seg seg-1" title="Tramo 1 · Vertical slice 2D (semanas 2-4)"></div>
+            <div class="phase-seg seg-2" title="Tramo 2 · Frenos + 3D (semanas 5-7)"></div>
+            <div class="phase-seg seg-3" title="Tramo 3 · Diagnóstico + biblioteca + instalador (semanas 8-10)"></div>
+            <div class="phase-seg seg-4" title="Tramo 4 · Validación real + v0.1 (semanas 11-12)"></div>
+          </div>
+          <div class="phase-legend" aria-hidden="true">
+            <span><i style="background: rgba(47,111,94,.26)"></i>Fase 0 · 1 sem</span>
+            <span><i style="background: rgba(47,111,94,.5)"></i>Tramo 1 · 3 sem</span>
+            <span><i style="background: rgba(47,111,94,.74)"></i>Tramo 2 · 3 sem</span>
+            <span><i style="background: var(--primary)"></i>Tramo 3 · 3 sem</span>
+            <span><i style="background: var(--accent)"></i>Tramo 4 · 2 sem</span>
+          </div>
+        </div>
+        <div class="route-effort">
+          <div class="effort-box"><div class="num">360–480 h</div><div class="lab">Esfuerzo base de construcción de v0.1.</div></div>
+          <div class="effort-box"><div class="num">6–8 meses</div><div class="lab">Si trabajas a 12–15 h por semana.</div></div>
+        </div>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-week">Semana 1 · cerrada (PASS de G0-BRZ, 15/12/2026)</span><span class="gate">G0 · Verdad mínima</span></div>
+            <h3>Cerrar G0-BRZ y arrancar el núcleo</h3>
+            <p>BRZ 2020 como modelo de trabajo inicial (ADR-0008): identidad y fuentes oficiales o abiertas, verdad del aceite con QA, wireframe y bindings 2D, compilador y motor determinista. Cada dato queda verificado… o bloqueado con una petición concreta. <strong>Estado (15/12/2026):</strong> pivote documental hecho; pack BRZ en <code>validated</code>/<code>executable: true</code> tras la promoción controlada del 2026-12-15 (migración §9 al contrato v0.2 y re-auditoría de la migración PASS con veredicto separado favorable, informe <code>docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md</code>, SHA-256 <code>9edafedb…</code>; 0 P0/P1/P2, 3 P3 no bloqueantes): 7 fuentes, 24 specs (15 <code>verified</code>, 2 <code>unverified</code>, 0 <code>quarantine</code>, 7 <code>deprecated</code>), 22 estados, procedimiento YAML de 24 pasos (3 opcionales) validado y ejecutable, y SVG licenciado; <code>pack_hash 37ce335257108b11792bb04075de33663da71ae7a7d90e61f6f60f8c01532190</code> (promoción controlada; migración §9 <code>dd740847…</code>; estado auditado de G0-BRZ con PASS <code>4b5036de…</code>; registro T8 <code>82876bce…</code>); G0-BRZ-05 cumplido; núcleo y compilador entregados (QA PASS; 124/124 tras la ADR-0012); T7 documentación sincronizada; contrato v0.2 (ADR-0012) e implementación entregados; dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15 (informe <code>docs/reviews/2026-12-15-reauditoria-correccion-adr-0012-contrato-v0-2.md</code>, SHA-256 <code>aad2ad21…</code>); <strong>G0-BRZ: PASS de QA emitido el 2026-12-15</strong> (G0-BRZ-10, informe <code>docs/reviews/2026-12-15-reauditoria-final-g0-brz.md</code>, SHA-256 <code>78b4c5c8…</code>), cerrado con el registro; la verificación de cierre de QA (§1.3.7) es PASS el 2026-12-15 (<code>33c1254e…</code>), que habilita la sesión ejecutable de G1; UI 2D en marcha con toolchain web local sin dependencias.</p>
+            <div class="tl-exit"><strong>Sale cuando</strong><span>el 100 % de las especificaciones críticas del aceite tiene fuente y localización, o un plan aprobado para obtenerlas. Si no, no se simula «por aproximación».</span></div>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-week">Semanas 2–4 · en preparación</span><span class="gate">G1 · Primera vertical slice</span></div>
+            <h3>Aceite y filtro, en 2D, de principio a fin</h3>
+            <p>Motor determinista, compilador, app shell, workspace de taller, visor 2D, gates de seguridad, informe exportable y pruebas de replay. Un trabajo real, completo y sin ayudas externas. <strong>Estado (15/12/2026):</strong> contrato v0.2 (ADR-0012) e implementación entregados; dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15; migración §9 del procedimiento BRZ a v0.2 ejecutada el 2026-12-15 (24 pasos); re-auditoría de QA de la migración y veredicto separado de 2026-12-15: PASS (<code>9edafedb…</code>) y favorable; promoción controlada ejecutada el 2026-12-15 (<code>pack_hash 37ce3352…</code>, <code>validated</code>/<code>executable: true</code>, 24 pasos); verificación de cierre de QA PASS el 2026-12-15 (<code>33c1254e…</code>); sesión ejecutable de G1 habilitada; UI 2D en marcha con toolchain web local sin dependencias (sin Rust/Tauri).</p>
+            <div class="tl-exit"><strong>Sale cuando</strong><span>una persona completa el cambio sin ayuda, los gates no se pueden saltar, todas las specs críticas están verificadas y el Verificador emite PASS sin P0/P1.</span></div>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-week">Semanas 5–7</span><span class="gate">G2 · Fidelidad de taller</span></div>
+            <h3>Frenos delanteros, modo examen y 3D progresivo</h3>
+            <p>Un procedimiento de riesgo alto con gates reforzados, examen sin pistas proactivas y visor 3D por subconjuntos con bindings del pack. El 2D sigue siendo el suelo funcional si el 3D cae o tarda.</p>
+            <div class="tl-exit"><strong>Sale cuando</strong><span>frenos queda validado por fuentes, el examen distingue fallo crítico de error menor y el 3D cumple rendimiento o degrada a 2D de forma comprobada.</span></div>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-week">Semanas 8–10</span><span class="gate">G3 · Producto integrado</span></div>
+            <h3>Diagnóstico, biblioteca e instalador</h3>
+            <p>Caso P0301 con ECU simulada, causa oculta y pruebas; biblioteca offline con fuentes y búsqueda; instalador Windows probado en máquina limpia. El origen simulado queda siempre visible.</p>
+            <div class="tl-exit"><strong>Sale cuando</strong><span>el caso no se resuelve por azar, la biblioteca enlaza cada resultado con su fuente y el instalador funciona sin red en Windows 11 limpio.</span></div>
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-week">Semanas 11–12</span><span class="gate">G4 · v0.1 validada</span></div>
+            <h3>Validación interna y release v0.1</h3>
+            <p>Pruebas internas completas de la vertical (aceite y filtro), revisión y correcciones; la validación en un coche real queda pospuesta hasta disponer de un pack ejecutable y fuente verificada. Después: release v0.1.</p>
+            <div class="tl-exit"><strong>Sale cuando</strong><span>las pruebas internas están en verde, no quedan P0/P1 y cada paso crítico tiene fuente y aviso visibles.</span></div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="route-foot">
+        <div class="route-note">
+          <div class="rn-label">Ruta crítica</div>
+          <p><strong>G0-BRZ → núcleo y compilador → procedimiento estructurado + 2D → UI 2D → ampliación de packs → diagnóstico → instalador → validación real.</strong> El 3D puede ir en paralelo, pero nunca bloquea el 2D ni la validación de contenido.</p>
+        </div>
+        <div class="route-note">
+          <div class="rn-label">Replanificar sin drama</div>
+          <p><strong>Si una fuente oficial o abierta no permite cerrar un dato crítico</strong> (p. ej. los soportes de gato), el paso queda bloqueado con petición concreta: no se inventan pares ni secuencias y se avanza en el núcleo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="wrap sec" id="equipo" aria-labelledby="titulo-equipo">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">05</span> Equipo</p>
+        <h2 id="titulo-equipo">Cinco especialistas. <em>Una sola verdad</em>.</h2>
+        <p class="sec-lead">Los agentes ya están creados en MiniMax Code y trabajan sobre este proyecto. Cada uno tiene un ámbito, un primer encargo y límites claros; el verificador no edita lo que audita.</p>
+      </div>
+
+      <div class="orchestrator">
+        <span class="avatar" aria-hidden="true">M</span>
+        <div>
+          <div class="o-role">Mavis · orquestación</div>
+          <div class="o-text"><strong>Traduce tu intención en encargos, integra las entregas y rinde cuentas.</strong> No acepta «está hecho» sin evidencia: qué se prometió, qué existe y qué se verificó.</div>
+        </div>
+      </div>
+      <div class="org-link" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </div>
+      <div class="team-card">
+        <div class="agent">
+          <span class="a-avatar" aria-hidden="true">AR</span>
+          <div><div class="a-name">Archivista de Vehicle Packs</div><div class="a-role">Verdad documental</div></div>
+          <div class="a-mission">Cerrar la verdad documental de todos los packs (BRZ 2020 inicial; GT86 en reactivación). Ningún valor sin fuente, edición y localización.</div>
+          <span class="a-tag">vehicle-packs/</span>
+        </div>
+        <div class="agent">
+          <span class="a-avatar" aria-hidden="true">SQ</span>
+          <div><div class="a-name">Arquitecto del Simulador</div><div class="a-role">Motor y contratos</div></div>
+          <div class="a-mission">Esquemas v0.1, compilador fail-closed, máquina de estados determinista y pruebas que intentan saltarse los gates.</div>
+          <span class="a-tag">sim-core · compiler</span>
+        </div>
+        <div class="agent">
+          <span class="a-avatar" aria-hidden="true">UX</span>
+          <div><div class="a-name">Diseñador de Taller 3D</div><div class="a-role">Experiencia y visores</div></div>
+          <div class="a-mission">Workspace de taller, visor 2D siempre disponible, bindings 3D progresivos y accesibilidad por teclado.</div>
+          <span class="a-tag">viewer-2d / 3d</span>
+        </div>
+        <div class="agent">
+          <span class="a-avatar" aria-hidden="true">OB</span>
+          <div><div class="a-name">Ingeniero de Diagnóstico OBD</div><div class="a-role">ECU simulada y OBD</div></div>
+          <div class="a-mission">Ficha del caso P0301, motor de diagnóstico determinista y captura OBD-II real de solo lectura, separada de la simulación.</div>
+          <span class="a-tag">diag-engine</span>
+        </div>
+        <div class="agent">
+          <span class="a-avatar" aria-hidden="true">QA</span>
+          <div><div class="a-name">Verificador de Seguridad y Calidad</div><div class="a-role">Auditoría independiente</div></div>
+          <div class="a-mission">Auditar fuentes, aplicabilidad, gates, referencias y pruebas. Emite PASS, FAIL o PARTIAL con evidencia; no arregla el entregable.</div>
+          <span class="a-tag">docs/reviews/</span>
+        </div>
+      </div>
+      <p class="team-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>Regla de escalado: si una fuente entra en conflicto, el dato pasa a cuarentena y lo decides tú con la evidencia delante. El verificador bloquea la puerta; no se ignora un hallazgo crítico sin decisión explícita.</span>
+      </p>
+    </section>
+
+    <!-- NEXT -->
+    <section class="wrap sec" id="siguiente" aria-labelledby="titulo-siguiente">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">06</span> Siguiente movimiento</p>
+        <p class="sec-lead"><strong>Estado (15/12/2026, tras ADR-0011, el dictamen previo de QA de LU-2/arranque/quarantine, la implementación T6, el PASS de G0-BRZ registrado, la re-auditoría QA PASS de la ADR-0012, la migración §9 del pack BRZ al contrato v0.2, la re-auditoría de la migración con veredicto separado favorable y la promoción controlada):</strong> el pivote está integrado en ADR-0008, ADR-0007, ADR-0001, AGENTS.md, README, docs 00–08 y esta vista. El pack BRZ (<code>subaru-brz-zc6-2020</code>) está en <code>validated</code>/<code>executable: true</code>: <strong>7 fuentes</strong> (S-011…S-017; S-017 = registro acotado del extracto XF8S convalidado por el usuario, ADR-0010), <strong>24 specs</strong> (15 <code>verified</code> —D-01…D-11, D-14, D-15, <code>lift.support_points.jack_stand_locations_s016</code> y <code>engine.oil.start_and_leak_check_preconditions</code>—, 2 <code>unverified</code> D-12/D-13, 0 <code>quarantine</code> y 7 <code>deprecated</code> D-17…D-23 por ADR-0011), <strong>22 estados</strong> (1 protegido <code>vehicle.supported_on_jack_stands</code>, 4 auxiliares y 17 de progreso), 9 partes, 5 herramientas, 1 consumible, procedimiento YAML validado y ejecutable de 24 pasos (3 opcionales de la unión del filtro) y SVG original licenciado (uso interno), con <code>pack_hash 37ce335257108b11792bb04075de33663da71ae7a7d90e61f6f60f8c01532190</code> (promoción controlada del 2026-12-15; migración §9 <code>dd740847…</code>; estado auditado de G0-BRZ con PASS <code>4b5036de…</code>; registro T8 <code>82876bce…</code>). El núcleo y el compilador (fase (b), sin dependencias externas) están entregados: <code>npm test</code> 124/124 (41 compilador + 60 núcleo + 23 integración/neutralidad, tras la ADR-0012) y <code>npm run validate:packs</code> con 0 errores (BRZ 0 avisos; GT86 1 aviso <code>E-UNIT</code>). Dictamen QA de 2026-12-15 sobre LU-2, arranque y <code>quarantine</code> (PARTIAL, sin P0/P1): D-14/D-15 <code>verified</code>, spec textual de precondiciones de arranque y fugas verificada, D-17…D-23 <code>deprecated</code> (ADR-0011) y modelado del procedimiento en borrador admitido; aplicado en T6 (Archivista) y sincronizado en T7 (Mavis). El vacío del contrato v0.1 (desactivación del estado protegido y gate de arranque; P2-01/P2-02) queda resuelto en el contrato v0.2 por la ADR-0012 y su implementación en compilador y motor (efectos con valor, <code>lower_vehicle</code>, fases y gate <code>vehicle.supported_on_jack_stands == false</code>); dictamen QA 2026-12-15: FAIL inicial, corrección aplicada (opción A) y re-auditoría PASS del 2026-12-15 (informe <code>docs/reviews/2026-12-15-reauditoria-correccion-adr-0012-contrato-v0-2.md</code>, SHA-256 <code>aad2ad21…</code>). La re-auditoría de QA de la migración §9 y el veredicto separado de 2026-12-15 (informe <code>docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md</code>, SHA-256 <code>9edafedb…</code>) dieron <strong>PASS</strong> (0 P0/P1/P2; 3 P3 no bloqueantes) y veredicto <strong>favorable</strong> para <code>validated</code>/<code>executable: true</code>; el Archivista ejecutó la promoción controlada el 2026-12-15 (P3-01 editorial en <code>vehicle.yaml</code> y P3-02 en el README del pack; <code>sources.yaml</code> solo comentarios de cabecera; intactos estados, pasos, efectos, checks, partes, herramientas, consumibles, assets y GT86). <strong>G0-BRZ: PASS de QA emitido el 2026-12-15</strong> (G0-BRZ-10, informe <code>docs/reviews/2026-12-15-reauditoria-final-g0-brz.md</code>, SHA-256 <code>78b4c5c8…</code>): 10/10 criterios cumplen, condiciones §2.7 satisfechas, P3-01…P3-05 cerrados, sin P0/P1 abiertos (P3 documentales no bloqueantes). <strong>Verificación de cierre de QA (§1.3.7): PASS el 2026-12-15</strong> (informe <code>docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md</code>, SHA-256 <code>33c1254e…</code>; 0 P0/P1/P2; 3 P3 no bloqueantes): desde QA no hay bloqueo para habilitar la sesión ejecutable de G1; UI 2D en marcha con toolchain web local sin dependencias.</p>
+      </div>
+
+      <div class="next-grid">
+                <ol class="next-list">
+          <li class="next-item">
+            <span class="next-num" aria-hidden="true">01</span>
+            <div><h3>Hecho · ADR-0008 y pivote documental</h3><p>El BRZ 2020 (ZC6, EE. UU., 6AT/FA20) es el modelo de trabajo inicial y el GT86 queda congelado (reanudado el 2026-12-17, ADR-0013). Pivote integrado en ADR-0008, notas en ADR-0007 y ADR-0001 (fase (b) sin dependencias), AGENTS.md, README, docs 00–08 y esta vista. El aviso persistente ya usa el literal «modelo de trabajo inicial» con las cautelas íntegras; verificado por QA en el pack, el bundle y el informe (H-4 cerrado).</p></div>
+          </li>
+          <li class="next-item">
+            <span class="next-num" aria-hidden="true">02</span>
+            <div><h3>Hecho · QA: dictamen PARTIAL aplicado (T6), docs sincronizados (T7), PASS de G0-BRZ emitido (G0-BRZ-10) y promoción controlada a validated</h3><p>Pack en <code>validated</code>/<code>executable: true</code> tras la promoción controlada del 2026-12-15: declaración de uso interno de S-011 registrada (licencia externa pendiente; R-1 no es licencia); 7 fuentes (S-011…S-017); 24 specs (15 <code>verified</code> —D-01…D-11, D-14, D-15, D-16 y <code>engine.oil.start_and_leak_check_preconditions</code>—, 2 <code>unverified</code> D-12/D-13, 0 <code>quarantine</code> y 7 <code>deprecated</code> D-17…D-23 por ADR-0011); 22 estados (1 protegido, 4 auxiliares y 17 de progreso); procedimiento YAML validado y ejecutable de 24 pasos (3 opcionales de la unión del filtro; efecto de activación con valor, paso 18 <code>lower_vehicle</code> y gates <code>vehicle.supported_on_jack_stands == false</code> en pasos 19–24 y <code>final_checks</code>); SVG original en <code>assets/lubrication-2d.svg</code> con licencia de uso interno registrada; <code>pack_hash 37ce3352…</code> (promoción controlada; migración §9 <code>dd740847…</code>; estado auditado <code>4b5036de…</code>; registro T8 <code>82876bce…</code>). S-011 ampliado (LU-2 p. 1176; pp. 1178–1180; pp. 935/1188, tapón y junta nueva a 41,7 N·m); fuentes oficiales S-012…S-015 en la biblioteca privada local; aviso persistente con literal nuevo verificado. La app local aportada por el usuario (<code>t3Portal-GT86.app</code>) solo se admite como fuente no oficial (ADR-0009, S-016; aplicabilidad general al BRZ 2020: no), con la excepción acotada de ADR-0010 (S-017; §3(e) excluida; posiciones A de §5 fuera; D-17…D-23 <code>deprecated</code> por ADR-0011 sin borrar rastro). Condiciones §2.7 del dictamen cumplidas; la re-auditoría final de QA emitió <strong>PASS de G0-BRZ</strong> el 2026-12-15 (G0-BRZ-10, <code>docs/reviews/2026-12-15-reauditoria-final-g0-brz.md</code>, SHA-256 <code>78b4c5c8…</code>): 10/10 criterios, sin P0/P1 abiertos (P3 documentales no bloqueantes). P2-01/P2-02 quedan resueltos en el contrato v0.2 (ADR-0012) y su implementación (124/124 pruebas), con dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15; la migración §9 del pack BRZ al contrato v0.2 se ejecutó el 2026-12-15 (<code>pack_hash dd740847…</code>, 24 pasos, <code>draft</code>/<code>executable: false</code>), la re-auditoría de la migración y el veredicto separado de 2026-12-15 dieron PASS (0 P0/P1/P2; 3 P3 no bloqueantes, informe con SHA-256 <code>9edafedb…</code>) y favorable, y la promoción controlada del 2026-12-15 dejó el pack y el procedimiento en <code>validated</code>/<code>executable: true</code> (<code>pack_hash 37ce3352…</code>, 24 pasos, 0/0; P3-01 y P3-02 corregidos).</p></div>
+          </li>
+          <li class="next-item">
+            <span class="next-num" aria-hidden="true">03</span>
+            <div><h3>Hecho, QA PARTIAL con correcciones aplicadas · Núcleo, compilador y diseño 2D</h3><p>El Arquitecto entregó <code>pack-compiler</code> (parser YAML, esquemas v0.1 y v0.2, semántica, bundle con hash, aviso como dato, CLI y 5 artefactos deterministas) y <code>sim-core</code> (máquina de estados pura y fail-closed, resolución de specs, gates S-02, unidades/tolerancias, replay determinista, informe y pruebas de seguridad), con Node 26, npm workspaces y sin dependencias externas: <code>npm test</code> 124/124 en verde tras la ADR-0012 (41 compilador + 60 núcleo + 23 integración/neutralidad) y ambos packs validan con 0 errores (GT86 con 1 aviso <code>E-UNIT</code>). Auditoría QA del 2026-12-15: PARTIAL sin P0/P1; correcciones aplicadas (guardia <code>--out</code> en Windows, plegado YAML 1.2 §8.1.3, aviso persistente con el pack real) y re-auditoría emitida: PASS con observaciones P3. El Diseñador entregó <code>packages/viewer-2d/README.md</code> (wireframe, contrato de bindings) y <code>assets/lubrication-2d.svg</code> (9 <code>node_id</code>); el SVG original está integrado en el pack (copia byte a byte en <code>assets/lubrication-2d.svg</code>, binding <code>lift_support_generic_illustrative</code>) con licencia registrada en <code>assets/licenses.yaml</code> (obra original del proyecto; uso interno; publicación pendiente de decisión del usuario), y <code>packages/viewer-2d/README.md</code> está actualizado al estado T6 (P3-04), con O-06 pendiente (aún cita «pendiente de ADR v0.2»). La ADR-0012 (contrato v0.2: efectos con valor, <code>lower_vehicle</code> para la desactivación del estado protegido, modelo de fases y gate de arranque en el suelo) y su implementación en compilador y motor ya están entregadas; dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15 (<code>aad2ad21…</code>); la migración §9 del procedimiento BRZ se ejecutó el 2026-12-15 (<code>dd740847…</code>, 24 pasos, <code>draft</code>), y la re-auditoría de la migración con el veredicto separado de 2026-12-15 (PASS, <code>9edafedb…</code>) habilitó la promoción controlada ejecutada el 2026-12-15 (<code>pack_hash 37ce3352…</code>, <code>validated</code>/<code>executable: true</code>, 24 pasos); verificación de cierre de QA PASS el 2026-12-15 (<code>33c1254e…</code>), que habilita la sesión ejecutable de G1; UI 2D en marcha.</p></div>
+          </li>
+          <li class="next-item">
+            <span class="next-num" aria-hidden="true">04</span>
+            <div><h3>Hecho · Dictamen previo de QA de LU-2/arranque/quarantine aplicado en T6, re-auditoría final de G0-BRZ: PASS emitido (G0-BRZ-10) y promoción controlada a validated</h3><p>Auditorías independientes del Verificador emitidas el 15/12/2026: pivote PARTIAL sin P0/P1; re-auditoría de correcciones PASS con observaciones P3; auditoría de la evidencia nueva: evidencia S-011 PASS, pack y G0-BRZ PARTIAL; dictamen T4 favorable con condiciones (C1–C14) y re-auditoría de T3 PASS con observaciones P3: <strong>G0-BRZ-05 cumplido</strong> (D-16 <code>verified</code>, S-017, <code>states.yaml</code>, prueba fail-closed); dictamen previo de LU-2, arranque y <code>quarantine</code> (PARTIAL): D-14/D-15 <code>verified</code>, spec textual de precondiciones de arranque y fugas verificada, D-17…D-23 <code>deprecated</code> (ADR-0011), modelado del procedimiento en borrador sin efectos protegidos admitido, P2-01/P2-02 (vacío del contrato v0.1: desactivación del estado protegido y gate de arranque) resueltos en el contrato v0.2 por la ADR-0012 y su implementación (dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15; la migración §9 del procedimiento BRZ al contrato v0.2 se ejecutó el 2026-12-15: 24 pasos, <code>pack_hash dd740847…</code>, <code>draft</code>/<code>executable: false</code>; la re-auditoría de la migración §9 y el veredicto separado de 2026-12-15 dieron PASS —0 P0/P1/P2, 3 P3 no bloqueantes; informe <code>docs/reviews/2026-12-15-reauditoria-migracion-brz-v0-2-y-veredicto-validated.md</code>, SHA-256 <code>9edafedb…</code>— y favorable para <code>validated</code>/<code>executable: true</code>; la promoción controlada se ejecutó el 2026-12-15: <code>pack_hash 37ce3352…</code>, 24 pasos, P3-01 editorial y P3-02 corregidos), P3-01…P3-05. Tras T6 (pack), T7 (docs) y el registro T8, la re-auditoría final de QA emitió <strong>PASS de G0-BRZ</strong> el 2026-12-15 (10/10 criterios; sin P0/P1 abiertos; P3 documentales no bloqueantes); el PASS de G0-BRZ no equivalía a <code>validated</code>/<code>executable: true</code>: esa promoción llegó por el veredicto separado posterior y la promoción controlada del 2026-12-15; verificación de cierre de QA PASS el 2026-12-15 (<code>33c1254e…</code>; 0 P0/P1/P2; 3 P3 no bloqueantes), que habilita la sesión ejecutable de G1.</p></div>
+          </li>
+        </ol>
+
+        <aside class="decision-card">
+          <div class="d-kicker">Prioridad fijada por el usuario</div>
+          <h3>BRZ 2020: G0 y núcleo.</h3>
+          <p>Primero se cierra la verdad documental del pack BRZ (G0-BRZ) y se arranca el simulador determinista; la ingesta multi-modelo y el 3D llegan después. El GT86 se retomará cuando exista su manual de servicio europeo.</p>
+          <ol class="decision-steps">
+            <li><span class="mini-n">1</span><span>Hecho y auditado por QA: pivote documental, pack BRZ actualizado (S-016) y convalidación ADR-0010 implementada (S-017, D-16 <code>verified</code>, <code>states.yaml</code>); dictamen previo de LU-2, arranque y <code>quarantine</code> aplicado en T6 (24 specs: 15 <code>verified</code>, 2 <code>unverified</code>, 0 <code>quarantine</code>, 7 <code>deprecated</code>; 22 estados; SVG licenciado; ADR-0011) y documentación sincronizada (T7). G0-BRZ: PASS de QA emitido el 2026-12-15 (G0-BRZ-10) y registrado. La ADR-0012 (contrato v0.2: efectos con valor, <code>lower_vehicle</code>, fases y gate de arranque en el suelo; P2-01/P2-02) y su implementación están entregadas (124/124 pruebas); dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15; migración §9 del pack BRZ ejecutada el 2026-12-15 (<code>pack_hash dd740847…</code>, 24 pasos, <code>draft</code>/<code>executable: false</code>); re-auditoría de la migración y veredicto separado de 2026-12-15: PASS (<code>9edafedb…</code>) y favorable; promoción controlada ejecutada el 2026-12-15 (<code>pack_hash 37ce3352…</code>, procedimiento YAML de 24 pasos, <code>validated</code>/<code>executable: true</code>).</span></li>
+            <li><span class="mini-n">2</span><span>Hecho (QA PASS en fase (b); 124/124 tras ADR-0012): núcleo, compilador y tests; contrato v0.2 (ADR-0012: efectos con valor, <code>lower_vehicle</code>, fases y gate de arranque en el suelo) e implementación entregados; dictamen QA 2026-12-15: FAIL inicial, corrección aplicada y re-auditoría PASS del 2026-12-15; migración §9 del procedimiento BRZ ejecutada el 2026-12-15 (<code>dd740847…</code>, 24 pasos, <code>draft</code>), re-auditada con PASS (<code>9edafedb…</code>) y promovida el 2026-12-15 (<code>37ce3352…</code>, <code>validated</code>/<code>executable: true</code>); verificación de cierre de QA PASS el 2026-12-15 (<code>33c1254e…</code>); en marcha el vertical slice 2D con toolchain web local.</span></li>
+            <li><span class="mini-n">3</span><span>Bloqueo fail-closed: G0-BRZ cerrado con el PASS de QA del 2026-12-15 y su registro; la promoción controlada del pack BRZ a <code>validated</code>/<code>executable: true</code> ya está ejecutada el 2026-12-15 (<code>pack_hash 37ce3352…</code>, 24 pasos, efecto de activación con valor, paso <code>lower_vehicle</code> y gate <code>vehicle.supported_on_jack_stands == false</code>; P3-01 y P3-02 corregidos). La verificación de cierre por QA (§1.3.7) es PASS el 2026-12-15 (<code>docs/reviews/2026-12-15-verificacion-cierre-promocion-brz-v0-2.md</code>, SHA-256 <code>33c1254e…</code>; 0 P0/P1/P2; 3 P3 no bloqueantes): sesión ejecutable de G1 habilitada desde QA; UI 2D en marcha. La validación en coche real y la distribución esperan la licencia externa.</span></li>
+          </ol>
+          <div class="d-foot">Sin fuente verificada no hay número ni paso ejecutable: el motor bloquea. Los datos de terceros o de otros mercados no se trasladan entre packs.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="fuentes">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">GarageTwin</p>
+          <p>Documento de arranque del proyecto · 15 de diciembre de 2026. Plan, arquitectura, equipo y ruta para un simulador de reparación multi-vehículo con el Subaru BRZ 2020 (ZC6) como modelo de trabajo inicial; el Toyota GT86 ZN6 queda como segundo pack congelado.</p>
+          <p class="f-note">Herramienta de formación. No sustituye al manual de servicio oficial ni a un profesional cualificado. Sin afiliación ni patrocinio de Toyota ni de Subaru. Los datos del pack están en estado borrador hasta su verificación.</p>
+        </div>
+        <div>
+          <div class="f-sources-title">Fuentes del pack BRZ (IDs locales S-011…S-017): S-011 2020 Subaru BRZ Service Manual G4470BE (uso interno autorizado por declaración del usuario; licencia externa pendiente, ADR-0007/ADR-0008), fuentes oficiales S-012…S-015 en la biblioteca privada local, S-016 (app local aportada por el usuario, rip no autorizado de TIS; solo fuente no oficial para candidatos según ADR-0009; D-17…D-23 <code>deprecated</code> por ADR-0011) y S-017 (registro acotado del extracto XF8S convalidado por el usuario: 4 posiciones de soporte con soportes de gato; ADR-0010, dictamen T4 favorable y re-auditoría PASS con observaciones P3). Fuentes del pack GT86 congelado (S-001…S-013): OM18092S y ficha Toyota Techdoc auditados el 15/12/2026 (G0 parcial); OM18075S referencia histórica; resto en metadatos/fragmentos o pista</div>
+          <ul class="f-sources">
+            <li><span class="sid">S-001</span><a href="https://myportalcontent.toyota-europe.com/Manuals/toyota/86_OM_EE_OM18058E.pdf" target="_blank" rel="noopener noreferrer">Manual del propietario EU (EN) · OM18058E</a></li>
+            <li><span class="sid">S-002</span><a href="https://myportalcontent.toyota-europe.com/Manuals/toyota/86_OM_ES_OM18062S.pdf" target="_blank" rel="noopener noreferrer">Manual del propietario EU (ES) · OM18062S</a></li>
+            <li><span class="sid">S-012</span>Manual del propietario ES · OM18092S (aplicable a la unidad 2019 con reserva P2-1; 584 pág.; revisado; 9 especificaciones verificadas por el Verificador el 15/12/2026)</li>
+            <li><span class="sid">S-013</span>Toyota Techdoc Vehicle Summary de la unidad (6AT, frenos Brembo, 215/45R17 7,5J; documento privado; sin VIN en el repositorio)</li>
+            <li><span class="sid">S-009</span>Manual del propietario ES · OM18075S (edición 2016–2017, anterior a la unidad 2019; no aplicable; referencia histórica)</li>
+            <li><span class="sid">S-010</span>PartsList GT86 2012–2015 6MT EUR (solo pista; no aplicable a la unidad)</li>
+            <li><span class="sid">S-011</span>Subaru BRZ 2020 Service Manual G4470BE (pack subaru-brz-zc6-2020, modelo de trabajo inicial según ADR-0008; uso interno autorizado por declaración del usuario 2026-12-15; licencia externa pendiente; D-01…D-11, D-14, D-15 y <code>engine.oil.start_and_leak_check_preconditions</code> <code>verified</code> condicionadas; <code>lift.support_points.jack_stand_locations_s016</code> <code>verified</code> vía S-017; G0-BRZ-05 cumplido; G0-BRZ: PASS de QA emitido el 2026-12-15 y registrado)</li>
+            <li><span class="sid">S-012 · BRZ</span>2020 Subaru BRZ Owner's Manual (MSA5M2006A / A4470BE-A, Subaru of America; oficial; 560 pág.; biblioteca privada local; nivel de aceite y advertencias de gato)</li>
+            <li><span class="sid">S-013 · BRZ</span>2020 Subaru BRZ Specifications (hoja oficial del press kit, Subaru of America; tracción trasera, 1.998 cc; sin datos de servicio)</li>
+            <li><span class="sid">S-014 · BRZ</span>2020 Warranty &amp; Maintenance Booklet (Subaru of America; oficial; intervalos: 6 meses/9.600 km; severas 3 meses/4.800 km; candidatos unverified D-12/D-13)</li>
+            <li><span class="sid">S-015 · BRZ</span>Catálogo web oficial de Subaru Japón (gama BRZ 2012–2021; solo código de chasis ZC6; aplicabilidad parcial)</li>
+            <li><span class="sid">S-016 · BRZ</span>App local aportada por el usuario <code>t3Portal-GT86.app</code> (rip no autorizado de TIS; RM2760U, 86 MY 2017 EE. UU.); admitida solo como fuente no oficial bajo ADR-0009; aplicabilidad general al BRZ 2020: no; XFN4 (secuencia del tapón) y XF8S (precondiciones D-17): D-21 y D-22 <code>unverified</code>; D-17…D-23 <code>deprecated</code> por decisión delegada del usuario (ADR-0011) sin borrar rastro; D-16 <code>verified</code> vía S-017 (ADR-0010)</li>
+            <li><span class="sid">S-017 · BRZ</span>Registro de alcance acotado derivado de S-016 (extracto XF8S, RM100000000XF8S §3/§4, ilustración D105260E01): las 4 posiciones de apoyo con soportes de gato (2 delanteras y 2 traseras en los laterales de los bajos) convalidadas por el usuario el 2026-12-15 (ADR-0010; dictamen QA T4 favorable y re-auditoría PASS con observaciones P3); <code>applies_to_unit: true</code> solo para ese extracto; §3(e) excluida y posiciones A de §5 fuera; fuente no oficial, uso interno, sin copiar ilustraciones</li>
+            <li><span class="sid">S-003</span><a href="https://newsroom.toyota.eu/download/284772/2017toyotagt86en.pdf" target="_blank" rel="noopener noreferrer">Toyota Europe · 2017 GT86 press kit</a></li>
+            <li><span class="sid">S-005</span><a href="https://www.toyota-tech.eu/MS/PDFS/77f43d0283004787a8f2b905e8669332.pdf" target="_blank" rel="noopener noreferrer">Toyota-tech.eu · Maintenance Schedule Europe</a></li>
+            <li><span class="sid">S-007</span><a href="https://static.nhtsa.gov/odi/rcl/2018/RCMN-18V-772-0191.pdf" target="_blank" rel="noopener noreferrer">NHTSA · Recall 18V-772 (EE. UU.)</a></li>
+            <li><span class="sid">S-008</span><a href="https://www.toyota-tech.eu/" target="_blank" rel="noopener noreferrer">Toyota Technical Information Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>GarageTwin · plan de arranque · v0.1</span>
+        <span>Documentación completa en docs/ · Packs en vehicle-packs/subaru-brz-zc6-2020/ (inicial) y vehicle-packs/toyota-gt86-zn6/ (en reactivación)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(tab, moveFocus) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+        });
+        if (moveFocus) { tab.focus(); }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activate(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+          var next = null;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+          else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+          else if (event.key === 'Home') next = tabs[0];
+          else if (event.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { event.preventDefault(); activate(next, true); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

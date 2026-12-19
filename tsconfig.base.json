@@ -1,0 +1,18 @@
+{
+  "//": "Configuración base para una futura comprobación de tipos (tsc). En la fase (b) del ADR-0008 no hay tsc instalado: Node 26 ejecuta TypeScript con type stripping (solo sintaxis borrable).",
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

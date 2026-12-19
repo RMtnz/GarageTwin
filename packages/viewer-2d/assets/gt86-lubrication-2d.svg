@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="gt86-svg-title gt86-svg-desc" lang="es" data-gt-asset="gt86-lubrication-2d" data-gt-asset-version="1.0.0" preserveAspectRatio="xMidYMid meet">
+  <title id="gt86-svg-title">Cambio de aceite y filtro del GT86 · esquema 2D de relaciones</title>
+  <desc id="gt86-svg-desc">Esquema original de GarageTwin para el cambio de aceite y filtro del Toyota GT86 (pack toyota-gt86-zn6). Es un esquema de relaciones entre elementos: no tiene escala, no representa posiciones reales de montaje ni puntos de apoyo y no contiene valores técnicos. Elementos enlazables: tapón de llenado de aceite (oil_filler_cap), varilla de nivel (oil_level_dipstick), unión del filtro de aceite (oil_filter_union), filtro de aceite (oil_filter), cárter de aceite (oil_pan), junta del tapón de vaciado (oil_drain_plug_gasket), tapón de vaciado (oil_drain_plug) y banda del circuito de lubricación (oil_circuit), cuyo recorrido es esquemático y no describe el circuito real de la unidad.</desc>
+  <style>
+    svg[data-gt-asset="gt86-lubrication-2d"] text { font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #16202b; }
+    svg[data-gt-asset="gt86-lubrication-2d"] text.gt-soft { fill: #47525f; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="locked"] { opacity: .55; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="skipped"] { opacity: .5; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="skipped"] .gt-shape { stroke-dasharray: 2 7; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="available"] .gt-shape { stroke: #16202b; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="active"] .gt-shape { stroke: #1d4f7a; stroke-width: 6.5px; stroke-dasharray: none; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="active"] .gt-fill { fill: #1d4f7a; fill-opacity: .2; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="done"] .gt-shape { stroke: #2c6e4f; stroke-width: 5px; stroke-dasharray: none; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="blocked"] .gt-shape,
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="failed"] .gt-shape { stroke: #8a3b3b; stroke-width: 5.5px; stroke-dasharray: 11 6; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="blocked"] .gt-fill,
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-state="failed"] .gt-fill { fill: #8a3b3b; fill-opacity: .14; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-dim="true"] { opacity: .32; }
+    svg[data-gt-asset="gt86-lubrication-2d"] .gt-node[data-gt-focus="true"] .gt-shape { stroke-width: 7px; }
+    @media (prefers-reduced-motion: reduce) { svg[data-gt-asset="gt86-lubrication-2d"] * { transition: none !important; animation: none !important; } }
+  </style>
+
+  <!-- Papel y marco -->
+  <rect x="0" y="0" width="960" height="620" fill="#f2f4f7"/>
+  <rect x="1" y="1" width="958" height="618" rx="16" fill="none" stroke="#16202b" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Cabecera -->
+  <text x="40" y="56" font-size="30" font-weight="700">Cambio de aceite y filtro · GT86</text>
+  <text x="40" y="84" font-size="17" class="gt-soft">Esquema de relaciones · sin escala ni posiciones reales de montaje</text>
+  <rect x="654" y="30" width="266" height="34" rx="17" fill="#f2f4f7" stroke="#47525f" stroke-width="2"/>
+  <text x="787" y="53" text-anchor="middle" font-size="16" font-weight="600" class="gt-soft">Esquema ilustrativo · sin valores</text>
+
+  <!-- Nodo de contexto: banda del circuito (pasos sin pieza física única) -->
+  <g id="oil_circuit" class="gt-node" data-gt-node="oil_circuit" data-gt-state="idle">
+    <rect class="gt-shape" x="60" y="112" width="840" height="96" rx="14" fill="none" stroke="#47525f" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="3 7"/>
+    <text x="78" y="140" font-size="16" class="gt-soft">Circuito de lubricación · recorrido esquemático; no describe el circuito real</text>
+    <path class="gt-shape gt-fill" d="M96,168 L864,168" fill="none" stroke="#1d4f7a" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <polygon points="225,168 209,161 209,175" fill="#1d4f7a"/>
+    <polygon points="400,168 384,161 384,175" fill="#1d4f7a"/>
+    <polygon points="580,168 564,161 564,175" fill="#1d4f7a"/>
+    <polygon points="755,168 739,161 739,175" fill="#1d4f7a"/>
+    <text x="130" y="194" text-anchor="middle" font-size="15" class="gt-soft">recogida</text>
+    <text x="300" y="194" text-anchor="middle" font-size="15" class="gt-soft">impulsión</text>
+    <text x="480" y="194" text-anchor="middle" font-size="15" class="gt-soft">filtrado</text>
+    <text x="660" y="194" text-anchor="middle" font-size="15" class="gt-soft">distribución</text>
+    <text x="830" y="194" text-anchor="middle" font-size="15" class="gt-soft">retorno</text>
+  </g>
+
+  <!-- Bloque motor de contexto (decorativo, sin geometría real) -->
+  <g aria-hidden="true">
+    <rect x="300" y="258" width="360" height="134" rx="18" fill="#e6ebf0" stroke="#47525f" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="318" y="290" font-size="15" class="gt-soft">bloque motor (contexto esquemático)</text>
+    <line x1="690" y1="318" x2="740" y2="318" stroke="#47525f" stroke-width="2" stroke-dasharray="4 5"/>
+  </g>
+
+  <!-- Nodos enlazables (hermanos entre sí; el visor cambia data-gt-state y data-gt-dim) -->
+  <g id="oil_lubrication_nodes">
+    <!-- Tapón de llenado de aceite -->
+    <g id="oil_filler_cap" class="gt-node" data-gt-node="oil_filler_cap" data-gt-state="idle">
+      <rect class="gt-shape" x="356" y="252" width="36" height="12" fill="#e6ebf0" stroke="#16202b" stroke-width="3"/>
+      <rect class="gt-shape gt-fill" x="336" y="222" width="76" height="30" rx="8" fill="#1d4f7a" stroke="#16202b" stroke-width="3.5"/>
+      <line x1="352" y1="230" x2="352" y2="244" stroke="#f2f4f7" stroke-width="3" stroke-linecap="round"/>
+      <line x1="366" y1="230" x2="366" y2="244" stroke="#f2f4f7" stroke-width="3" stroke-linecap="round"/>
+      <line x1="380" y1="230" x2="380" y2="244" stroke="#f2f4f7" stroke-width="3" stroke-linecap="round"/>
+      <line x1="396" y1="230" x2="396" y2="244" stroke="#f2f4f7" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Varilla de nivel -->
+    <g id="oil_level_dipstick" class="gt-node" data-gt-node="oil_level_dipstick" data-gt-state="idle">
+      <path class="gt-shape" d="M306,330 L252,308" fill="none" stroke="#16202b" stroke-width="6" stroke-linecap="round"/>
+      <circle class="gt-shape gt-fill" cx="238" cy="300" r="15" fill="#a85c1b" stroke="#16202b" stroke-width="4"/>
+      <circle cx="238" cy="300" r="5.5" fill="#f2f4f7" stroke="#16202b" stroke-width="2.5"/>
+    </g>
+
+    <!-- Unión del filtro de aceite -->
+    <g id="oil_filter_union" class="gt-node" data-gt-node="oil_filter_union" data-gt-state="idle">
+      <rect class="gt-shape" x="660" y="310" width="14" height="16" fill="#e6ebf0" stroke="#16202b" stroke-width="3"/>
+      <rect class="gt-shape gt-fill" x="672" y="300" width="52" height="36" rx="5" fill="#ecd9c6" stroke="#16202b" stroke-width="3.5"/>
+      <line x1="686" y1="307" x2="686" y2="329" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="698" y1="307" x2="698" y2="329" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="710" y1="307" x2="710" y2="329" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Filtro de aceite -->
+    <g id="oil_filter" class="gt-node" data-gt-node="oil_filter" data-gt-state="idle">
+      <rect class="gt-shape gt-fill" x="744" y="284" width="130" height="68" rx="18" fill="#d5e2ee" stroke="#16202b" stroke-width="3.5"/>
+      <line x1="766" y1="298" x2="766" y2="338" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="780" y1="298" x2="780" y2="338" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="794" y1="298" x2="794" y2="338" stroke="#16202b" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="846" y1="296" x2="846" y2="340" stroke="#1d4f7a" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cárter de aceite -->
+    <g id="oil_pan" class="gt-node" data-gt-node="oil_pan" data-gt-state="idle">
+      <path class="gt-shape gt-fill" d="M320,392 L320,430 Q320,462 352,462 L608,462 Q640,462 640,430 L640,392 Z" fill="#d5e2ee" stroke="#16202b" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Junta del tapón de vaciado -->
+    <g id="oil_drain_plug_gasket" class="gt-node" data-gt-node="oil_drain_plug_gasket" data-gt-state="idle">
+      <ellipse class="gt-shape" cx="480" cy="473" rx="26" ry="7.5" fill="none" stroke="#a85c1b" stroke-width="5"/>
+    </g>
+
+    <!-- Tapón de vaciado -->
+    <g id="oil_drain_plug" class="gt-node" data-gt-node="oil_drain_plug" data-gt-state="idle">
+      <rect class="gt-shape gt-fill" x="469" y="482" width="22" height="16" fill="#f2f4f7" stroke="#16202b" stroke-width="3.5"/>
+      <polygon class="gt-shape gt-fill" points="462,498 498,498 508,512 498,526 462,526 452,512" fill="#a85c1b" stroke="#16202b" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="480" cy="512" r="5.5" fill="#f2f4f7" stroke="#16202b" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- Etiquetas (decorativas, fuera de los nodos) -->
+  <g aria-hidden="true">
+    <text x="300" y="243" text-anchor="end" font-size="20" font-weight="700">Tapón de llenado</text>
+    <line x1="304" y1="237" x2="332" y2="237" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="214" y="286" text-anchor="end" font-size="20" font-weight="700">Varilla de nivel</text>
+    <line x1="218" y1="290" x2="228" y2="294" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="744" y="272" font-size="20" font-weight="700">Filtro de aceite</text>
+    <text x="676" y="372" font-size="20" font-weight="700">Unión del filtro</text>
+    <line x1="700" y1="358" x2="700" y2="338" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="480" y="432" text-anchor="middle" font-size="20" font-weight="700">Cárter de aceite</text>
+    <path d="M350,448 L610,448" fill="none" stroke="#1d4f7a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+
+    <text x="440" y="479" text-anchor="end" font-size="19" font-weight="700">Junta del tapón</text>
+    <line x1="444" y1="474" x2="452" y2="473" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="520" y="517" font-size="20" font-weight="700">Tapón de vaciado</text>
+    <line x1="516" y1="512" x2="510" y2="512" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pie de esquema -->
+  <text x="40" y="568" font-size="17" class="gt-soft">Los valores, pares, capacidades y la secuencia los aporta el pack verificado; este esquema no los contiene.</text>
+  <text x="40" y="594" font-size="17" class="gt-soft">Sin posiciones reales de montaje ni puntos de apoyo.</text>
+</svg>
